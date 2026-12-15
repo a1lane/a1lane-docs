@@ -30,6 +30,16 @@ A1 Lane looks for the post, a few times, with longer gaps each time. If it finds
 - **Definitely not there.** The receipt changes to **Couldn't publish**, and a normal retry is safe.
 - **Still can't tell.** The receipt stays **Unconfirmed**. Check the platform before sending again.
 
+```mermaid
+flowchart TD
+    A["Lost publish answer from platform"] --> B["Receipt marked Unconfirmed (never auto-retried)"]
+    B --> C["Up to 5 automatic probes (1m, 5m, 30m, 1h, 6h)"]
+    C --> D{"What did the probes find?"}
+    D -->|Found| E["Receipt updated to Verified live (nothing sent again)"]
+    D -->|Definitely not there| F["Receipt changed to Couldn't publish (normal retry is safe)"]
+    D -->|Still can't tell| G["Stays Unconfirmed (check the platform before sending again)"]
+```
+
 ## How A1 Lane looks for the post, per platform
 
 | Platform | When the answer is lost |

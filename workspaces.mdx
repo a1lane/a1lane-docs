@@ -33,6 +33,26 @@ On the trial you can create up to 3 workspaces. Paid plans do not meter workspac
 
 Some limits pool across the account; one belongs to each workspace.
 
+```mermaid
+flowchart TD
+    Account["Billing account: 1 plan + 30-day trial (starts on first account)"]
+
+    subgraph Shared["Shared across the account"]
+        Connected["Connected accounts"]
+        People["People (counted once)"]
+        Media["Media storage"]
+    end
+
+    subgraph Workspaces["Isolated workspaces"]
+        BrandA["Brand A: own queue depth"]
+        BrandB["Brand B: own queue depth"]
+        ClientC["Client C: own queue depth"]
+    end
+
+    Account --> Shared
+    Shared --> Workspaces
+```
+
 | Limit | Bucket | How it counts |
 | --- | --- | --- |
 | **Connected accounts** | Shared across the account | One total across every workspace on your account, split between workspaces however you like (for example, 4 in Brand A + 3 in Brand B + 2 in Client C = 9 connected accounts). |

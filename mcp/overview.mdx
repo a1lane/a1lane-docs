@@ -29,6 +29,13 @@ Each tool above has its own reference page with inputs and example arguments, ma
 
 ## The chain: draft, schedule, receipt
 
+```mermaid
+flowchart LR
+  C["Client (OAuth 2.1 or Bearer token)"] -->|"POST /mcp/v1"| D["save_draft (write)"]
+  D --> P["publish_post (publish)"]
+  P --> R["get_receipt (read-back verified)"]
+```
+
 ```json
 {
   "save_draft": {

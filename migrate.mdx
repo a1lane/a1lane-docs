@@ -11,6 +11,19 @@ Imports run from the workspace's **Import posts** page. The file's type is recog
 
 ## What happens to each row
 
+```mermaid
+flowchart TD
+  U["Upload CSV (up to 5 MB, 2,000 rows) or Buffer ZIP"] --> P["Preview and validate (timezone, @handle mapping, https media)"]
+  P --> R1["Scheduled (future time + mapped account)"]
+  P --> R2["Draft (past or missing time)"]
+  P --> R3["Parked (ambiguous DST)"]
+  P --> R4["Rejected (downloadable CSV)"]
+  P --> R5["Already imported (no-op)"]
+  R1 --> C["Commit"]
+  R2 --> C
+  R3 -->|"After you pick"| C
+```
+
 - **Scheduled**: only with a readable future time and a matching connected account.
 - **Draft**: times in the past become drafts labelled "was due …" and never publish at import; a missing or unreadable time also makes the row a draft, saying why.
 - **Parked for your decision**: a time that a daylight-saving change makes ambiguous waits for you to pick.

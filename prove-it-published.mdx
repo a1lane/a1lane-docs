@@ -24,6 +24,21 @@ A scheduler saying "sent" only proves that a request left. To prove a post is li
 | Is it the post you meant? | What the platform reports, compared with what was sent |
 | When was this checked? | The time of the read, kept with the record |
 
+```mermaid
+sequenceDiagram
+    participant Caller as User / Assistant / API
+    participant A1 as A1 Lane
+    participant Platform as Platform API
+
+    Caller->>A1: Schedule or publish post
+    A1->>Platform: Send publish request
+    Platform-->>A1: Accepted (returns post ID)
+    A1->>Platform: Read post back by ID
+    Platform-->>A1: Post exists + observed visibility + content
+    A1-->>Caller: Delivery receipt marked Verified live (with check time)
+    Note over A1,Platform: Without read-back (Telegram, LinkedIn), receipt says Delivered (limited) and names what it has instead.
+```
+
 ## Schedule a post and prove it landed
 
 One task, told three ways. Every column ends at the same state: the destination is **verified live** only after A1 Lane reads the post back from the platform.

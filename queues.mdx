@@ -15,6 +15,17 @@ Each connected account can carry a **posting schedule**: a timezone and times of
 - **Swaps** are explicit: swap two posts' times, move a post to the next free slot, or set a manual time, from the post page.
 - The **calendar** lists every day's posts and every account's slots, taken or free; the account's **queue** view shows upcoming slots with their posts.
 
+```mermaid
+flowchart TD
+  A["Add to queue"] --> B["Next free local-time slot"]
+  B --> C{"Manual time set?"}
+  C -->|"Yes"| D["Manual time wins (keeps set time, occupies slot if on one)"]
+  C -->|"No"| E{"Ready at slot time?"}
+  E -->|"Yes"| F["Publish"]
+  E -->|"No: draft, approval, or held"| G["Slip to next free slot (other posts keep their slots)"]
+  G --> E
+```
+
 ## For developers
 
 Add to queue is `mode: queue`. Swaps and manual times: `POST /posts/{id}/reschedule`. The calendar: `GET /calendar`. A schedule's timezone is an IANA name, for example `America/Los_Angeles`.

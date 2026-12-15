@@ -30,6 +30,29 @@ Examples of the one reason a **Delivered (limited)** result carries:
 
 **A missing reply alone does not prove failure.** If the receipt is Unconfirmed, check the platform before trying again. Per platform: [How each platform confirms your post](/receipts-by-platform). See also [Why a post can say it published when it didn't](/unconfirmed).
 
+```mermaid
+stateDiagram-v2
+    state "pending / deferred" as queued
+    state "Sending or checking (in_progress)" as sending
+    state "Verified live" as verified
+    state "Delivered (limited)" as limited
+    state "Needs finishing in platform" as handoff
+    state "Couldn't publish (retryable)" as failed
+    state "Unconfirmed" as unconfirmed
+
+    [*] --> queued
+    queued --> sending : Ready to send
+    sending --> verified : Read-back confirms post
+    sending --> limited : Accepted without read-back
+    sending --> handoff : Sent to platform inbox
+    handoff --> verified : Read-back confirms finish
+    sending --> failed : Provably not published
+    failed --> queued : Retry
+    sending --> unconfirmed : Answer missing or lost
+    unconfirmed --> verified : Resolution probe finds post
+    unconfirmed --> failed : Resolution probe confirms absent
+```
+
 ## Technical details
 
 A destination is **published** only when the platform confirms it on read-back, with two labelled exceptions, each shown as Delivered (limited): Telegram has no read-back, so a Telegram destination is published on Telegram's own send response (`evidence_kind = send_response`), and a lost Telegram response stays `uncertain` until a workspace owner or admin forces a retry or marks it resolved; and LinkedIn delivers the post and returns its ID, but doesn't let us read it back, so its receipts record that response and don't claim the live post was checked.

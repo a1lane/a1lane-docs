@@ -15,6 +15,16 @@ When you schedule a post, A1 Lane sends it through each platform's own API in st
 2. **Anchor.** Receipts are a checkpoint log for each account a post goes to, so a restart resumes the step it stopped at, not the whole post.
 3. **Confirm.** Where the platform allows it, A1 Lane reads the post back and records what the platform reports; where it can't, the receipt says **Delivered (limited)** and names what it has instead.
 
+```mermaid
+flowchart LR
+    S1["1. Send / upload media"] --> S2["2. Save anchor (upload session, container ID, media ID, record key, Idempotency-Key)"]
+    S2 --> S3["3. Confirm via read-back"]
+    S3 -->|Read-back confirms| V["Verified live"]
+    S3 -->|No read-back API| L["Delivered (limited)"]
+    S3 -->|Answer lost| U["Unconfirmed (never auto-retried)"]
+    U -.->|Checks or resumes from anchor| S2
+```
+
 ## YouTube
 
 ### How it is sent

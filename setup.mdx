@@ -9,6 +9,20 @@ Pick your platform. Most guides are three steps: press **Connect**, sign in, and
 
 Every connection route ends the same way: A1 Lane verifies the credential against the platform before storing anything, then encrypts it at rest. You never create a developer app or API key for OAuth platforms.
 
+```mermaid
+flowchart LR
+    OAuth["OAuth consent (YouTube, Instagram, Facebook Pages, X, LinkedIn, Pinterest, Threads, TikTok, Slack, Tumblr)"]
+    Handle["Handle or site approval (Bluesky, Mastodon, Pixelfed, WordPress)"]
+    Secret["Webhook, bot token or API key (Discord, Telegram, DEV)"]
+    Verify["Verify against platform"]
+    Encrypt["Encrypt at rest"]
+
+    OAuth --> Verify
+    Handle --> Verify
+    Secret --> Verify
+    Verify --> Encrypt
+```
+
 ## The 12 platforms
 
 | Platform | Status | How it connects |

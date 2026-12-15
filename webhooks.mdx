@@ -43,6 +43,19 @@ Every payload carries an `id` field (also sent as the `X-A1Lane-Id` header) that
 - **After 7 failures:** the delivery is marked `failed` and stops retrying automatically. Settled deliveries are kept for **30 days**.
 - **Disabled or removed receivers (subscriptions):** a subscription that fails continuously for 5 days is set to `disabled` and workspace owners are notified; `POST …/enable` turns it back on without replaying past events. A `410` from your receiver ends the subscription immediately with no email.
 
+```mermaid
+flowchart TD
+  E["Workspace event"] --> S["JSON POST + HMAC-SHA256 X-A1Lane-Signature"]
+  S --> Q{"2xx within 10s?"}
+  Q -->|"Yes"| D["delivered (30-day log, replay returns 409)"]
+  Q -->|"HTTP 410 (subscription)"| G["Subscription ended immediately"]
+  Q -->|"No"| R["6 retries: 1m, 5m, 30m, 2h, 6h, 12h (~20.6h)"]
+  R -->|"2xx"| D
+  R -->|"Still failing (7 attempts)"| F["failed (30-day log, manual replay)"]
+  F -->|"Manual replay"| S
+  F -->|"5-day continuous fail (subscription)"| X["Subscription disabled (owners notified)"]
+```
+
 ### Inspecting and replaying deliveries
 
 Owners and admins can view deliveries under **Settings → API & Webhooks**, or call the REST API:

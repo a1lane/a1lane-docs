@@ -21,6 +21,29 @@ A **connected account** is the social profile you linked on the Connections page
 get_analytics → list_accounts → save_draft → publish_post → get_receipt
 ```
 
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant A as Assistant
+  participant M as A1 Lane MCP
+  participant P as Platform API
+
+  U->>A: Ask to draft a post
+  A->>M: get_analytics and list_accounts
+  M-->>A: Best times, delivery recaps, connected accounts
+  A->>M: save_draft (nothing sent)
+  M-->>A: Draft saved with post_id
+  A-->>U: Share draft and wait for confirmation
+  U->>A: Confirm schedule
+  A->>M: publish_post (needs publish scope)
+  M->>P: Send post and read back from platform
+  P-->>M: Platform response and read-back result
+  M-->>A: Post scheduled or published
+  A->>M: get_receipt
+  M-->>A: Verified receipt or Delivered (limited)
+  A-->>U: Report delivery receipt and link
+```
+
 ## One post, all the way through
 
 The five calls below are the ones your assistant makes. The arguments follow the schemas in the [MCP reference](/mcp/overview); the destination is Mastodon, because it is the first post a new builder can reproduce without a platform app review.
