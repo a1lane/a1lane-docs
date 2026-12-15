@@ -1,0 +1,95 @@
+---
+title: "Plans and billing"
+description: "Trial, plans, limits, Stripe, grace and retention: what each plan includes, how the trial works, and what happens when a payment fails."
+---
+
+One subscription for your whole account, with every workspace on the account included. Every plan includes the API, CLI and MCP server. New accounts get a 30-day free trial with no card required; nothing is charged unless a plan is chosen.
+
+## Plans
+
+### Free
+
+3 accounts, $0 forever: every post still gets a receipt.
+
+- **Price:** $0/month, no card, nothing charged.
+- No trial needed to stay: every account lands here when its trial ends, unless it chooses a plan.
+- 1 workspace
+- 3 connected accounts across the account
+- 1 person across the account
+- 2 GB media storage across the account
+- 50 posts queued at once
+- 30 days of history
+
+### Solo
+
+Up to 12 accounts, every post with a receipt.
+
+- **Price:** $12/month total, or $114/year billed annually ($9.50/month, 21% off).
+- Unlimited workspaces
+- 12 connected accounts across the account
+- 3 people across the account
+- 10 GB media storage across the account
+- 200 posts queued at once
+- 90 days of history
+
+### Team
+
+A small brand team, every account accounted for.
+
+- **Price:** $24/month total, or $228/year billed annually ($19/month, 21% off).
+- Unlimited workspaces
+- 20 connected accounts across the account
+- Unlimited people across the account
+- 25 GB media storage across the account
+- 500 posts queued at once
+- 180 days of history
+
+### Pro
+
+Up to 30 accounts, every one accounted for.
+
+- **Price:** $44/month total, or $418/year billed annually ($34.83/month, 21% off).
+- Unlimited workspaces
+- 30 connected accounts across the account
+- Unlimited people across the account
+- 50 GB media storage across the account
+- 1,000 posts queued at once
+- 365 days of history
+- Single sign-on (SSO) with your company's identity provider (OIDC and SAML)
+
+### Agency
+
+Up to 100 accounts across every workspace you run.
+
+- **Price:** $89/month total, or $845/year billed annually ($70.42/month, 21% off).
+- Unlimited workspaces
+- 100 connected accounts across the account
+- Unlimited people across the account
+- 100 GB media storage across the account
+- Unlimited posts queued at once
+- 365 days of history
+- Single sign-on (SSO) with your company's identity provider (OIDC and SAML)
+
+## Every plan includes
+
+- 12 platforms, plus 5 community connectors: YouTube, Instagram, TikTok, Facebook Pages, X, LinkedIn, Pinterest, Threads, Bluesky, Mastodon, Discord, Telegram
+- Read-back verified delivery where we can check the post. Telegram and LinkedIn receipts say Delivered (limited): Telegram has no read-back (a Telegram post rests on the send response); uncertain is a state, never a silent failure.
+- Delivery receipts on every destination
+- Approval workflow (draft → pending approval → approved → scheduled)
+- No-login client review links with the receipt attached
+- REST API with workspace-scoped tokens
+- MCP server for assistants (draft-first)
+- Command-line interface
+- Email support: first response within 3 business days, the same on every plan
+
+A1 Lane schedules posts and video to YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram today. LinkedIn personal profiles connect today; posts to LinkedIn are delivered, and their receipts say Delivered (limited). TikTok is part of that same lineup, scheduled from the same place, with the same delivery receipt on every post.
+
+Tax is calculated at checkout. Checkout asks for your full billing address to calculate it.
+
+## Billing FAQ
+
+- **What happens when the trial ends?** The account moves to Free (up to 3 connected accounts, $0, no card) unless you choose a plan. Nothing is charged, and your accounts, posts, receipts and export stay. Choose a paid plan any time for more.
+- **How do I pay?** Through Stripe Checkout; cards are handled by Stripe and never touch A1 Lane. Tax is calculated at checkout. Checkout asks for your full billing address to calculate it. Manage or cancel in the Stripe customer portal from your workspace's Billing page.
+- **What if a payment fails?** Stripe retries automatically. Publishing continues for a 7-day grace period with a banner; after that it pauses until the payment succeeds. If Stripe's retries run out, the subscription ends and the account drops to Free: the workspace keeps its 3 Free accounts posting.
+- **What if I cancel?** Your plan stays active until the end of the paid period. Cancelling a paid plan drops the account to Free: the workspace keeps its 3 Free accounts posting, and nothing pauses; your accounts, posts, receipts and export stay available while you decide.
+- **Do I pay for each workspace?** No. One subscription covers your account: every workspace you own is included and runs on the account's plan. Connected accounts and team members are counted across the whole account, so a workspace with no connected accounts costs the plan nothing. See [How workspaces and billing work](/workspaces).

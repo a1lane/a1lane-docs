@@ -1,0 +1,71 @@
+---
+title: "Which post statistics are available"
+description: "Which numbers each platform shares, which need an extra permission, and how fresh they are."
+---
+
+The numbers each platform shares for posts you publish here: 12 platforms, plus 5 community connectors.
+
+Status values in the table below:
+
+- `supported`
+- `needs an extra permission`
+- `-` means the platform does not expose that number.
+
+## Metrics by platform
+
+| Platform | Views | Likes | Comments | Shares | Extras |
+| --- | --- | --- | --- | --- | --- |
+| Bluesky | - | supported | supported | supported | quotes |
+| DEV (unofficial) | supported | supported | supported | - | - |
+| Discord | - | - | - | - | - |
+| Facebook Pages | needs an extra permission | supported | supported | supported | - |
+| Instagram | needs an extra permission | supported | supported | needs an extra permission | - |
+| LinkedIn | needs an extra permission | needs an extra permission | needs an extra permission | needs an extra permission | - |
+| Mastodon | - | supported | supported | supported | - |
+| Pinterest | supported | - | - | - | saves, pin_clicks, outbound_clicks |
+| Pixelfed | - | - | - | - | - |
+| Slack | - | - | - | - | - |
+| Telegram | - | - | - | - | - |
+| Threads | needs an extra permission | needs an extra permission | needs an extra permission | needs an extra permission | - |
+| TikTok | supported | supported | supported | supported | TikTok is part of the same lineup, scheduled from the same place, with the same delivery receipt on every post. |
+| Tumblr | - | - | - | - | - |
+| WordPress | - | - | - | - | - |
+| X | supported | supported | supported | supported | quotes, bookmarks (not read on this service right now) |
+| YouTube | supported | supported | supported | needs an extra permission | - |
+
+## When a number is missing
+
+It shows as "unavailable from the platform" with the reason. Never as zero. Totals leave those posts out and say how many.
+
+## How fresh the numbers are
+
+Read 8 times after you publish: at 6 hours, then days 1, 3, 7, 14, 30, 60 and 90. Every number shows when it was read.
+
+### When each platform is read
+
+- **On the schedule above:** Bluesky, DEV (unofficial), Facebook Pages, Instagram, Mastodon, Pinterest, TikTok, YouTube.
+- **Threads:** On the schedule, once the account has the insights permission (`threads_manage_insights`).
+- **X:** Not read on this service right now.
+- **Never read:** Discord, LinkedIn, Pixelfed, Slack, Telegram, Tumblr, WordPress.
+
+| Platform | When numbers are read |
+| --- | --- |
+| Bluesky | on the cadence |
+| DEV (unofficial) | on the cadence |
+| Discord | none: no metrics read on this route |
+| Facebook Pages | on the cadence |
+| Instagram | on the cadence |
+| LinkedIn | none: no metrics read on this route |
+| Mastodon | on the cadence |
+| Pinterest | on the cadence |
+| Pixelfed | none: no metrics read on this route |
+| Slack | none: no metrics read on this route |
+| Telegram | none: no metrics read on this route |
+| Threads | on the cadence, only for connections whose recorded grant carries `threads_manage_insights` |
+| TikTok | on the cadence |
+| Tumblr | none: no metrics read on this route |
+| WordPress | none: no metrics read on this route |
+| X | off: X numbers are read only where this service has X reads switched on |
+| YouTube | on the cadence |
+
+Publishing and delivery checks always come first, so a read can run later than its slot.

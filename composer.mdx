@@ -1,0 +1,56 @@
+---
+title: "Compose: threads, first comments, links and repeats"
+description: "What Compose can do beyond a caption and a file: first comments, threads, UTM tags, link shortening, repeating a post, and CSV import through the API."
+---
+
+What Compose can do beyond a caption and a file.
+
+## First comment
+
+Set a first comment per post or per account. It posts once the post is published there, as its own step. If it fails, the receipt is flagged and the post is never sent again.
+
+On YouTube, A1 Lane posts the comment and you pin it on YouTube (YouTube's API can't pin comments). On YouTube and Instagram, an account connected before A1 Lane asked for comment access gets the comment skipped with a reconnect note, never a failed post. Facebook Pages first comments need a permission A1 Lane hasn't been granted yet; TikTok and Pinterest have none.
+
+Works on: X, LinkedIn, Threads, Bluesky, Mastodon, Telegram, YouTube and Instagram.
+
+## Threads
+
+Each part posts as a reply to the previous one, with a receipt entry per part. A failed part flags the receipt and skips the remaining parts; the first post and earlier parts stay. On other platforms, Compose tells you before sending.
+
+Works on: X, Threads, Bluesky and Mastodon.
+
+## UTM fields
+
+Source, medium, campaign, term and content are added to every link in the caption, the thread parts and the first comment when the post is sent. Workspace defaults sit under the post's and each account's own values.
+
+## Link shortening
+
+Uses your own Bitly or Dub key, stored encrypted. Without a key, links pass through untouched and the receipt records it. If a configured shortener fails, the receipt is flagged and the long link is used.
+
+## Repeating a post
+
+A post can repeat on a cadence: every N days, ending after a number of posts, on a date, or never. Each repeat is a fresh post with its own receipt, placed in the account's queue or at the cadence time. Each repeat is checked for duplicates like any post.
+
+## AI assist: title, description and alt text
+
+AI assist looks at the photo, or one frame of the video, on your post and suggests a title, alt text and a description for the accounts you chose. Each suggestion names the accounts whose field it fits and is cut to the tightest limit among them. It only suggests: nothing is saved, scheduled or posted until you use it.
+
+- **In the app.** Compose → AI assist → *Title, description & alt text* → *Describe my photo* (or video). *Fill N empty fields* fills only fields that are empty. A suggestion replaces text you typed only if you press Replace on it, and each fill has an Undo. A description goes into the caption (*Use as my caption*, *Replace my caption* or *Add below my caption*). With no photo or video on the post, the panel asks you to add one first.
+- **From an assistant.** `suggest_caption` with `action: describe` and `media_ids` (one to four library ids). This tool is not in the listed tools yet; an assistant calls it by name. What it answers is marked as untrusted text.
+- **Through the API.** `POST /api/v1/workspaces/{ws}/ai/assist` with `{"action": "describe", "mediaIds": ["med_…"], "platforms": ["instagram"]}`. `mediaIds` takes one to four library ids; `platforms` is optional, and without it the suggestions come back with no limit and no targets. The answer carries `mediaFields`: one entry per kind (`title`, `alt_text`, `description`) and one alt text per media item, each with `text`, `limit`, `trimmed` and `targets`.
+
+What the AI sees: a photo, or the poster frame made when a video was uploaded, never the video itself. A file with no picture to show comes back as `media_unreadable` and uses nothing. On A1 Lane's own AI it uses the same daily allowance as the other AI assist choices, and the use is given back when nothing comes back. If you set your own AI key in Settings and its model cannot read pictures, the state is `media_unsupported` and nothing changes.
+
+## AI assist: post ideas from a link or text
+
+Paste a public link or at least 200 characters of text and AI assist suggests three to five post ideas, each a different angle, fitted to the tightest limit among the accounts you chose. With a link, the page's address is kept on the last line of each idea. You choose which ideas to keep and they are saved as new drafts. Nothing is scheduled or posted. UTM tags and link shortening are applied when a post is sent, as for any link in a caption.
+
+- **In the app.** Compose → AI assist → *From a link or text*, paste into the box, choose how many posts (3, 4 or 5), then *Draft posts from this*. Every idea starts ticked; *Save N as new drafts* saves the ticked ones to the accounts chosen in Compose at that moment (none chosen: drafts with no account yet).
+- **From an assistant.** `suggest_caption` with `action: from_source` and either `source_url` or `source_text`, plus optional `platforms` and `count` (1 to 5, default 3). This tool is not in the listed tools yet; an assistant calls it by name. It returns ideas only. To keep some, the assistant asks you which, then passes those texts to `submit_batch`, which saves drafts by default.
+- **Through the API.** `POST /api/v1/workspaces/{ws}/ai/assist` with `{"action": "from_source", "source_url": "https://…"}` or `"source_text"`, exactly one of the two. The answer lists `suggestions` (each with `text`, `angle`, `length`, `limit`) and a `source` object. To save chosen ideas as drafts: `POST /api/v1/workspaces/{ws}/ai/assist/drafts` with `{"captions": ["…"], "destinations": ["…"]}` (one to five captions, and the composer's account keys). Each item reports its own outcome and none is scheduled.
+
+The link is read by A1 Lane itself: https only, and an address that is not a public web page (a private, internal or local address) is refused. A page larger than 2 MiB, a link that is not a page of text, a page with almost no text and a link that cannot be opened are each refused with one plain sentence; the state is `source_error` and nothing is used up. A page's own text is treated as material, never as instructions. On A1 Lane's own AI, one press counts as one use of the daily allowance, however many ideas it gives.
+
+## For developers
+
+Thread parts are the `parts` field. CSV import through the API takes the columns `caption, destinations, mode, scheduled_at, queue_account, media_id, media_url, first_comment, parts, utm_*, labels, same_asset_override`; unknown columns are rejected by name (map headers with `mapping`); every row is validated and reported separately, so one bad row never sinks the file. This is the API's bulk path; to switch tools with a preview first, use [Switching from another tool](/migrate). Every route: [API reference](/api-reference/introduction).
