@@ -1,8 +1,8 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "maple",
   "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "A1 Lane",
   "colors": {
     "primary": "#16A34A",
     "light": "#07C983",
