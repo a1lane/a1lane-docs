@@ -7,6 +7,22 @@ keywords: "compose, hilos, primer comentario, etiquetas utm, acortamiento de enl
 
 Qué puede hacer Compose más allá de un texto y un archivo.
 
+```mermaid
+flowchart LR
+    Base["Texto y archivos multimedia"] --> Addons
+
+    subgraph Addons["Complementos opcionales"]
+        AI["AI assist (foto/video o enlace/texto)"]
+        TF["Hilos y Primer comentario"]
+        UL["Etiquetas UTM y enlaces Bitly/Dub"]
+        PM["Miniatura de YouTube / Audio de Reel de IG"]
+        RC["Cadencia de repetición"]
+    end
+
+    Addons --> Val["Validación por plataforma"]
+    Val --> Out["Publicación y recibo de entrega (si falla un complemento, marca el recibo y nunca reenvía la publicación)"]
+```
+
 ## Primer comentario
 
 Define un primer comentario por publicación o por cuenta. Se publica una vez que la publicación ya está en esa plataforma, como un paso propio. Si falla, el recibo queda marcado y la publicación nunca vuelve a enviarse.

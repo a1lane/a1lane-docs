@@ -7,6 +7,30 @@ keywords: "solución de problemas, publicación fallida, recibo unconfirmed, rec
 
 Usa esta guía para diagnosticar por qué una publicación no salió en vivo, recuperar una entrega **Unconfirmed** sin crear duplicados, reconectar una cuenta caducada o resolver errores de facturación y de la API.
 
+```mermaid
+flowchart TD
+    Root{"¿Qué ocurrió?"}
+
+    Root --> B1["Couldn't publish"]
+    B1 --> B1a["Corrige la regla o el límite"]
+    B1a --> B1b["Reintento seguro"]
+
+    Root --> B2["Unconfirmed"]
+    B2 --> B2a["Nunca reintentes automáticamente (5 sondeos)"]
+    B2a --> B2b["Ejecuta un sondeo o revisa la plataforma"]
+
+    Root --> B3["Needs finishing in platform"]
+    B3 --> B3a["Abre el handoff pack"]
+    B3a --> B3b["Termina en la app"]
+
+    Root --> B4["La cuenta dejó de publicar"]
+    B4 --> B4a["Ejecuta un sondeo"]
+    B4a --> B4b["Reconecta en el navegador"]
+
+    Root --> B5["En pausa"]
+    B5 --> B5a["Revisa la gracia de 7 días, pausa manual o límite de $10 en X"]
+```
+
 ## Una publicación dice "Couldn't publish"
 
 **Couldn't publish** (`failed`) significa que no se publicó nada en ese destino. Es seguro corregir la causa y volver a intentarlo.

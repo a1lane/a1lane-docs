@@ -26,6 +26,13 @@ Trata el token como una contraseña: quien lo tenga puede actuar en ese espacio 
 
 **Un espacio de trabajo por token.** Un token se crea dentro de un espacio de trabajo y funciona solo allí. Para otro espacio de trabajo, crea un token allí.
 
+```mermaid
+flowchart LR
+    OAuth["Asistentes: OAuth 2.1 + PKCE S256"] -->|"/.well-known/oauth-authorization-server"| Workspace["Un espacio de trabajo por token"]
+    Token["Scripts / clientes sin OAuth: Token de espacio de trabajo plt_..."] -->|"Authorization: Bearer"| Workspace
+    Workspace --> Scopes["Permisos: read → write → publish (+ accounts independiente)"]
+```
+
 ### Permisos
 
 Cada permiso se suma al anterior, excepto la gestión de cuentas, que es independiente.

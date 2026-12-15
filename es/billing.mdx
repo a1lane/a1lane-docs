@@ -59,6 +59,28 @@ A1 Lane programa publicaciones y videos en YouTube, Instagram, Facebook Pages, X
 Los impuestos se calculan al finalizar la compra. El proceso de pago solicita tu dirección de facturación completa para calcularlos.
 </Note>
 
+```mermaid
+stateDiagram-v2
+    state "Registro (sin tarjeta, reloj en pausa)" as signup
+    state "Primera cuenta conectada (prueba de 30 días)" as trial
+    state "Plan de pago (Solo, Team, Pro, Agency)" as paid
+    state "Free ($0, 3 cuentas)" as free
+    state "Periodo de gracia de 7 días (la publicación continúa)" as grace
+    state "Publicación en pausa" as paused
+
+    [*] --> signup
+    signup --> trial : Conectar la primera cuenta
+    trial --> paid : Elegir un plan de pago
+    trial --> free : Termina la prueba (sin cargos)
+    free --> paid : Elegir un plan de pago en cualquier momento
+    paid --> free : Cancelar (activo hasta el fin del periodo)
+    paid --> grace : Falla un pago (Stripe reintenta)
+    grace --> paid : El pago se completa
+    grace --> paused : Sin pago tras 7 días
+    paused --> paid : El pago se completa
+    paused --> free : Reintentos agotados (3 cuentas siguen publicando)
+```
+
 ## Preguntas frecuentes sobre facturación
 
 ### ¿Qué pasa cuando termina la prueba?

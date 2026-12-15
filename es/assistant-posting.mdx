@@ -43,6 +43,24 @@ Estos son los nombres que usa la página de inicio de sesión cuando concedes ac
 
 Si tu espacio de trabajo requiere aprobación, una persona debe aprobar la publicación en A1 Lane antes de que pueda publicarse.
 
+```mermaid
+flowchart TD
+    subgraph Browser["Solo en el navegador (persona)"]
+        Connect["Conectar cuentas sociales"]
+        Approve["Aprobar publicaciones (cuando se requiere)"]
+    end
+
+    subgraph Assistant["Asistente mediante OAuth 2.1"]
+        Read["read (ver cuentas, publicaciones y recibos de entrega)"]
+        Write["write (borradores y archivos multimedia, predeterminado)"]
+        Publish["publish (programar/publicar, sujeto a aprobaciones)"]
+        Accounts["accounts (solo desconectar cuentas)"]
+        Read --> Write --> Publish
+    end
+
+    Publish -.->|"cuando se requiere aprobación"| Approve
+```
+
 ## Qué puede hacer el asistente
 
 Con A1 Lane conectado, un asistente puede:

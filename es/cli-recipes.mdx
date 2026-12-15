@@ -18,6 +18,19 @@ Usa un token de API de espacio de trabajo (`plt_…` con permisos `read`, `write
 | `2` | Aún no ha terminado: todavía hay destinos activos cuando se agotó `--timeout`. | Volver a comprobar más tarde con `postlane status POST_ID --receipts --wait`. |
 | `3` | Requiere atención: un destino fallido, incierto o bloqueado, o una cuenta con problemas de estado. | Ejecutar `postlane attention` y avisar a una persona; nunca reenviar a ciegas una publicación incierta. |
 
+```mermaid
+flowchart TD
+    Cmd["postlane create --wait --timeout 300"]
+    Cmd --> E0["Salida 0: Resuelto"]
+    E0 --> A0["Aprobar trabajo"]
+    Cmd --> E1["Salida 1: Error"]
+    E1 --> A1["Fallar trabajo, inspeccionar JSON"]
+    Cmd --> E2["Salida 2: Aún activo"]
+    E2 --> A2["Volver a comprobar con postlane status --receipts --wait"]
+    Cmd --> E3["Salida 3: Requiere atención"]
+    E3 --> A3["Ejecutar postlane attention, avisar a una persona"]
+```
+
 ```yaml
 name: Publish release post
 

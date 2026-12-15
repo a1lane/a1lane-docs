@@ -36,6 +36,15 @@ El mismo método para todas las plataformas:
 4. Comparar la visibilidad que solicitamos con la visibilidad que informa la plataforma.
 5. Donde sea posible, comprobar también la publicación desde un navegador sin sesión iniciada (la comprobación humana).
 
+```mermaid
+flowchart LR
+    S1["1. Publicar en cuenta controlada"] --> S2["2. Registrar respuesta de publicación"]
+    S2 --> S3["3. Lectura de vuelta por API oficial con ID"]
+    S3 --> S4["4. Comparar visibilidad solicitada frente a informada"]
+    S4 --> S5["5. Comprobación en navegador sin sesión"]
+    S5 --> Out["Registro público de evidencia con fecha"]
+```
+
 - **LinkedIn:** LinkedIn acepta la publicación y devuelve su ID. Las publicaciones de LinkedIn se entregan, pero LinkedIn no nos permite leerlas de vuelta, por lo que sus recibos dicen Delivered (limited) y no afirman que se haya comprobado la publicación en vivo. No hay ningún experimento con fecha registrado en esta tabla.
 - **Telegram:** Telegram confirma el envío, pero A1 Lane no puede comprobar la publicación después. No hay ningún experimento con fecha registrado en esta tabla.
 
