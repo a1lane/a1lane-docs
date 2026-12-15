@@ -1,0 +1,35 @@
+---
+title: "publish_post"
+description: "Publica, programa o envía un borrador para aprobación."
+---
+
+Grupo: **Programar y gestionar**. Publica, programa, envía para aprobación, repite, pausa, cancela o retira publicaciones; desconecta una cuenta.
+
+## Qué hace
+
+Úsala cuando el usuario pida publicar o compartir un borrador guardado: ahora mismo, en una fecha y hora concretas o en la siguiente franja libre de publicación de una cuenta; o bien, en un espacio de trabajo que requiera aprobación, para enviarlo a su equipo, cliente o responsable para su visto bueno. Publicar hace visible la publicación en cada plataforma y no se puede deshacer con esta herramienta (remove_post action unpublish elimina una publicación en vivo). Antes de publicar, confirma con el usuario las cuentas, el texto y la hora; repite al usuario la hora que devuelve el resultado en su zona horaria (scheduledAtLocal). Algunas cuentas requieren que el usuario termine el proceso en la app de la plataforma; list_posts view attention muestra cuáles. Un destino de X se rechaza (x.cost) salvo que options.x_cost_acknowledged sea true; establécelo mediante save_draft una vez que el usuario confirme el coste de X. Requiere el permiso publish; una publicación que aún necesite aprobación se rechaza indicando el motivo. mode approval mueve el borrador a pendiente de aprobación y nunca publica (permiso write); los aprobadores deciden en A1 Lane. Para modificar una publicación programada usa save_draft.
+
+Annotations: destructive, openWorld.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `post_id` | string | obligatorio | ID de publicación (post_…) de save_draft, list_posts o un recibo. |
+| `mode` | string | opcional | now envía de inmediato; scheduled envía en scheduled_at o, en su defecto, en la hora planificada; queue ocupa la siguiente franja libre de queue_account_id; approval envía el borrador para aprobación en lugar de publicar. Obligatorio salvo que scheduled_at, queue_account_id o una hora planificada lo impliquen. |
+| `scheduled_at` | string | opcional | Cuándo enviar, para mode scheduled: ISO-8601 con desplazamiento UTC explícito, por ejemplo 2026-11-09T09:00:00-08:00 o 2026-11-09T17:00:00Z. Una hora sin desplazamiento se rechaza: si el usuario no indicó ninguna, pregunta a qué zona horaria se refiere o indica la que asumes antes de llamar. El resultado devuelve la hora en la propia zona horaria del usuario. |
+| `queue_account_id` | string | opcional | ID de cuenta (acc_…) cuyo horario de publicación elige la hora, para mode queue. |
+| `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (8-200 caracteres de A-Z a-z 0-9 . _ : -). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
+
+## Qué devuelve
+
+- repite al usuario la hora que devuelve el resultado en su zona horaria (scheduledAtLocal).
+- una publicación que aún necesite aprobación se rechaza indicando el motivo.
+
+## Argumentos de ejemplo
+
+```json
+{"post_id": "post_…"}
+```
+
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.

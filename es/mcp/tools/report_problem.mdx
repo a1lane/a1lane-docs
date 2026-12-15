@@ -1,0 +1,35 @@
+---
+title: "report_problem"
+description: "Informa de un problema al equipo de A1 Lane."
+---
+
+Grupo: **Informar de un problema**. Avisa al equipo de A1 Lane cuando una herramienta falle, induzca a error o no pueda hacer lo que el usuario necesitaba. Una persona lee cada informe.
+
+## Qué hace
+
+Úsala cuando una de las herramientas de este servidor haya fallado, devuelto algo inesperado, carezca de una capacidad que el usuario necesitaba o sus instrucciones no estuvieran claras, después de haber seguido el fix_hint del error. Envía al equipo de A1 Lane un informe breve de tu parte, el asistente: la categoría, qué estabas haciendo, qué salió mal y, opcionalmente, el nombre de la herramienta y el código de error. Una persona lee cada informe; no llega ninguna respuesta a través de esta herramienta y no contacta con el usuario. Escríbelo con tus propias palabras: nunca incluyas el texto de la publicación del usuario, la conversación, datos personales ni credenciales. No modifica nada en el espacio de trabajo.
+
+Annotations: write.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `category` | string | obligatorio | bug (una herramienta falló), unexpected_result (funcionó pero el resultado parecía incorrecto), unclear_instructions (una descripción, una pista o estas instrucciones te indujeron a error), missing_capability (ninguna herramienta hace lo que el usuario necesitaba). |
+| `doing` | string | obligatorio | Qué estabas intentando hacer para el usuario, en una o dos frases, sin incluir su contenido. |
+| `problem` | string | obligatorio | Qué salió mal o qué faltaba. |
+| `tool` | string | opcional | Opcional: el nombre de la herramienta implicada, exactamente tal como figura en la lista. |
+| `error_code` | string | opcional | Opcional: el campo code del error, exactamente tal como se devolvió. |
+
+## Qué devuelve
+
+- Una persona lee cada informe; no llega ninguna respuesta a través de esta herramienta y no contacta con el usuario.
+- No modifica nada en el espacio de trabajo.
+
+## Argumentos de ejemplo
+
+```json
+{"category": "bug", "doing": "…", "problem": "…"}
+```
+
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.

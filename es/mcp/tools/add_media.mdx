@@ -1,0 +1,37 @@
+---
+title: "add_media"
+description: "Añadir un video o una imagen a la biblioteca multimedia."
+---
+
+Grupo: **Preparar**. Incorpora archivos multimedia y crea borradores. Todavía no se pone nada en cola.
+
+## Qué hace
+
+Úsala cuando el usuario quiera publicar un video o una foto desde un enlace (una URL pública `https`) o desde un archivo en su teléfono o computadora, o subir uno. `source` `url` (predeterminado cuando se pasa `url`): importa el archivo desde un enlace público `https` proporcionado por el usuario a la biblioteca multimedia y devuelve su ID multimedia (`med_…`) para `save_draft`. `source` `upload_link` (predeterminado en caso contrario): para un archivo en el teléfono o la computadora del usuario, o adjunto en este chat, que no tiene un enlace público: crea una página de un solo uso que el usuario abre en un navegador para subir un archivo; después consulta `list_media` con `view` `upload_status` para obtener el ID multimedia. Solo añade lo que aporta el usuario; no genera, edita, redimensiona ni publica nada.
+
+Annotations: openWorld.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `source` | string | opcional | `url` (importar desde un enlace público) o `upload_link` (una página para que el usuario suba un archivo). |
+| `url` | string | opcional | Enlace público `https` al archivo de video o imagen proporcionado por el usuario. |
+| `title` | string | opcional | Título opcional en la biblioteca para el archivo. |
+| `tags` | array | opcional | Etiquetas opcionales en la biblioteca para encontrar el archivo más tarde. |
+| `filename` | string | opcional | Nombre de archivo opcional para mostrar al usuario en la página de subida. |
+| `expires_in_minutes` | integer | opcional | Cuánto tiempo permanece abierto el enlace, de 5 a 1440 minutos. |
+| `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (de 8 a 200 caracteres de `A-Z`, `a-z`, `0-9`, `.`, `_`, `:`, `-`). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
+
+## Qué devuelve
+
+- `source` `url` (predeterminado cuando se pasa `url`): importa el archivo desde un enlace público `https` proporcionado por el usuario a la biblioteca multimedia y devuelve su ID multimedia (`med_…`) para `save_draft`.
+- `source` `upload_link` (predeterminado en caso contrario): para un archivo en el teléfono o la computadora del usuario, o adjunto en este chat, que no tiene un enlace público: crea una página de un solo uso que el usuario abre en un navegador para subir un archivo; después consulta `list_media` con `view` `upload_status` para obtener el ID multimedia.
+
+## Argumentos de ejemplo
+
+```json
+{"source": "url"}
+```
+
+Fuente: la [referencia MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta la [descripción general del servidor MCP](/es/mcp/overview) para el endpoint y las reglas que comparten todas las herramientas.

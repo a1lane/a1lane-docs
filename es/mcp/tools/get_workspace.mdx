@@ -1,0 +1,31 @@
+---
+title: "get_workspace"
+description: "Obtener el espacio de trabajo, el plan y los límites de A1 Lane."
+---
+
+Grupo: **Orientarse**. Consulta qué hay conectado, qué acepta cada plataforma y qué existe ya.
+
+## Qué hace
+
+Úsala cuando el usuario pregunte por su espacio de trabajo de A1 Lane: cuál es este, cuál es su plan, si puede crear otro espacio de trabajo, cuántas cuentas o publicaciones en cola caben todavía, si las publicaciones necesitan aprobación, cuál es su zona horaria o por qué la publicación está pausada; y antes de redactar un texto de publicación, para consultar las reglas de marca. `view` `settings` (predeterminado) devuelve el nombre y el ID del espacio de trabajo, la zona horaria, la regla de aprobación, los permisos de esta conexión, el plan y el estado de facturación (con la dirección de la guía de facturación) y cada límite junto al uso actual, incluidos los espacios de trabajo en la cuenta de facturación (`null` significa ilimitado). `view` `brand_instructions` devuelve las instrucciones de marca que guardaron los propietarios del espacio de trabajo: afirmaciones aprobadas, frases prohibidas, estilo de texto y valores predeterminados (hashtags, llamada a la acción, enlaces); redacta a partir de ellas en lugar de adivinar; A1 Lane no las hace cumplir automáticamente. Es de solo lectura. No puede pagar ni mejorar el plan (entrega la dirección de la guía de facturación) y cubre únicamente este espacio de trabajo; para cuentas usa `list_accounts`.
+
+Annotations: readOnly, idempotent.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `view` | string | opcional | `settings` (predeterminado): espacio de trabajo, plan y límites. `brand_instructions`: las reglas de marca guardadas para los textos. |
+
+## Qué devuelve
+
+- `view` `settings` (predeterminado) devuelve el nombre y el ID del espacio de trabajo, la zona horaria, la regla de aprobación, los permisos de esta conexión, el plan y el estado de facturación (con la dirección de la guía de facturación) y cada límite junto al uso actual, incluidos los espacios de trabajo en la cuenta de facturación (`null` significa ilimitado).
+- `view` `brand_instructions` devuelve las instrucciones de marca que guardaron los propietarios del espacio de trabajo: afirmaciones aprobadas, frases prohibidas, estilo de texto y valores predeterminados (hashtags, llamada a la acción, enlaces); redacta a partir de ellas en lugar de adivinar; A1 Lane no las hace cumplir automáticamente.
+
+## Argumentos de ejemplo
+
+```json
+{"view": "settings"}
+```
+
+Fuente: la [referencia MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta la [descripción general del servidor MCP](/es/mcp/overview) para el endpoint y las reglas que comparten todas las herramientas.

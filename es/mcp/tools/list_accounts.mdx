@@ -1,0 +1,32 @@
+---
+title: "list_accounts"
+description: "Listar cuentas sociales conectadas."
+---
+
+Grupo: **Orientarse**. Consulta qué hay conectado, qué acepta cada plataforma y qué existe ya.
+
+## Qué hace
+
+Úsala cuando el usuario pregunte qué cuentas de redes sociales están conectadas a A1 Lane para publicar, en qué cuenta publicar, si alguna necesita reconectarse o cómo conectar una nueva. `view` `accounts` (predeterminado) devuelve cada cuenta con su plataforma, identificador, ID de cuenta (`acc_…`), estado de salud (`ok`, `credential_invalid`, `action_required_in_app`, `unknown`) y horario de franjas de publicación, además de la dirección de la página **Connect** y las plataformas en las que hoy se puede conectar una cuenta nueva. `view` `connect_link` devuelve la dirección de la página **Connect** y, para cada plataforma (o la indicada en `platform`), si hoy se puede conectar una cuenta nueva, una nota sobre su disponibilidad y cualquier requisito previo (por ejemplo, Instagram necesita una cuenta vinculada a una página de Facebook). Un asistente no puede conectar una cuenta por sí mismo: entrega al usuario la dirección de la página **Connect**, espera a que diga que ha terminado y luego vuelve a llamar a `list_accounts` para confirmar la nueva cuenta y su estado de salud. No la uses para seguidores, audiencias, comentarios, mensajes ni analíticas de perfil: A1 Lane no almacena ninguno de esos datos.
+
+Annotations: readOnly, idempotent.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `view` | string | opcional | `accounts` (predeterminado): las cuentas conectadas. `connect_link`: la dirección de la página **Connect** y la disponibilidad de cada plataforma. |
+| `platform` | string | opcional | Solo para `view` `connect_link`: una plataforma concreta a describir; omítelo para todas las plataformas. |
+
+## Qué devuelve
+
+- `view` `accounts` (predeterminado) devuelve cada cuenta con su plataforma, identificador, ID de cuenta (`acc_…`), estado de salud (`ok`, `credential_invalid`, `action_required_in_app`, `unknown`) y horario de franjas de publicación, además de la dirección de la página **Connect** y las plataformas en las que hoy se puede conectar una cuenta nueva.
+- `view` `connect_link` devuelve la dirección de la página **Connect** y, para cada plataforma (o la indicada en `platform`), si hoy se puede conectar una cuenta nueva, una nota sobre su disponibilidad y cualquier requisito previo (por ejemplo, Instagram necesita una cuenta vinculada a una página de Facebook).
+
+## Argumentos de ejemplo
+
+```json
+{"view": "accounts"}
+```
+
+Fuente: la [referencia MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta la [descripción general del servidor MCP](/es/mcp/overview) para el endpoint y las reglas que comparten todas las herramientas.

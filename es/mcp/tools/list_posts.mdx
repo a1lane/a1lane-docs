@@ -1,0 +1,39 @@
+---
+title: "list_posts"
+description: "Listar publicaciones, problemas, repeticiones y lotes."
+---
+
+Grupo: **Orientarse**. Consulta qué hay conectado, qué acepta cada plataforma y qué existe ya.
+
+## Qué hace
+
+Úsala cuando el usuario pida ver las publicaciones que redactó, programó o publicó mediante A1 Lane, qué necesita corrección, qué publicaciones se repiten o cómo va un lote. `view` `posts` (predeterminado): publicaciones con el estado de cada destino, de la más reciente a la más antigua; filtra con `status` (como `active`, `draft`, `scheduled`, `published` o `failed`); pagina con `limit` y `offset` (`nextOffset`). `view` `attention`: la lista de elementos que requieren atención (entregas fallidas o inciertas, publicaciones que el usuario debe terminar en la app de una plataforma, publicaciones retenidas, bloqueadas o marcadas, aprobaciones pendientes, cuentas por reconectar), cada una con su acción; corrige una con `resolve_attention`. `view` `repeats`: cada serie recurrente (o una sola, con `repeat_id`; estado `active`, `paused`, `stopped` o `done`) con su intervalo, próximas horas y las publicaciones creadas en cada ocurrencia. `view` `batch` (`batch_id` devuelto por `submit_batch`): cada publicación con el estado de cada destino y los recuentos del lote: en vivo, pendientes, confirmadas por una persona, detenidas. No modifica nada. No sirve para comentarios de una publicación (usa `list_post_comments`) ni seguidores: A1 Lane no lee ninguno.
+
+Annotations: readOnly, idempotent.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `view` | string | opcional | `posts` (predeterminado), `attention` (qué necesita corrección), `repeats` (series recurrentes) o `batch` (entrega de un lote). |
+| `status` | string | opcional | `view` `posts`: un estado de publicación o agrupación (`active`, `attention`, `all`…); un valor desconocido se rechaza con la lista válida. `view` `repeats`: `active`, `paused`, `stopped` o `done`. |
+| `limit` | integer | opcional | Vistas `posts` y `attention`: cuántos elementos devolver, de 1 a 200. |
+| `offset` | integer | opcional | Vistas `posts` y `attention`: el `nextOffset` devuelto por una respuesta anterior. |
+| `repeat_id` | string | opcional | Solo para `view` `repeats`: una serie (`rcy_…`) obtenida de `repeat_post` o de `list_posts` con `view` `repeats`. |
+| `upcoming` | integer | opcional | Solo para `view` `repeats`: cuántas horas de próximas ocurrencias mostrar por serie, de 1 a 20. |
+| `batch_id` | string | opcional | Solo para `view` `batch`: el ID de lote (`batch_…`) devuelto por `submit_batch`. |
+
+## Qué devuelve
+
+- `view` `posts` (predeterminado): publicaciones con el estado de cada destino, de la más reciente a la más antigua; filtra con `status` (como `active`, `draft`, `scheduled`, `published` o `failed`); pagina con `limit` y `offset` (`nextOffset`).
+- `view` `attention`: la lista de elementos que requieren atención (entregas fallidas o inciertas, publicaciones que el usuario debe terminar en la app de una plataforma, publicaciones retenidas, bloqueadas o marcadas, aprobaciones pendientes, cuentas por reconectar), cada una con su acción; corrige una con `resolve_attention`.
+- `view` `repeats`: cada serie recurrente (o una sola, con `repeat_id`; estado `active`, `paused`, `stopped` o `done`) con su intervalo, próximas horas y las publicaciones creadas en cada ocurrencia.
+- `view` `batch` (`batch_id` devuelto por `submit_batch`): cada publicación con el estado de cada destino y los recuentos del lote: en vivo, pendientes, confirmadas por una persona, detenidas.
+
+## Argumentos de ejemplo
+
+```json
+{"view": "posts"}
+```
+
+Fuente: la [referencia MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta la [descripción general del servidor MCP](/es/mcp/overview) para el endpoint y las reglas que comparten todas las herramientas.

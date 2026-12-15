@@ -1,0 +1,32 @@
+---
+title: "search_instagram_audio"
+description: "Buscar audio de Instagram para un Reel."
+---
+
+Grupo: **Orientarse**. Consulta qué hay conectado, qué acepta cada plataforma y qué existe ya.
+
+## Qué hace
+
+Úsala cuando el usuario quiera música, un sonido en tendencia u otro audio en un Reel de Instagram. Busca en el catálogo de audio de Instagram para una cuenta de Instagram conectada: indica `query` para buscar canciones, artistas o sonidos; déjalo vacío para obtener lo que es tendencia ahora. Devuelve pistas con un `id` (`ig_audio_…`), título, artista, duración y una `previewUrl` temporal. Para adjuntar una pista, define `options.audio` en la entrada `destinations` de la cuenta de Instagram como `{"id": "ig_audio_…"}` en `save_draft`, con `audio_volume` y `video_volume` opcionales del 1 al 100. El audio funciona solo en un Reel (un video) y siempre empieza en 0:00. Requiere una cuenta de Instagram conectada mediante Facebook Login. Si la pista deja de estar disponible en el momento de publicar, esa entrega falla con `audio_unavailable`; el Reel nunca se publica sin ella.
+
+Annotations: readOnly, idempotent, openWorld.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `account_id` | string | obligatorio | El ID de cuenta de Instagram (`acc_…`) obtenido de `list_accounts` en cuyo catálogo de audio se buscará. Los resultados corresponden al catálogo que Instagram ofrece a aplicaciones de terceros y pueden diferir de la app de Instagram. |
+| `query` | string | opcional | Canción, artista o sonido a buscar; vacío u omitido devuelve lo que es tendencia ahora. Una `previewUrl` caduca: vuelve a buscar para obtener una nueva. |
+| `type` | string | opcional | `music` o `original_sound` (sonidos compartidos por otros usuarios de Instagram); omítelo para ambos. |
+
+## Qué devuelve
+
+- Devuelve pistas con un `id` (`ig_audio_…`), título, artista, duración y una `previewUrl` temporal.
+
+## Argumentos de ejemplo
+
+```json
+{"account_id": "acc_…"}
+```
+
+Fuente: la [referencia MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta la [descripción general del servidor MCP](/es/mcp/overview) para el endpoint y las reglas que comparten todas las herramientas.

@@ -1,0 +1,34 @@
+---
+title: "remove_post"
+description: "Cancela, retira o elimina una publicación."
+---
+
+Grupo: **Programar y gestionar**. Publica, programa, envía para aprobación, repite, pausa, cancela o retira publicaciones; desconecta una cuenta.
+
+## Qué hace
+
+Úsala cuando el usuario pida cancelar o desprogramar una publicación, retirar una publicación ya publicada o eliminar una publicación. Elige la acción que corresponda; pregunta si no está claro. action cancel: detiene una publicación en cola o programada; las cuentas aún no enviadas se cancelan, una publicación que la plataforma mantiene programada se retira y una cuenta cuya solicitud pudo haber llegado a la plataforma se marca como uncertain (permiso publish). action unpublish: elimina la publicación en vivo de sus plataformas, o de un solo destino con destination_id, y requiere acknowledge=true tras la confirmación del usuario; solo se considera completado cuando la lectura de vuelta muestra que la publicación desapareció, y cuando una plataforma no tiene API de eliminación devuelve los pasos para eliminarla en la app (permiso publish). action delete_record: elimina únicamente el registro propio de A1 Lane de un borrador o publicación finalizada y su recibo; NO elimina nada de ninguna plataforma; una publicación en cola debe cancelarse primero, y una que siga en vivo donde A1 Lane pueda eliminarla se rechaza hasta retirarla (permiso write). Si en su lugar quieres pausar las publicaciones, usa manage_accounts action pause.
+
+Annotations: destructive, idempotent, openWorld.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `post_id` | string | obligatorio | ID de publicación (post_…) de save_draft, list_posts o un recibo. |
+| `action` | string | obligatorio | cancel (detiene una publicación programada), unpublish (elimina una publicación en vivo de las plataformas) o delete_record (elimina solo el registro de A1 Lane). |
+| `destination_id` | string | opcional | Solo para action unpublish: la copia de una cuenta (dst_…) obtenida de get_receipt o list_posts view attention; omítelo para todas las cuentas. |
+| `acknowledge` | boolean | opcional | Para action unpublish: true después de que el usuario confirme la retirada. |
+| `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (8-200 caracteres de A-Z a-z 0-9 . _ : -). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
+
+## Qué devuelve
+
+- solo se considera completado cuando la lectura de vuelta muestra que la publicación desapareció, y cuando una plataforma no tiene API de eliminación devuelve los pasos para eliminarla en la app (permiso publish).
+
+## Argumentos de ejemplo
+
+```json
+{"post_id": "post_…", "action": "cancel"}
+```
+
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.

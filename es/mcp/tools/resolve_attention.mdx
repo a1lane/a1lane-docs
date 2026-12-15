@@ -1,0 +1,35 @@
+---
+title: "resolve_attention"
+description: "Corrige un problema de entrega."
+---
+
+Grupo: **Verificar y recuperar**. Consulta el recibo; resuelve lo que no llegó a publicarse; entrega el último paso a una persona.
+
+## Qué hace
+
+Úsala cuando el usuario pida corregir, reintentar o reenviar una publicación fallida, o despejar un elemento de list_posts view attention. "probe" consulta a la plataforma si una entrega incierta llegó a publicarse realmente; pruébalo siempre antes de cualquier reenvío forzado. "retry" reenvía los destinos que fallaron con certeza; los inciertos se rechazan. "release" envía una publicación retenida como posible duplicado. "acknowledge_force_retry" reenvía un destino incierto que podría estar ya en vivo, por lo que es posible crear una publicación duplicada: úsalo solo después de que el usuario acepte explícitamente ese riesgo y pasa acknowledge=true. "confirm_deleted" registra que el usuario la eliminó en la app de la plataforma (acknowledge=true); "delete_check" verifica esa eliminación por lectura de vuelta ahora. Ambos requieren destination_id. `missed_*` decide qué hacer con una publicación retenida pasada su hora. Requiere el permiso publish.
+
+Annotations: destructive, openWorld.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `post_id` | string | obligatorio | ID de publicación (post_…) de save_draft, list_posts o un recibo. |
+| `action` | string | obligatorio | Consulta la descripción de la herramienta. Para una entrega incierta cuyas comprobaciones automáticas se agotaron, "mark_resolved" registra que el usuario la vio en vivo (solo en rutas sin lectura de vuelta) y "report_not_live" que comprobó que no está allí. Ninguno reenvía; ambos requieren destination_id y acknowledge=true. |
+| `destination_id` | string | opcional | ID de destino (dst_…) de get_receipt o list_posts view attention: la copia de la publicación correspondiente a una cuenta. |
+| `at` | string | opcional | Nueva hora, formato ISO-8601. |
+| `acknowledge` | boolean | opcional | Establécelo en true solo después de que el usuario acepte el riesgo indicado; obligatorio para acknowledge_force_retry, confirm_deleted, mark_resolved y report_not_live. |
+| `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (8-200 caracteres de A-Z a-z 0-9 . _ : -). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
+
+## Qué devuelve
+
+La referencia no enumera los campos de resultado de esta herramienta. Su tabla de errores indica, para un destino incierto: "Ejecuta primero resolve_attention action=probe; si el sondeo informa que está ausente, reintenta normalmente. Forzar el reenvío requiere acknowledge_force_retry con acknowledge=true."
+
+## Argumentos de ejemplo
+
+```json
+{"post_id": "post_…", "action": "probe"}
+```
+
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.

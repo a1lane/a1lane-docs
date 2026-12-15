@@ -1,0 +1,134 @@
+---
+title: "Configuración del asistente"
+sidebarTitle: "Configuración del asistente"
+description: "Dos formas de entrar, el bucle de cinco herramientas y una publicación de principio a fin hasta obtener un recibo verificado."
+keywords: "configuración asistente, bucle cinco herramientas, save_draft publish_post get_receipt, muestra recibo mastodon, telegram limitado"
+---
+
+Dos formas de entrar: la aplicación web ([guía rápida](/es/quickstart)) o un asistente. Ambas ejecutan el mismo bucle y las mismas protecciones de entrega. La ruta del asistente usa la superficie de herramientas de la [referencia MCP](/es/mcp/overview), generada desde el servidor en ejecución, así que las herramientas listadas allí son las que tu asistente puede invocar.
+
+Una **cuenta conectada** es el perfil social que vinculaste en la página **Connections**.
+
+## El bucle, en llamadas a herramientas
+
+- [`get_analytics`](/es/mcp/tools/get_analytics): Obtener interacción, mejores horarios y resúmenes de entrega
+- [`list_accounts`](/es/mcp/tools/list_accounts): Listar cuentas sociales conectadas
+- [`save_draft`](/es/mcp/tools/save_draft): Crear, editar o copiar un borrador de publicación social
+- [`publish_post`](/es/mcp/tools/publish_post): Publicar, programar o enviar un borrador a aprobación
+- [`get_receipt`](/es/mcp/tools/get_receipt): Obtener el recibo de entrega de una publicación
+
+```text The five-tool loop
+get_analytics → list_accounts → save_draft → publish_post → get_receipt
+```
+
+## Una publicación, de principio a fin
+
+Las cinco llamadas siguientes son las que hace tu asistente. Los argumentos siguen los esquemas de la [referencia MCP](/es/mcp/overview); el destino es Mastodon, porque es la primera publicación que un nuevo desarrollador puede reproducir sin pasar por una revisión de aplicación de plataforma.
+
+**Créala como borrador** con `save_draft`:
+
+```json save_draft arguments
+{
+  "caption": "A weekend outside",
+  "destinations": [
+    {
+      "account_id": "acc_…"
+    }
+  ]
+}
+```
+
+**Prográmala** con `publish_post`. Responde con la publicación programada para el sábado a las 09:00 PT:
+
+```json publish_post arguments
+{
+  "post_id": "post_…",
+  "mode": "scheduled",
+  "scheduled_at": "2026-09-19T09:00:00-07:00",
+  "idempotency_key": "weekend-outside-0001"
+}
+```
+
+**Léela de vuelta** con `get_receipt` usando `view: verification`. La respuesta, presentada como el recibo que muestra el producto:
+
+<Note>
+**Muestra.** Un ejemplo almacenado del recibo: no se consultó ninguna publicación para producir esta página.
+</Note>
+
+**Recibo de entrega (Muestra)**: A weekend outside. Mastodon · @northcoast@mastodon.example
+
+| Campo | Solicitado | Lo que volvió | |
+| --- | --- | --- | --- |
+| Programado | Sáb 09:00 PT | Sáb 09:01 PT | ✓ |
+| Visibilidad | Pública | Pública | ✓ |
+| Título | A weekend outside | Coincide | ✓ |
+| ID de publicación | | devuelto por Mastodon | |
+
+**Verified live: leído de vuelta desde Mastodon.** Comprobado sáb 09:01 PT. READ BACK · VERIFIED
+
+La misma respuesta tal como la lee la máquina:
+
+```json get_receipt (view verification) result (sample)
+{"posts": [{"postId": "post_…", "status": "published", "destinations": [{"id": "dst_…", "platform": "mastodon", "status": "published", "verified": true, "url": "https://mastodon.example/@northcoast/…", "stage": "verify", "message": "Read back from Mastodon: public, caption matches."}], "allVerified": true}]}
+```
+
+### En un canal limitado
+
+En un canal limitado la misma llamada termina de otra forma y explica por qué:
+
+**Recibo de entrega (Muestra)**: A weekend outside. Telegram · @northcoast
+
+| Campo | Solicitado | Lo que volvió | |
+| --- | --- | --- | --- |
+| Programado | Sáb 09:00 PT | Sáb 09:00 PT | ✓ |
+| Lectura de vuelta | | No es posible en esta plataforma | |
+
+**Delivered (limited).** Enviado sáb 09:00 PT. Telegram no tiene lectura de vuelta. El recibo registra la propia respuesta de envío de Telegram y lo indica así.
+
+## El procedimiento
+
+Un único procedimiento para todos los asistentes. Un paso marcado como compartido ejecuta las mismas herramientas del servidor sin importar qué asistente las llame; solo cambia el paso de conexión, y las diferencias aparecen indicadas debajo.
+
+<Steps>
+  <Step title="Conectar mediante OAuth">
+    ```text MCP endpoint
+    https://a1lane.ai/mcp/v1
+    ```
+
+    Inicia sesión (o regístrate sobre la marcha), elige el espacio de trabajo y decide qué puede hacer el asistente: `read`, `write`, `publish` o `accounts`.
+
+    `publish` permite al asistente publicar en tus cuentas conectadas; los borradores siguen siendo el valor predeterminado.
+
+    - **Claude difiere.** En **Customize → Connectors**, añade un conector personalizado y pega el endpoint. Claude descubre el servidor OAuth y abre la página de inicio de sesión.
+    - **ChatGPT difiere.** En **Plugins**, elige **+ → Add custom MCP server**, donde tu espacio de trabajo lo permita. Pega el endpoint como Server URL y elige OAuth; ChatGPT abre la página de inicio de sesión.
+    - **Grok difiere.** Añade el endpoint como servidor MCP remoto, donde tu plan lo ofrezca. Grok descubre el servidor OAuth y abre la página de inicio de sesión.
+  </Step>
+  <Step title="Añadir archivos multimedia (cuando la publicación lleva un archivo)">
+    Compartido: igual para los tres asistentes.
+
+    Pide un enlace de subida. El asistente llama a `add_media` con `source: upload_link`; suelta el archivo en esa página y el asistente continúa con `list_media` usando `view: upload_status` hasta que el archivo esté listo. Los archivos nunca pasan por el chat.
+  </Step>
+  <Step title="Crear borrador">
+    Compartido: igual para los tres asistentes.
+
+    Pide un borrador; el asistente llama a `save_draft`. Los borradores son el comportamiento predeterminado: nada se publica sin el permiso `publish` y una programación.
+  </Step>
+  <Step title="Programar">
+    Compartido: igual para los tres asistentes.
+
+    Pídele que lo programe; llama a `publish_post` con una hora, `"now"` o la cola de la cuenta.
+  </Step>
+  <Step title="Leer el recibo">
+    Compartido: igual para los tres asistentes.
+
+    Pregunta "¿se publicó?"; llama a `get_analytics` con `report: delivery_digest` o a `get_receipt` con `view: verification` y responde a partir del recibo de entrega (leído de vuelta desde la plataforma cuando lo admite), con el enlace de la plataforma.
+  </Step>
+</Steps>
+
+## Cuando un paso te necesita en un navegador
+
+Algunos pasos solo puede completarlos una persona: conectar una cuenta, verificar la dirección de correo del propietario o aprobar una publicación. Cuando aparece uno, el resultado de la herramienta incluye un bloque `humanAction` con un enlace a una página de este servicio, una frase indicando qué hacer y el nombre de la herramienta que debe llamarse después. Tu asistente te entrega el enlace, dice la frase y se detiene. Cuando le dices que el paso está hecho, llama a esa herramienta; el estado de la publicación cambia solo según lo que esa herramienta devuelva. Nunca rellena, omite ni parafrasea una página de consentimiento o inicio de sesión: tú completas ese paso por tu cuenta y vuelves con el asistente.
+
+Cursor y otros clientes MCP: consulta las páginas de la pestaña Clients, por ejemplo [Cursor](/es/clients/cursor) y [Cualquier cliente MCP](/es/clients/any-client).
+
+Las fichas en directorios de nuestro conector de asistente no constituyen aprobaciones de las plataformas.

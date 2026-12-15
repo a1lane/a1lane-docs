@@ -1,0 +1,43 @@
+---
+title: "repeat_post"
+description: "Repite una publicación de forma programada."
+---
+
+Grupo: **Programar y gestionar**. Publica, programa, envía para aprobación, repite, pausa, cancela o retira publicaciones; desconecta una cuenta.
+
+## Qué hace
+
+Úsala cuando el usuario pida repetir, reciclar o volver a compartir una publicación de forma programada (por ejemplo cada 7 días o 5 veces), o pausar, reanudar o detener una publicación repetitiva. action create (predeterminada): inicia una serie de repeticiones sobre una publicación existente; cada repetición crea una publicación NUEVA copiada de ella con su propio recibo y la original nunca se vuelve a enviar. Las publicaciones de X, TikTok, LinkedIn y Pinterest no se pueden repetir y Bluesky y Discord limitan el número; el rechazo indica cuál. Lee al usuario el intervalo y la fecha de la primera repetición, obtén su confirmación y luego pasa acknowledge en true. Acciones pause, resume y stop (repeat_id): pause detiene las nuevas repeticiones hasta que se reanude; resume reinicia en la siguiente repetición que quede por delante, omitiendo las que vencieron durante la pausa; stop finaliza la serie de forma definitiva. Ninguna afecta a publicaciones ya creadas. Confirma stop primero. Requiere el permiso publish. Para ver las series usa list_posts con view repeats.
+
+Annotations: destructive, openWorld.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `action` | string | opcional | create (predeterminada) inicia una serie sobre post_id; pause, resume o stop modifican la serie repeat_id. |
+| `repeat_id` | string | opcional | Acciones pause, resume y stop: la serie (rcy_…) de repeat_post o list_posts view repeats. |
+| `post_id` | string | opcional | La publicación que se va a repetir (post_…), normalmente una ya publicada o programada. |
+| `every_days` | number | opcional | Días entre repeticiones, por ejemplo 7 para semanal o 0.5 para dos veces al día (al menos 1/24, una hora; Facebook, Instagram, Threads, Bluesky, Discord y Telegram requieren 1 o más). |
+| `times` | integer | opcional | Opcional: detiene la serie tras este número de repeticiones (Bluesky permite como máximo 12 y Discord 30). Si también se indica end_at, aplica lo que ocurra primero; sin ninguno de los dos, la serie continúa hasta detenerse. |
+| `end_at` | string | opcional | Opcional: última fecha en la que puede salir una repetición, en formato ISO-8601 con desplazamiento UTC explícito. Una repetición que caiga exactamente en esa fecha sigue saliendo. |
+| `start_at` | string | opcional | Opcional: cuándo sale la primera repetición, en formato ISO-8601 con desplazamiento UTC explícito. Por defecto: un intervalo después de la hora de la propia publicación. |
+| `mode` | string | opcional | queue reserva cada repetición en la siguiente franja libre de queue_account_id; now publica en la hora de cada repetición. Por defecto: queue cuando la publicación estaba en cola, y now en caso contrario. |
+| `queue_account_id` | string | opcional | ID de cuenta (acc_…) en cuyo horario de publicación se reserva cada repetición, para mode queue. |
+| `acknowledge` | boolean | opcional | Debe ser true: el usuario ha confirmado el intervalo y la fecha de la primera repetición. |
+| `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (8-200 caracteres de A-Z a-z 0-9 . _ : -). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
+
+## Qué devuelve
+
+- cada repetición crea una publicación NUEVA copiada de ella con su propio recibo y la original nunca se vuelve a enviar.
+- Las publicaciones de X, TikTok, LinkedIn y Pinterest no se pueden repetir y Bluesky y Discord limitan el número; el rechazo indica cuál.
+
+Otras herramientas de la referencia aceptan el ID de serie que crea: "la serie (rcy_…) de repeat_post o list_posts view repeats."
+
+## Argumentos de ejemplo
+
+```json
+{"action": "create"}
+```
+
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.

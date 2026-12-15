@@ -1,0 +1,34 @@
+---
+title: "manage_accounts"
+description: "Pausa, reanuda o desconecta cuentas."
+---
+
+Grupo: **Programar y gestionar**. Publica, programa, envía para aprobación, repite, pausa, cancela o retira publicaciones; desconecta una cuenta.
+
+## Qué hace
+
+Úsala cuando el usuario pida detener todas las publicaciones por ahora, poner en pausa la publicación, volver a activarla o desconectar una cuenta social. action pause detiene las nuevas entregas para todo el espacio de trabajo o para una sola cuenta con account_id; las publicaciones en cola quedan retenidas, no fallidas, y las ya enviadas no se ven afectadas; action resume levanta la pausa. Ambas requieren el permiso publish y devuelven el estado de la pausa. action disconnect (account_id, acknowledge=true; solo cuando el usuario lo pida explícitamente) elimina la conexión de la cuenta y sus credenciales almacenadas en A1 Lane; las entregas no enviadas hacia ella terminan, las publicaciones ya publicadas siguen en vivo, una cuenta con publicaciones en cola o en proceso de entrega se rechaza y volver a conectarla lleva de nuevo al usuario a la página **Connect**. Confirma primero la cuenta exacta. Requiere el permiso accounts.
+
+Annotations: destructive, idempotent.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `action` | string | obligatorio | pause o resume para la publicación (todo el espacio de trabajo o una cuenta), o disconnect para una cuenta. |
+| `account_id` | string | opcional | ID de cuenta (acc_…) de list_accounts. Para pause y resume: omítelo para todo el espacio de trabajo. Para disconnect: obligatorio. |
+| `reason` | string | opcional | Solo para pause y resume: nota opcional que se muestra junto con la pausa. |
+| `acknowledge` | boolean | opcional | Para action disconnect: true después de que el usuario confirme la cuenta exacta. |
+| `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (8-200 caracteres de A-Z a-z 0-9 . _ : -). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
+
+## Qué devuelve
+
+- Ambas requieren el permiso publish y devuelven el estado de la pausa.
+
+## Argumentos de ejemplo
+
+```json
+{"action": "pause"}
+```
+
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.
