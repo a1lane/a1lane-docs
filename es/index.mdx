@@ -1,0 +1,58 @@
+---
+title: "Publicación social con recibos de entrega verificados"
+sidebarTitle: "Introducción"
+description: "Conecta cuentas, programa publicaciones en 12 plataformas y 5 conectores comunitarios, verifica cada entrega con recibos leídos en vivo y automatiza con MCP, API o CLI."
+keywords: "documentación a1 lane, publicación redes sociales, recibos de entrega, verificación en vivo, servidor mcp, api redes sociales"
+---
+
+A1 Lane es un servicio de publicación en redes sociales: redacta, programa y publica entradas y videos en 12 plataformas, además de 5 conectores comunitarios, y cada publicación recibe un recibo de entrega leído de vuelta desde la plataforma y verificado en vivo.
+
+## Elige tu camino
+
+<Columns cols={3}>
+  <Card title="Usar la aplicación web" icon="rocket" href="/es/getting-started">
+    Cinco pasos desde el registro hasta tu primer recibo de entrega verificado: conecta cuentas, redacta una sola vez, programa y confirma en vivo.
+  </Card>
+  <Card title="Guías de configuración de plataformas" icon="share-nodes" href="/es/setup">
+    Conecta YouTube, Instagram, Facebook Pages, X, LinkedIn, Pinterest, Threads, Bluesky, Mastodon, Discord, Telegram, TikTok, WordPress, DEV, Slack, Tumblr y Pixelfed.
+  </Card>
+  <Card title="Recibos de entrega" icon="circle-check" href="/es/prove-it-published">
+    Descubre por qué "enviado" no es una prueba, cómo A1 Lane lee las publicaciones de vuelta desde cada plataforma y cómo el estado Unconfirmed evita duplicados.
+  </Card>
+</Columns>
+
+## Automatiza con asistentes de IA, API o CLI
+
+La aplicación web, el servidor MCP, la REST API y la CLI ejecutan exactamente las mismas comprobaciones previas, protecciones de entrega y recibos leídos de vuelta.
+
+<Columns cols={3}>
+  <Card title="Asistentes de IA y MCP" icon="plug" href="/es/quickstart">
+    Conecta Claude, Claude Code, ChatGPT, Cursor, VS Code u otros 17 clientes MCP mediante OAuth 2.1 con seguridad orientada a borradores y 19 herramientas.
+  </Card>
+  <Card title="REST API y webhooks" icon="code" href="/es/api-reference/introduction">
+    Programa publicaciones, consulta recibos y recibe eventos webhook firmados con HMAC-SHA256 desde tu propio código con tokens de espacio de trabajo.
+  </Card>
+  <Card title="CLI" icon="terminal" href="/es/cli">
+    Controla A1 Lane desde una terminal o un pipeline de CI/CD con 41 comandos JSON y códigos de salida del 0 al 3 para validar cada paso.
+  </Card>
+</Columns>
+
+## Cómo funciona A1 Lane de principio a fin
+
+<Steps>
+  <Step title="Conecta tus cuentas">
+    Vincula cuentas sociales en tu navegador desde **Connections**. Las credenciales se verifican contra cada plataforma antes de guardarse y se cifran en reposo. Consulta [Guías de configuración de plataformas](/es/setup) y la [matriz de capacidades por plataforma](/es/platform-matrix).
+  </Step>
+  <Step title="Redacta una vez y programa">
+    Prepara publicaciones, hilos, primeros comentarios, enlaces UTM, miniaturas de YouTube, audio para Reels de Instagram o series recurrentes en [Compose](/es/composer), y luego colócalas en tu [horario de publicación](/es/queues) en hora local o [importa desde otra herramienta](/es/migrate).
+  </Step>
+  <Step title="Verifica en vivo en el recibo">
+    Después de publicar, A1 Lane lee cada destino de vuelta desde la plataforma y registra su estado, enlace y visibilidad observada en el recibo de entrega. Consulta [Qué significa tu estado de entrega](/es/delivery) y [Cómo confirma cada plataforma tu publicación](/es/receipts-by-platform).
+  </Step>
+</Steps>
+
+## Referencias clave
+
+- **¿Nuevo con los términos de A1 Lane?** Lee [Conceptos clave](/es/concepts) (espacios de trabajo frente a cuentas, destinos, recibos, colas y permisos).
+- **¿Gestionas equipos o agencias?** Consulta [Cómo funcionan los espacios de trabajo y la facturación](/es/workspaces) y [Planes y facturación](/es/billing) (prueba de 30 días sin tarjeta que comienza al conectar tu primera cuenta, además de un plan Free de $0).
+- **¿Necesitas resolver una entrega o un error?** Empieza en [Solución de problemas y recuperación](/es/troubleshooting) o en [Soporte](/es/support).

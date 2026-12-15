@@ -1,0 +1,37 @@
+---
+title: "Programar publicaciones y usar el calendario"
+sidebarTitle: "Horarios y calendario"
+description: "Horarios de publicación en hora local, añadir a la cola, desplazamientos e intercambios, y el calendario: cómo se colocan las publicaciones programadas y cuándo sale cada una."
+keywords: "horario de publicación, cola, calendario redes sociales, franjas zona horaria, desplazamientos e intercambios, a1 lane"
+---
+
+Asigna a cada cuenta sus horarios de publicación. Pon una publicación en la cola y ocupará la siguiente franja libre.
+
+Cada cuenta conectada puede tener un **horario de publicación**: una zona horaria y horas del día por día de la semana (por ejemplo, de lunes a viernes a las 11:00 y a las 17:00). Las franjas están fijadas en hora local, de modo que los cambios de horario de verano nunca alteran el significado local de una franja.
+
+- **Añadir a la cola** asigna la siguiente franja libre de la cuenta elegida. Dos publicaciones añadidas en el mismo instante nunca comparten franja.
+- **La hora manual siempre gana.** Una publicación programada a una hora que tú fijas la conserva y ocupa esa franja si coincide con una.
+- **Desplazamientos.** Si una publicación en cola no se puede publicar cuando llega su franja (sigue en borrador, espera aprobación o está retenida), se mueve a la siguiente franja libre. Nada más se mueve: las publicaciones a su alrededor conservan sus franjas y la publicación nunca se descarta.
+- **Los intercambios** son explícitos: intercambia los horarios de dos publicaciones, mueve una publicación a la siguiente franja libre o establece una hora manual desde la página de la publicación.
+- El **calendario** muestra las publicaciones de cada día y las franjas de cada cuenta, ocupadas o libres; la vista de **cola** de la cuenta muestra las próximas franjas con sus publicaciones.
+
+```mermaid
+flowchart TD
+  A["Añadir a la cola"] --> B["Siguiente franja libre en hora local"]
+  B --> C{"¿Tiene hora manual?"}
+  C -->|"Sí"| D["La hora manual gana (conserva la hora y ocupa la franja si coincide)"]
+  C -->|"No"| E{"¿Lista al llegar su franja?"}
+  E -->|"Sí"| F["Publicar"]
+  E -->|"No: borrador, aprobación o retenida"| G["Se desplaza a la siguiente franja libre (las demás conservan sus franjas)"]
+  G --> E
+```
+
+## Para desarrolladores
+
+Añadir a la cola es `mode: queue`. Intercambios y horas manuales: `POST /posts/{id}/reschedule`. El calendario: `GET /calendar`. La zona horaria de un horario es un nombre IANA, por ejemplo `America/Los_Angeles`.
+
+## Relacionado
+
+- Redacta publicaciones, hilos, primeros comentarios y repeticiones: [Compose](/es/composer)
+- Verifica las entregas programadas después de salir: [Qué significa tu estado de entrega](/es/delivery)
+- Límites de profundidad de cola por espacio de trabajo: [Cómo funcionan los espacios de trabajo y la facturación](/es/workspaces)

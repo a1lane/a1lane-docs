@@ -1,0 +1,74 @@
+---
+title: "Cómo conectar Mastodon"
+sidebarTitle: "Mastodon"
+description: "Conecta cualquier servidor de Mastodon a A1 Lane con tu handle sin necesidad de crear una app de desarrollador, aplica los límites de la instancia y verifica los estados en tu servidor."
+keywords: "mastodon, conectar mastodon, fediverso, programar en mastodon, a1 lane"
+---
+
+<Note>
+**Disponible ahora.**
+</Note>
+
+## Antes de empezar
+
+Mastodon es una red de servidores, así que conéctate con el servidor donde vive tu cuenta. Introduce tu handle, como @you@your.server, o solo el servidor.
+
+No necesitas nada más. No hay ninguna app que crear ni ninguna clave que copiar.
+
+<Steps>
+  <Step title="Paso 1">
+    Pulsa **Connect** en Mastodon dentro de **Connections**.
+  </Step>
+  <Step title="Paso 2">
+    Introduce tu handle, como @you@your.server.
+  </Step>
+  <Step title="Paso 3">
+    Tu servidor te pide aprobar a A1 Lane. Apruébalo y quedarás conectado.
+  </Step>
+</Steps>
+
+## Qué pedimos
+
+Permiso para ver tu cuenta y tus publicaciones, y para publicar y subir archivos multimedia.
+
+- **Ver tu cuenta:** para mostrar qué cuenta está conectada.
+
+- **Ver tus publicaciones:** para que podamos consultar tu servidor y encontrar tu publicación después de que salga.
+
+- **Publicar estados:** para publicar lo que programes.
+
+- **Subir archivos multimedia:** para adjuntar imágenes y video.
+
+## Después de conectar
+
+Tu propio servidor te pide aprobar a A1 Lane, y la primera vez que alguien de ese servidor se conecta, A1 Lane se registra allí y reutiliza ese registro después. Las publicaciones van a tu cuenta en ese servidor.
+
+Cada publicación se envía una vez, y la buscamos en tu servidor por su ID. El recibo enlaza a la publicación. Los límites de caracteres y archivos multimedia vienen de tu servidor y se comprueban antes de enviar.
+
+## Si algo sale mal
+
+<AccordionGroup>
+  <Accordion title="Tu servidor no permite que las apps se registren">
+    Usa la ruta avanzada. En Mastodon abre Preferencias, luego Desarrollo, luego Nueva aplicación. Dale el acceso de lectura y escritura indicado en la guía, y pega la clave de acceso que te devuelve junto con la dirección de tu servidor.
+  </Accordion>
+  <Accordion title="Una publicación se rechaza por longitud o archivos multimedia">
+    Tu servidor establece esas reglas. Acorta el texto o cambia el archivo y reintenta.
+  </Accordion>
+  <Accordion title="El servidor rechaza la credencial">
+    Vuelve a conectar Mastodon y apruébalo de nuevo.
+  </Accordion>
+</AccordionGroup>
+
+## Preguntas frecuentes
+
+### ¿Qué servidor de Mastodon puedo usar?
+
+Cualquier servidor que permita conectar apps. No tienes que elegir uno nuestro.
+
+### ¿A1 Lane ve mis mensajes privados?
+
+No pedimos eso. Los permisos son tu cuenta, tus publicaciones, publicar y archivos multimedia.
+
+## Relacionado
+
+[Mastodon en A1 Lane](https://a1lane.ai/channels/mastodon) · [Límites de Mastodon](https://a1lane.ai/limits/mastodon) · [Todas las guías de configuración](/es/setup) · [Cómo confirma Mastodon las publicaciones](/es/receipts-by-platform) · [Matriz de capacidades por plataforma](/es/platform-matrix)

@@ -1,0 +1,112 @@
+---
+title: "Webhooks y estado de las cuentas"
+sidebarTitle: "Webhooks"
+description: "Verifica firmas webhook HMAC-SHA256, gestiona reintentos y reenvíos, administra hasta 50 suscripciones webhook por API y sondea el estado con fecha de las cuentas."
+keywords: "webhooks a1 lane, firma hmac sha256, reintentos webhook, suscripciones webhook, reenviar entrega, sondeo estado cuenta"
+---
+
+A1 Lane envía webhooks JSON `POST` firmados cuando las entregas se resuelven, fallan, quedan inciertas o requieren atención, de modo que una pestaña del navegador o un chat con asistente cerrados nunca oculten una publicación fallida.
+
+Hay dos superficies de webhooks:
+
+- **Webhook de configuración:** una dirección de alertas del espacio de trabajo configurada en **Settings → API & Webhooks**.
+- **Suscripciones webhook:** hasta 50 receptores independientes por espacio de trabajo, creados y gestionados mediante la REST API, cada uno con su propia URL, filtro de eventos, secreto de firma y registro de entregas. Zapier, Make, n8n y tus propios servicios usan suscripciones.
+
+## Firma de webhooks
+
+Cada webhook de notificación es una solicitud JSON `POST` que incluye `X-A1Lane-Event` (el tipo de evento o alerta) y `X-A1Lane-Signature` (la firma).
+
+La cabecera de firma tiene el formato `t=UNIX_SECONDS,v1=HEX_DIGEST`, donde `v1` es `HMAC-SHA256(secret, "t.RAW_REQUEST_BODY")` (el mismo esquema que documenta Stripe para sus receptores).
+
+Para verificar una solicitud webhook:
+
+1. Extrae `t` y `v1` de la cabecera `X-A1Lane-Signature`.
+2. Calcula `HMAC-SHA256` sobre la cadena `t` + `"."` + los bytes sin procesar exactos del cuerpo de la solicitud usando tu secreto de firma guardado.
+3. Compara el resultado con `v1` en tiempo constante.
+4. Rechaza cualquier solicitud cuya marca de tiempo `t` tenga más de cinco minutos de antigüedad.
+
+Los payloads contienen códigos, IDs, el texto propio de A1 Lane y un enlace, nunca texto de plataformas de terceros. Usa **Send test event** en la tarjeta de webhook en **Settings → API & Webhooks** para enviar un evento `test` y verificar tu receptor de extremo a extremo.
+
+### Rotación de secretos
+
+Cuando rotas el secreto de una suscripción con `POST /api/v1/workspaces/{ws}/webhooks/subscriptions/{id}/rotate-secret`, el nuevo secreto se muestra una sola vez y el secreto anterior sigue firmando junto con el nuevo durante 24 horas. Durante esa ventana, `X-A1Lane-Signature` lleva dos entradas `v1`: acepta la solicitud cuando cualquiera de ellas coincida.
+
+Los nombres de cabeceras de red indicados arriba están vigentes hoy; cualquier cambio de nombre futuro se anunciará en el [historial de cambios de la API](/es/changelog) con una ventana de doble aceptación y una fecha concreta de transición.
+
+## Entrega de eventos, reintentos y reenvío
+
+Cada payload lleva un campo `id` (también enviado en la cabecera `X-A1Lane-Id`) que identifica el evento. El mismo `id` se envía en cada intento, reintento y reenvío, para que tu receptor pueda deduplicar de forma segura.
+
+- **Éxito:** cualquier respuesta `2xx` cuenta como entregada.
+- **Calendario de reintentos:** cualquier respuesta distinta de 2xx, o la ausencia de respuesta en 10 segundos, cuenta como intento fallido. A1 Lane reintenta después de **1 minuto, 5 minutos, 30 minutos, 2 horas, 6 horas y 12 horas** (medidos desde el intento fallido): 7 intentos a lo largo de unas 20,6 horas. Las entregas de suscripciones añaden hasta un 20 por ciento de jitter y respetan `Retry-After` en respuestas `429` o `503` dentro de los límites establecidos.
+- **Durabilidad:** los calendarios de reintentos sobreviven a reinicios del servicio; cada intento se firma de nuevo con el secreto y la marca de tiempo actuales y se envía a la URL guardada en ese momento.
+- **Después de 7 fallos:** la entrega se marca como `failed` y deja de reintentarse automáticamente. Las entregas resueltas se conservan durante **30 días**.
+- **Receptores deshabilitados o eliminados (suscripciones):** una suscripción que falla de forma continua durante 5 días pasa a `disabled` y se notifica a los propietarios del espacio de trabajo; `POST …/enable` la vuelve a activar sin reenviar eventos pasados. Un `410` desde tu receptor finaliza la suscripción de inmediato sin enviar correo electrónico.
+
+```mermaid
+flowchart TD
+  E["Evento del espacio de trabajo"] --> S["JSON POST + HMAC-SHA256 X-A1Lane-Signature"]
+  S --> Q{"¿2xx en 10 s?"}
+  Q -->|"Sí"| D["delivered (registro de 30 días, reenvío devuelve 409)"]
+  Q -->|"HTTP 410 (suscripción)"| G["Suscripción finalizada de inmediato"]
+  Q -->|"No"| R["6 reintentos: 1 m, 5 m, 30 m, 2 h, 6 h, 12 h (~20,6 h)"]
+  R -->|"2xx"| D
+  R -->|"Sigue fallando (7 intentos)"| F["failed (registro de 30 días, reenvío manual)"]
+  F -->|"Reenvío manual"| S
+  F -->|"5 días de fallos continuos (suscripción)"| X["Suscripción deshabilitada (aviso a propietarios)"]
+```
+
+### Inspeccionar y reenviar entregas
+
+Los propietarios y administradores pueden ver las entregas en **Settings → API & Webhooks**, o llamar a la REST API:
+
+- `GET /api/v1/workspaces/{ws}/webhooks/deliveries`: las más recientes primero; filtra con `?state=pending|retrying|delivered|failed` y `?kind=`; pagina con `limit` y `offset`.
+- `GET /api/v1/workspaces/{ws}/webhooks/deliveries/{id}`: una entrega con cada intento (hora, disparador, estado HTTP, latencia, código de error) y el payload almacenado.
+- `POST /api/v1/workspaces/{ws}/webhooks/deliveries/{id}/replay`: reenvía de inmediato una entrega fallida o en reintento con el mismo cuerpo e `id`. Reenviar una entrega que ya tuvo éxito devuelve `409` (`already_delivered`).
+
+Los eventos de prueba enviados desde **Send test event** aparecen en la tarjeta de webhook y no se registran en la lista de entregas.
+
+## API de suscripciones webhook
+
+Crea una suscripción con `POST /api/v1/workspaces/{ws}/webhooks/subscriptions`:
+
+```json
+{
+  "url": "https://example.com/a1lane-webhook",
+  "events": ["post.delivered"],
+  "description": "Production post logger"
+}
+```
+
+- Responde `201` con la suscripción y su `secret` (se muestra una sola vez; ninguna lectura lo vuelve a devolver).
+- La URL debe usar `https`, tener como máximo 2.048 caracteres, no incluir usuario ni contraseña y resolver a una dirección pública que no sea A1 Lane (`400` con `invalid_endpoint` o `private_address`).
+- Pasa `["*"]` para suscribirte a todos los tipos de evento, incluidos los tipos añadidos más adelante. Un evento desconocido devuelve `400` (`unknown_event_type`) con la lista válida.
+- Volver a suscribirte a una URL que ya posee tu credencial reemplaza esa suscripción en el mismo lugar con un nuevo secreto (`200`). Una URL en posesión de otra credencial devuelve `409` (`url_in_use`). La suscripción número 51 devuelve `409` (`subscription_limit`).
+- Un token con permiso `read` puede suscribirse y gestionar sus propias suscripciones; los propietarios y administradores ven y gestionan todas las suscripciones. Las escrituras de suscripciones están limitadas a 60 cada 10 minutos por espacio de trabajo (`429` con `Retry-After`).
+
+### Tipos de evento
+
+| Tipo de evento | Cuándo se envía |
+| --- | --- |
+| `post.delivered` | Una publicación termina y todas las cuentas a las que iba dirigida quedan entregadas. |
+| `destination.verified` | La publicación de una cuenta se comprobó en la plataforma. |
+| `destination.failed` | Una cuenta falló; la publicación no salió allí. |
+| `destination.uncertain` | Un envío pudo haber llegado. Nunca se reintenta por sí solo. |
+| `attention.raised` | Algo requiere ahora la intervención de una persona. Un fallo envía este evento además de su propio evento de fallo, como dos eventos separados. |
+
+### Sobre (envelope) y cabeceras
+
+- **Campos del sobre:** `id`, `type`, `version`, `createdAt`, `sequence`, `workspaceId`, `subscriptionId`, `data`. Ordena por `sequence` cuando el orden importe (las entregas pueden llegar desordenadas) e ignora tipos de evento o campos desconocidos.
+- **Cabeceras de solicitud:** `X-A1Lane-Event`, `X-A1Lane-Id`, `X-A1Lane-Subscription`, `X-A1Lane-Delivery`, `X-A1Lane-Attempt`, `X-A1Lane-Webhook-Version`, `X-A1Lane-Signature`.
+- **Descubrimiento y ejemplos:** `GET …/webhooks/event-types` enumera los tipos de evento con ejemplos; `GET …/webhooks/samples?type=…` devuelve hasta tres eventos reales recientes de ese tipo.
+- **Endpoints de gestión:** `GET`, `PATCH` (eventos, descripción o estado `active`/`paused`), `DELETE` (`204` incluso si ya fue eliminada) en `…/webhooks/subscriptions/{id}`; `POST …/{id}/test` envía un `webhook.ping` (10 cada 10 minutos por suscripción); `GET …/{id}/deliveries`, `GET …/{id}/deliveries/{did}` y `POST …/{id}/deliveries/{did}/replay` reflejan los endpoints de entregas del espacio de trabajo. Una suscripción que no puedes ver devuelve `404`.
+
+## El estado de la cuenta es una lectura con fecha
+
+`GET /api/v1/workspaces/{ws}/accounts` devuelve el resultado de la última comprobación, no una llamada en vivo a la plataforma social. Su objeto `health` registra cuándo se ejecutó la comprobación (`checkedAt`) y qué ejercitó (`basis`: `grant`, `credential` o `session`). `credentialCheckedAt` solo se establece cuando se ejercitó la propia credencial.
+
+Como una plataforma puede revocar el acceso después de `checkedAt`, ejecuta una comprobación en vivo antes de trabajo crítico con `POST /api/v1/workspaces/{ws}/accounts/{id}/probe` (requiere acceso a la cuenta). Si una publicación salió realmente publicada siempre lo responde su recibo de entrega, nunca el estado de la cuenta.
+
+## Conteo del uso de tokens
+
+**Settings → API & Webhooks** muestra el conteo de llamadas de cada token para el mes calendario actual (UTC), contabilizado de forma duradera en cada llamada autenticada y reiniciado el primer día del mes siguiente. Los propietarios y administradores pueden consultar el mismo conteo con desgloses de MCP por herramienta en `GET /api/v1/workspaces/{ws}/tokens/{id}/usage`.

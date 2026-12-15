@@ -1,0 +1,35 @@
+---
+title: "If your identity provider is down"
+sidebarTitle: "IdP outage recovery"
+description: "How workspace owners keep password sign-in when SSO is Required, switch enforcement to Optional during an outage, or turn SSO off safely."
+keywords: "sso outage, idp down, sso recovery, workspace owner password sign-in, a1 lane"
+---
+
+Your workspace can't be locked out by its identity provider. **Owners always keep their password sign-in**, even when single sign-on is *Required*: that is the recovery path, and we have no other way around your identity provider.
+
+## Owner recovery steps
+
+<Steps>
+  <Step title="Owner: sign in with your password">
+    Use the normal sign-in page with your email, password and two-factor code. It is recorded in the workspace's audit log and the other owners get an email.
+  </Step>
+  <Step title="Let your people in, if they can't wait">
+    Under **Settings → Single sign-on**, set enforcement to *Optional*. Members with a password can sign in with it; anyone who joined through SSO can set one with "Forgot your password?" on the sign-in page (the link goes to their work mailbox).
+  </Step>
+  <Step title="Re-enable Required when the IdP recovers">
+    When the identity provider is back, set enforcement to *Required* again; no setup is repeated.
+  </Step>
+  <Step title="Turn SSO off completely (if needed)">
+    An owner signs in with password and two-factor (not SSO) and turns it off under **Settings → Single sign-on**. It takes effect at once; sessions already open stay open until they expire or you end them.
+  </Step>
+</Steps>
+
+<Warning>
+**What support cannot do:** we can't reset, bypass or change your identity provider, and our two-factor reset for a lost phone resets only that account's two-factor; it never turns SSO off or signs anyone in. Keep at least one owner's password and two-factor working.
+</Warning>
+
+## Related
+
+- Full SSO setup and rules: [Single sign-on](/sso)
+- Social sign-in and account linking: [Sign in with Google or Facebook](/sign-in)
+- Contacting support: [Support and reporting problems](/support)

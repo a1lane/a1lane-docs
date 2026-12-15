@@ -1,0 +1,87 @@
+---
+title: "How workspaces and billing work"
+sidebarTitle: "Workspaces and roles"
+description: "What a workspace holds, what your account holds, and how the two meet: one plan, one trial, pooled limits."
+keywords: "workspaces, billing account, pooled limits, team roles, owner admin member approver, sso"
+---
+
+Your **account** holds the plan. Each **workspace** holds the work.
+
+- **Where is the plan?** On your account. One subscription covers every workspace you own, and a plan change applies to all of them at once. You never pay per workspace.
+- **What's in a workspace?** One brand or client. Its posts, accounts, media, queue and team are its own. Nothing in one workspace shows up in another.
+- **What if I join another?** Nothing changes for you. A workspace you are invited to runs on its owner's account. Joining it does not touch your own account or plan.
+
+At a glance:
+
+- **30-day trial, no card:** the clock starts with your first account, not at sign-up.
+- **3 shared limits + 1 per-workspace limit:** three limits are shared by all your workspaces; one counts in each workspace on its own.
+- **4 roles:** Owner, Admin, Member, Approver. Your role is set in each workspace.
+
+## The trial
+
+30 days, no card. The "Start free trial" button creates your account; the 30 days start when you connect your first account.
+
+1. **Sign up:** no card needed; clock not running.
+2. **First account:** Day 1, in any workspace.
+3. **Day 30:** trial ends (30 days).
+
+The exact rules: the trial runs 30 days and needs no card. The clock does not start when you sign up: it starts on the day you connect your first account, in any of your workspaces. One trial per billing account: an account created with an email address that has already used its trial starts without one.
+
+On the trial you can create up to 3 workspaces. Paid plans do not meter workspaces.
+
+## Which bucket does a limit count in?
+
+Some limits pool across the account; one belongs to each workspace.
+
+```mermaid
+flowchart TD
+    Account["Billing account: 1 plan + 30-day trial (starts on first account)"]
+
+    subgraph Shared["Shared across the account"]
+        Connected["Connected accounts"]
+        People["People (counted once)"]
+        Media["Media storage"]
+    end
+
+    subgraph Workspaces["Isolated workspaces"]
+        BrandA["Brand A: own queue depth"]
+        BrandB["Brand B: own queue depth"]
+        ClientC["Client C: own queue depth"]
+    end
+
+    Account --> Shared
+    Shared --> Workspaces
+```
+
+| Limit | Bucket | How it counts |
+| --- | --- | --- |
+| **Connected accounts** | Shared across the account | One total across every workspace on your account, split between workspaces however you like (for example, 4 in Brand A + 3 in Brand B + 2 in Client C = 9 connected accounts). |
+| **People** | Shared across the account | A person counts once, however many of your workspaces they belong to. |
+| **Media storage** | Shared across the account | One storage pool for the whole account, drawn from across all your workspaces. |
+| **Posts waiting to publish (queue depth)** | Separate per workspace | Each workspace can hold the plan's number of queued or scheduled posts. A full queue in one workspace leaves the others untouched. |
+
+Plan prices and the full limit table are on [Plans and billing](/billing).
+
+## Joining a workspace, and what your role can do
+
+You join by invitation. Your role is set in each workspace.
+
+1. **You get an email invitation.** An owner or admin sends it from **Settings → Members**.
+2. **The link works for 7 days.** Accept it while it is valid.
+3. **The workspace is in your picker**, with the role you were invited as.
+
+| Action | Owner | Admin | Member | Approver |
+| --- | --- | --- | --- | --- |
+| Draft and schedule posts | Yes | Yes | Yes | No |
+| Publish posts | Yes | Yes | Yes | No |
+| Connect accounts | Yes | Yes | Yes | No |
+| Review and approve posts | Yes | Yes | No | Yes |
+| Manage members, tokens and settings | Yes | Yes | No | No |
+| Billing and deleting the workspace | Yes | No | No | No |
+
+- **Owner:** owns the workspace; everything below, plus billing and deletion.
+- **Admin:** manages members, tokens and settings; can publish and approve.
+- **Member:** drafts, schedules and publishes posts; can connect accounts. Cannot approve, manage members or reach billing.
+- **Approver:** reviews and approves posts. Cannot publish or connect accounts.
+
+A workspace with single sign-on can also add people automatically when they sign in, as members. Joining someone else's workspace does not touch your own account or plan: that workspace runs on its owner's account.

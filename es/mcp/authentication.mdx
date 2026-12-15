@@ -1,0 +1,55 @@
+---
+title: "Autenticación"
+sidebarTitle: "Autenticación"
+description: "Inicia sesión con OAuth 2.1 o usa un token de espacio de trabajo: permisos, registro y gestión de tokens."
+keywords: "oauth 2.1 pkce, token de api de espacio de trabajo, permisos read write publish accounts, rotación de tokens, a1 lane"
+---
+
+## Inicia sesión con OAuth (la ruta habitual)
+
+Cada asistente inicia sesión a través de la página de inicio de sesión de A1 Lane: inicias sesión (o te registras), eliges un espacio de trabajo y decides qué puede hacer el asistente. Los borradores siguen siendo el comportamiento predeterminado; nada se publica sin el permiso `publish` y una programación.
+
+- **Flujo**: OAuth 2.1, código de autorización con PKCE (S256).
+- **Descubrimiento**: una solicitud no autenticada recibe un 401 que apunta a `/.well-known/oauth-protected-resource`; los metadatos del servidor de autorización están en `/.well-known/oauth-authorization-server`.
+- **Registro**: sin registro previo. Los clientes se registran con un Client ID Metadata Document o mediante Dynamic Client Registration.
+- **Permisos**: `read`, `write`, `publish`, `accounts`.
+
+## Usa un token de espacio de trabajo (para clientes sin OAuth y para tu propio código)
+
+Abre el espacio de trabajo en el que debe operar el asistente y crea un token en **Settings → API & Webhooks → Create a token**. Envíalo como cabecera en cada solicitud; ninguna clave va nunca en una URL:
+
+```http
+Authorization: Bearer <redacted>
+```
+
+Trata el token como una contraseña: quien lo tenga puede actuar en ese espacio de trabajo hasta que lo revoques.
+
+**Un espacio de trabajo por token.** Un token se crea dentro de un espacio de trabajo y funciona solo allí. Para otro espacio de trabajo, crea un token allí.
+
+```mermaid
+flowchart LR
+    OAuth["Asistentes: OAuth 2.1 + PKCE S256"] -->|"/.well-known/oauth-authorization-server"| Workspace["Un espacio de trabajo por token"]
+    Token["Scripts / clientes sin OAuth: Token de espacio de trabajo plt_..."] -->|"Authorization: Bearer"| Workspace
+    Workspace --> Scopes["Permisos: read → write → publish (+ accounts independiente)"]
+```
+
+### Permisos
+
+Cada permiso se suma al anterior, excepto la gestión de cuentas, que es independiente.
+
+- **Can read (`read`)**: solo consulta: cuentas, publicaciones, recibos, archivos multimedia y el plan. No se modifica nada.
+- **Can draft (`write`)**: añade redacción de borradores: crear, editar y copiar borradores de publicaciones, eliminar registros de publicaciones, solicitar aprobación y añadir archivos multimedia. Nada se pone en cola ni se publica.
+- **Can publish (`publish`)**: añade publicación: poner en cola, programar y publicar entradas, reintentar entregas, cancelar o retirar publicaciones y pausar el espacio de trabajo.
+- **Can manage accounts (`accounts`)**: añade gestión de cuentas: desconectar las cuentas sociales del espacio de trabajo. Publicar no incluye este permiso.
+
+Un asistente o entorno de ejecución de agentes que publica por ti necesita **Can publish**, que incluye lectura y redacción de borradores. Deja desactivada la gestión de cuentas salvo que deba desconectar cuentas.
+
+### Gestionar tokens
+
+**Settings → API & Webhooks** lista los tokens del espacio de trabajo con sus permisos y cuándo se usó cada uno por última vez. **Revoke** detiene un token de inmediato; **Rotate** emite un reemplazo con los mismos permisos. Los asistentes que conectaste iniciando sesión también aparecen allí, como `assistant: …`.
+
+## Relacionado
+
+- Endpoint del servidor, transporte y 19 herramientas: [Descripción general del servidor MCP](/es/mcp/overview)
+- Códigos de error para tokens caducados o con permisos insuficientes: [Errores de MCP y sugerencias de corrección](/es/mcp/errors)
+- Roles del espacio de trabajo frente a permisos del asistente: [¿Puede un asistente de IA publicar en redes sociales por ti?](/es/assistant-posting)

@@ -1,0 +1,35 @@
+---
+title: "Codex CLI"
+description: "Añade A1 Lane a Codex CLI de OpenAI con un solo comando e inicia sesión con OAuth."
+---
+
+Codex CLI añade un servidor MCP remoto con un solo comando y luego inicia sesión con OAuth en tu navegador.
+
+```bash
+codex mcp add a1lane --url https://a1lane.ai/mcp/v1
+```
+
+Después inicia sesión: ejecuta `codex mcp login a1lane` y elige Allow en tu navegador.
+
+O añádelo manualmente en `config.toml`:
+
+```toml
+[mcp_servers.a1lane]
+url = "https://a1lane.ai/mcp/v1"
+```
+
+<Note>
+Aún no se ha probado de principio a fin con Codex CLI. Estos pasos siguen la propia documentación de Codex; todavía no hemos ejecutado esta conexión nosotros mismos. Si el inicio de sesión falla, crea un token de espacio de trabajo, guárdalo en una variable de entorno e indica el nombre de esa variable en `bearer_token_env_var` dentro de la entrada (consulta [Autenticación](/es/mcp/authentication)).
+</Note>
+
+**Prueba a pedir:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a Bluesky post that says "Trying A1 Lane from Codex CLI." Show me the draft and don't schedule anything until I say so.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y luego vuelve a este paso. Los pasos siguen la documentación MCP de Codex.

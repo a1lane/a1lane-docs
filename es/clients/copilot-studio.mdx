@@ -1,0 +1,30 @@
+---
+title: "Copilot Studio"
+description: "Añade A1 Lane a un agente de Copilot Studio como herramienta MCP."
+---
+
+Copilot Studio añade un servidor MCP remoto a un agente como una herramienta mediante su asistente de incorporación de MCP. Necesita el transporte Streamable, que es el que ofrece A1 Lane.
+
+1. Abre la página **Tools** de tu agente, selecciona **Add a tool** y luego **New tool**.
+2. En **Create new**, selecciona **Model Context Protocol**.
+3. Introduce **A1 Lane** como **Server name** y `https://a1lane.ai/mcp/v1` como **Server URL**. En **Server description**, indica para qué sirve; por ejemplo: "Redacta borradores, programa y publica entradas sociales en mis cuentas conectadas, e informa de lo que se publicó." El agente lee esta descripción para decidir cuándo llamar a las herramientas.
+4. Establece la autenticación en **OAuth 2.0**, tipo **Dynamic discovery**: A1 Lane publica sus metadatos de inicio de sesión y acepta registro dinámico, así que no hay endpoints ni credenciales que introducir. Selecciona **Create** y luego **Next**.
+5. En **Add tool**, elige **Create a new connection**, inicia sesión en A1 Lane y elige el espacio de trabajo y los permisos. Después selecciona **Add to agent**.
+
+<Note>
+Aún no probado de principio a fin con Copilot Studio. Estos pasos siguen la documentación de Copilot Studio, pero todavía no hemos completado esta conexión nosotros mismos. Empieza con el inicio de sesión normal. Si falla, no compartas contraseñas ni tokens de acceso en un chat. Si el inicio de sesión falla, es posible que esta conexión todavía no sea compatible.
+</Note>
+
+**Prueba a pedir:**
+
+```
+What's scheduled for next week across my accounts?
+```
+
+```
+Draft a post announcing our webinar and send it to my manager for approval.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y después vuelve a este paso. Los pasos siguen la guía de MCP para Copilot Studio de Microsoft.
+
+Siguiente: [Resumen del servidor MCP](/es/mcp/overview) · [Autenticación y permisos](/es/mcp/authentication) · [Errores y pistas de recuperación MCP](/es/mcp/errors)

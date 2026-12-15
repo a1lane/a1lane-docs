@@ -1,14 +1,16 @@
 ---
-title: "Quickstart: connect your assistant"
-description: "Add A1 Lane to the AI assistant you already use, run a read-only check, send one post you approve, and read its receipt."
+title: "Quickstart: connect your AI assistant"
+sidebarTitle: "AI assistant quickstart"
+description: "Add A1 Lane to Claude, ChatGPT, Cursor or another MCP client via OAuth 2.1, run a read-only check, draft one post, and read its verified receipt."
+keywords: "a1 lane quickstart, connect ai assistant, mcp setup, claude, chatgpt, cursor, oauth 2.1"
 ---
 
-The journey is the same in every assistant: add A1 Lane, sign in, run one read-only check, send one post you approve, and read its receipt.
+The journey is the same in every assistant: add A1 Lane, sign in, run one read-only check, send one post you approve, and read its receipt. Prefer the web app instead? Start with [Getting started](/getting-started).
 
 ## Before you start
 
 1. **An A1 Lane account.** Sign up at [a1lane.ai](https://a1lane.ai), or sign in during setup: the sign-in page offers both.
-2. **At least one channel connected, in your browser.** Connecting a social account happens in the A1 Lane web app, never in the chat. You can connect Bluesky, Mastodon, Discord, Telegram, X, LinkedIn, YouTube, Facebook Pages, Instagram, Threads and Pinterest today. TikTok is part of the same lineup, scheduled from the same place, with the same delivery receipt on every post. Posts to LinkedIn are delivered, and their receipts say Delivered (limited).
+2. **At least one channel connected, in your browser.** Connecting a social account happens in the A1 Lane web app, never in the chat (see [Platform setup guides](/setup)). You can connect Bluesky, Mastodon, Discord, Telegram, X, LinkedIn, YouTube, Facebook Pages, Instagram, Threads and Pinterest today. TikTok is part of the same lineup, scheduled from the same place, with the same delivery receipt on every post. Posts to LinkedIn are delivered, and their receipts say Delivered (limited).
 3. **The server URL.** Every client uses this one address:
 
 ```
@@ -53,7 +55,7 @@ The assistant answers from `get_receipt`: what you asked for, beside what the pl
 - **Delivered (limited)**: sent, but the platform offers no read-back, so it can't be confirmed from our side.
 - **Unconfirmed, being checked**: the platform's answer was unclear. It is checked again and never resent on its own, so it can't post twice.
 
-The same receipt is in the web app, on the post's page.
+The same receipt is in the web app, on the post's page. Learn all seven statuses in [What your delivery status means](/delivery) and how each platform confirms posts in [How each platform confirms your post](/receipts-by-platform).
 
 ## Make it part of your week
 
@@ -70,3 +72,9 @@ What went out this week, and did anything fail?
 ```
 
 Anything that sends or removes a post still asks you first.
+
+## Next steps
+
+- Understand assistant guardrails and scopes: [Can an AI assistant post to social media for you?](/assistant-posting) and [Authentication](/mcp/authentication)
+- Follow a full worked Mastodon example: [Assistant setup](/agents)
+- Browse all 19 assistant tools: [MCP server overview](/mcp/overview) and [MCP errors and fix hints](/mcp/errors)

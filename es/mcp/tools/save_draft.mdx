@@ -1,0 +1,41 @@
+---
+title: "save_draft"
+description: "Crea, edita o copia el borrador de una publicación social."
+---
+
+Grupo: **Preparar**. Incorpora archivos multimedia y crea borradores. Todavía no se pone nada en cola.
+
+## Qué hace
+
+Úsala cuando el usuario pida redactar, preparar, publicar de forma cruzada o configurar una publicación para redes sociales, un vídeo, un carrusel o un hilo, modificar un borrador o una publicación programada antes de que comience su entrega, o empezar una nueva publicación a partir de una existente. No se envía nada a ninguna plataforma. X requiere options.x_cost_acknowledged=true o la publicación se rechaza (x.cost); si no se define, se muestra un aviso. action create (predeterminada sin post_id): un borrador nuevo con una entrada en destinations por cuenta, cada una con su propio texto, archivos multimedia, opciones, partes de hilo o primer comentario; puede no tener cuentas todavía. action update (predeterminada con post_id): los campos que envíes reemplazan los valores guardados; para mover una publicación programada, envía el nuevo scheduled_at. Editar una publicación aprobada restablece su aprobación; una publicación en vivo o en proceso de entrega no se puede editar. action duplicate (post_id): copia la publicación en un borrador NUEVO; la original permanece sin cambios. Aquí, scheduled_at es solo una hora planificada: para publicar, programar o enviar para aprobación usa publish_post. Para varias publicaciones distintas a la vez usa submit_batch.
+
+Annotations: destructive.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `action` | string | opcional | create (predeterminada sin post_id), update (predeterminada con post_id) o duplicate (copia post_id en un borrador nuevo). |
+| `post_id` | string | opcional | Acciones update y duplicate: la publicación que se va a editar o copiar. ID de publicación (post_…) de save_draft, list_posts o un recibo. |
+| `caption` | string | opcional | Texto de la publicación, hasta 10.000 caracteres; el límite propio de cada plataforma se comprueba durante la validación (consulta get_platform_schema). |
+| `media_id` | string | opcional | ID multimedia (med_…) de add_media o list_media. |
+| `media_ids` | array | opcional | IDs multimedia ordenados (med_…) para una publicación con varios archivos (carrusel); el orden es el orden de visualización y los límites de cada plataforma se aplican durante la validación. Proporciona media_ids o media_id, nunca ambos; si ambos señalan archivos multimedia distintos se rechaza y nunca se adivina. El propio media_ids de una cuenta (en su entrada de destinations) sobrescribe esta lista para esa cuenta. |
+| `destinations` | array | opcional | Una entrada por cada cuenta conectada donde se publicará, cada una con su account_id y anulaciones opcionales por cuenta. Omítelo para guardar el borrador antes de conectar ninguna cuenta; añade cuentas después con save_draft (action update). |
+| `scheduled_at` | string | opcional | Hora planificada en formato ISO-8601 con desplazamiento UTC explícito (por ejemplo 2026-11-09T09:00:00-08:00 o 2026-11-09T17:00:00Z); una hora sin desplazamiento se rechaza. Se usa al programar. |
+| `first_comment` | string | opcional | Se publica como primer comentario después de verificar que la publicación está en vivo en cada cuenta, en plataformas cuya entrada de get_platform_schema tenga supportsFirstComment en true. |
+| `parts` | array | opcional | Partes del hilo, cada una publicada como respuesta a la anterior, en plataformas cuya entrada de get_platform_schema tenga supportsParts en true; las demás cuentas reciben solo el texto con una advertencia parts_unsupported. |
+| `utm` | object | opcional | Etiquetas UTM añadidas a los enlaces del texto, por ejemplo `{"source": "bluesky", "campaign": "launch"}`. |
+| `labels` | object | opcional | Pequeño objeto clave/valor guardado con la publicación para la agrupación propia del usuario, por ejemplo `{"campaign": "spring"}`. |
+| `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (8-200 caracteres de A-Z a-z 0-9 . _ : -). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
+
+## Qué devuelve
+
+Otras herramientas de la referencia aceptan el ID de publicación que crea: "ID de publicación (post_…) de save_draft, list_posts o un recibo."
+
+## Argumentos de ejemplo
+
+```json
+{"action": "create"}
+```
+
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.

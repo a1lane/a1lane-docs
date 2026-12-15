@@ -1,45 +1,58 @@
 ---
-title: "Building on A1 Lane"
-description: "Connect your AI assistant or your own code to A1 Lane: draft, schedule and publish social posts, and read back a receipt for every delivery."
+title: "Social publishing with verified delivery receipts"
+sidebarTitle: "Introduction"
+description: "Connect accounts, schedule posts to 12 platforms plus 5 community connectors, verify delivery with read-back receipts, and automate via MCP, REST API or CLI."
+keywords: "a1 lane docs, social media publishing, delivery receipts, read-back verification, mcp server, social scheduling api"
 ---
 
 A1 Lane is a social publishing service: draft, schedule and publish posts and videos to 12 platforms, plus 5 community connectors, and every post gets a delivery receipt read back from the platform and verified live.
 
-You can build on A1 Lane three ways:
+## Pick your path
 
-<CardGroup cols={3}>
-  <Card title="MCP server" icon="plug" href="/mcp/overview">
-    Connect the assistant you already use (Claude, ChatGPT, Cursor, and more) to the hosted MCP server and post from the chat.
+<Columns cols={3}>
+  <Card title="Using the web app" icon="rocket" href="/getting-started">
+    Five steps from sign-up to your first verified delivery receipt: connect accounts, compose once, schedule, and confirm live.
   </Card>
-  <Card title="REST API" icon="code" href="/api-reference/introduction">
-    Call the same capabilities from your own code with a workspace token.
+  <Card title="Platform setup guides" icon="share-nodes" href="/setup">
+    Connect YouTube, Instagram, Facebook Pages, X, LinkedIn, Pinterest, Threads, Bluesky, Mastodon, Discord, Telegram, TikTok, WordPress, DEV, Slack, Tumblr and Pixelfed.
+  </Card>
+  <Card title="Delivery receipts" icon="circle-check" href="/prove-it-published">
+    Learn why "sent" is not proof, how A1 Lane reads posts back from each platform, and how Unconfirmed posts avoid duplicates.
+  </Card>
+</Columns>
+
+## Automate with AI assistants, API or CLI
+
+The web app, the MCP server, the REST API and the CLI run the exact same preflight checks, delivery guards and read-back receipts.
+
+<Columns cols={3}>
+  <Card title="AI assistants & MCP" icon="plug" href="/quickstart">
+    Connect Claude, Claude Code, ChatGPT, Cursor, VS Code or 17 other MCP clients via OAuth 2.1 with draft-first safety and 19 tools.
+  </Card>
+  <Card title="REST API & webhooks" icon="code" href="/api-reference/introduction">
+    Schedule posts, inspect receipts and receive HMAC-SHA256 signed webhook events from your own code with workspace-scoped tokens.
   </Card>
   <Card title="CLI" icon="terminal" href="/cli">
-    Drive A1 Lane from a terminal or a pipeline: every command prints JSON and exits with a code you can gate on.
+    Drive A1 Lane from a terminal or CI/CD pipeline with 41 JSON commands and exit codes 0 through 3 you can gate on.
   </Card>
-</CardGroup>
+</Columns>
 
-## What you can do
-
-- **Draft and schedule** posts to 12 platforms, plus 5 community connectors, from one place.
-- **Publish and verify**: every delivery carries a receipt. A post counts as published only after A1 Lane reads it back from the platform.
-- **Measure**: ask for a delivery digest and see what went out, what settled, and what needs you.
-- **Respond**: read and reply to comments on your posts.
-
-## Start here
+## How A1 Lane works end to end
 
 <Steps>
-  <Step title="Connect your assistant">
-    Follow the [quickstart](/quickstart): add the MCP server to your assistant, sign in, and pick your workspace.
+  <Step title="Connect your accounts">
+    Link social accounts in your browser from **Connections**. Credentials are verified against each platform before storage and encrypted at rest. See [Platform setup guides](/setup) and [Platform capability matrix](/platform-matrix).
   </Step>
-  <Step title="Run the read-only check">
-    Ask your assistant to show your workspace and your next scheduled posts. Nothing is posted or changed.
+  <Step title="Write once and schedule">
+    Draft posts, threads, first comments, UTM links, YouTube thumbnails, Instagram Reel audio or repeating series in [Compose](/composer), then place them on your local-time [posting schedule](/queues) or [import from another tool](/migrate).
   </Step>
-  <Step title="Send one post you approve">
-    Ask for a draft first. When it reads right, approve it, and read its receipt.
+  <Step title="Verify live on the receipt">
+    After publishing, A1 Lane reads each destination back from the platform and records its status, link and observed visibility on the delivery receipt. See [What your delivery status means](/delivery) and [How each platform confirms your post](/receipts-by-platform).
   </Step>
 </Steps>
 
-## Sign-in, in one paragraph
+## Key references
 
-The MCP server signs you in with OAuth 2.1 (authorization code with PKCE): you sign in to A1 Lane in your browser, pick one workspace, and choose what the assistant may do, from the scopes `read`, `write`, `publish` and `accounts`. For your own code and pipelines, a workspace token sent as a bearer header works instead. Details: [Authentication](/mcp/authentication).
+- **New to A1 Lane's terms?** Read [Core concepts](/concepts) (workspaces vs accounts, destinations, receipts, queues and scopes).
+- **Managing teams or agencies?** See [How workspaces and billing work](/workspaces) and [Plans and billing](/billing) (30-day no-card trial starting on your first connected account, plus a $0 Free plan).
+- **Need to fix a delivery or error?** Start at [Troubleshooting and recovery](/troubleshooting) or [Support](/support).

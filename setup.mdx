@@ -1,0 +1,65 @@
+---
+title: "Platform setup guides"
+sidebarTitle: "Platform setup"
+description: "How to connect social platforms to A1 Lane: what to have ready, what each permission is for, how credentials are verified, and per-platform guides."
+keywords: "platform setup, connect social accounts, youtube, instagram, linkedin, bluesky, mastodon, discord, telegram, wordpress, a1 lane"
+---
+
+Pick your platform. Most guides are three steps: press **Connect**, sign in, and choose the account. Bluesky asks for your handle first. Discord, Telegram and DEV ask you to paste a webhook, token or key; each guide shows where to get it.
+
+Every connection route ends the same way: A1 Lane verifies the credential against the platform before storing anything, then encrypts it at rest. You never create a developer app or API key for OAuth platforms.
+
+```mermaid
+flowchart LR
+    OAuth["OAuth consent (YouTube, Instagram, Facebook Pages, X, LinkedIn, Pinterest, Threads, TikTok, Slack, Tumblr)"]
+    Handle["Handle or site approval (Bluesky, Mastodon, Pixelfed, WordPress)"]
+    Secret["Webhook, bot token or API key (Discord, Telegram, DEV)"]
+    Verify["Verify against platform"]
+    Encrypt["Encrypt at rest"]
+
+    OAuth --> Verify
+    Handle --> Verify
+    Secret --> Verify
+    Verify --> Encrypt
+```
+
+## The 12 platforms
+
+| Platform | Status | How it connects |
+| --- | --- | --- |
+| [YouTube](/setup/youtube) | Available now | Google sign-in and approval |
+| [Instagram](/setup/instagram) | Available now | Facebook sign-in (Creator or Business account linked to a Facebook Page) |
+| [Facebook Pages](/setup/facebook) | Available now | Facebook sign-in and Page picker |
+| [X](/setup/x) | Available now | X sign-in and approval |
+| [LinkedIn (personal profiles)](/setup/linkedin) | Personal profiles only | LinkedIn sign-in; posts are delivered, receipts say Delivered (limited) |
+| [Pinterest](/setup/pinterest) | Available now | Pinterest sign-in and board picker |
+| [Threads](/setup/threads) | Available now | Threads sign-in and approval |
+| [Bluesky](/setup/bluesky) | Available now | Bluesky handle sign-in (with app-password fallback) |
+| [Mastodon](/setup/mastodon) | Available now | Handle sign-in on your own server |
+| [Discord](/setup/discord) | Available now | Channel webhook URL |
+| [Telegram](/setup/telegram) | Available now | BotFather bot token and channel `@username` or numeric id |
+| [TikTok](/setup/tiktok) | In the lineup | TikTok sign-in (part of the same lineup, with the same delivery receipt on every post) |
+
+## Community connectors (5)
+
+Counted apart from the 12 platforms above:
+
+| Platform | Status | How it connects |
+| --- | --- | --- |
+| [WordPress](/setup/wordpress) | Available now | Self-hosted WordPress 5.6+ over HTTPS via Application Passwords |
+| [DEV (unofficial)](/setup/devto) | Available now | DEV API key from `dev.to/settings/extensions` |
+| [Slack](/setup/slack) | Available now | Slack workspace OAuth and channel picker; Verified live or Delivered (limited) |
+| [Tumblr](/setup/tumblr) | Available now | Tumblr OAuth and blog picker |
+| [Pixelfed](/setup/pixelfed) | Available now | Pixelfed server sign-in (or personal access token); receipts say Delivered (limited) |
+
+## Workspace isolation and reusing connections
+
+- **Per-workspace connections:** Facebook, Instagram, Threads, YouTube, X, LinkedIn, Pinterest and TikTok connect separately in each workspace. Each workspace that posts there signs in with its own connection, and none is offered to another workspace.
+- **Reusable across workspaces:** Bluesky, Mastodon, Discord and Telegram connections can be reused in more than one workspace on the same billing account without signing in again. When you disconnect one, you choose whether it leaves the current workspace only or every workspace that uses it.
+
+## Related
+
+- Capabilities side by side: [Platform capability matrix](/platform-matrix)
+- Per-platform posting limits: [Posting limits by platform](/rate-limits)
+- How each platform confirms posts: [How each platform confirms your post](/receipts-by-platform)
+- Account health and reconnecting: [Troubleshooting and recovery](/troubleshooting)

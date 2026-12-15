@@ -1,0 +1,36 @@
+---
+title: "Límites de publicación por plataforma"
+sidebarTitle: "Límites de publicación por plataforma"
+description: "Por plataforma conectable: los límites de tasa y tamaño dentro de los que opera A1 Lane, y qué ocurre cuando se agota el cupo de una plataforma."
+keywords: "límites de tasa redes sociales, límite diario subida youtube, instagram 100 publicaciones, threads 250, puntos bluesky, límites mastodon"
+---
+
+## Respuesta corta
+
+Cada plataforma establece sus propios límites sobre cuánto y a qué velocidad puede publicar una aplicación conectada. Esta página enumera, para cada plataforma que puedes conectar hoy, el límite dentro del que opera A1 Lane, en los mismos términos que usa el producto. Cuando se agota el cupo de una plataforma, la publicación espera en estado `deferred` en lugar de fallar; la tabla indica dónde A1 Lane lee o controla el cupo directamente.
+
+## Límites por plataforma
+
+| Plataforma | Límites |
+| --- | --- |
+| [YouTube](/es/setup/youtube) | YouTube establece un límite diario de subidas; A1 Lane lleva el seguimiento y espera en lugar de fallar. |
+| [Instagram](/es/setup/instagram) | 100 publicaciones por API cada 24 horas por cuenta; A1 Lane lee el recuento en vivo y espera. |
+| [Facebook Pages](/es/setup/facebook) | Alrededor de 30 Reels cada 24 horas por Página. |
+| [X](/es/setup/x) | Límites de tasa por aplicación y por usuario; A1 Lane espera cuando X le pide reducir el ritmo. |
+| [LinkedIn](/es/setup/linkedin) | Se aplican los límites diarios de publicación por miembro de LinkedIn. |
+| [Pinterest](/es/setup/pinterest) | Acceso estándar: 100 escrituras por minuto por usuario. El acceso de prueba es de solo lectura: no permite escrituras de Pines ni de tableros. A1 Lane espacia los Pines un minuto por cuenta de forma predeterminada. |
+| [Threads](/es/setup/threads) | 250 publicaciones por API y 1,000 respuestas por perfil cada 24 horas móviles; A1 Lane lee la cuota en vivo antes de publicar. |
+| [Bluesky](/es/setup/bluesky) | 5,000 puntos de escritura por hora y 35,000 por día por cuenta (una publicación son 3 puntos); las subidas de video tienen cupos diarios de cantidad y bytes que se leen antes de subir. |
+| [Mastodon](/es/setup/mastodon) | 300 solicitudes cada 5 minutos por cuenta y 30 subidas de archivos multimedia cada 30 minutos; los límites de caracteres y archivos provienen de la propia instancia y se aplican antes de enviar. |
+| [Discord](/es/setup/discord) | 2,000 caracteres por mensaje; 20 MiB por archivo (el valor predeterminado; un servidor mejorado puede admitir más, pero un webhook no puede leerlo, por lo que los archivos más grandes se rechazan antes de enviarse); A1 Lane regula el ritmo de las publicaciones por webhook y respeta el `retry_after` de Discord. |
+| [Telegram](/es/setup/telegram) | 4,096 caracteres para texto, 1,024 para el pie de un archivo multimedia; 50 MB por video o archivo, 10 MB por foto; alrededor de 20 mensajes por minuto en un grupo, y se respeta el `retry_after` de Telegram. |
+
+También en el catálogo: [TikTok](/es/setup/tiktok) ([TikTok en a1lane.ai](https://a1lane.ai/channels/tiktok)).
+
+## Relacionado
+
+- Todas las capacidades de cada plataforma lado a lado: [Matriz de capacidades por plataforma](/es/platform-matrix)
+- Qué significa `deferred`: [Qué significa tu estado de entrega](/es/delivery)
+- Planes y límites: [Planes y facturación](/es/billing)
+
+*Redactado para A1 Lane el 2026-12-11.*

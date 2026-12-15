@@ -1,0 +1,55 @@
+---
+title: "Getting started"
+sidebarTitle: "Getting started"
+description: "The five-step loop: sign up, connect your accounts, write once, schedule, and confirm your post went live on the delivery receipt."
+keywords: "getting started, a1 lane tutorial, first post, delivery receipt, social scheduling"
+---
+
+Five steps from sign-up to your first verified delivery receipt.
+
+A1 Lane schedules posts and video to YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram today. LinkedIn personal profiles connect today; posts to LinkedIn are delivered, and their receipts say Delivered (limited). TikTok is part of that same lineup, scheduled from the same place, with the same delivery receipt on every post.
+
+YouTube, Instagram, Facebook Pages, X, LinkedIn, Pinterest, Threads and Bluesky connect by consent: you click Connect, sign in at the platform and approve A1 Lane. Mastodon needs no credential: you enter your handle and authorize A1 Lane on your own server. Discord and Telegram connect with the account's own credential; with it ready, connecting takes a few minutes. We check the sign-in works at connect; a post is proven only when we read it back from the platform after it publishes, where we can check it.
+
+<Note>
+Your 30-day free trial needs no card and starts the day you connect your first account, not at sign-up. Each step below can be skipped and resumed; the checklist on your workspace home tracks where you are.
+</Note>
+
+```mermaid
+flowchart LR
+  S1["1. Sign up"] --> S2["2. Connect account (30-day trial starts)"]
+  S2 --> S3["3. Write once in Compose"]
+  S3 --> S4["4. Schedule or Queue"]
+  S4 --> S5["5. Confirm on Receipt (Verified live / Delivered limited)"]
+```
+
+## The five steps
+
+<Steps>
+  <Step title="Sign up">
+    Create your account at [a1lane.ai/signup](https://a1lane.ai/signup). Your first workspace is created for you automatically.
+  </Step>
+  <Step title="Connect an account">
+    Open the workspace's **Connections** page, pick a platform marked "Available now" and follow its steps (see [Platform setup guides](/setup)). A1 Lane verifies the credential against the platform before storing anything, then encrypts it at rest.
+  </Step>
+  <Step title="Write once">
+    Write one caption (and attach media, if you have it) for every destination you pick, then tailor per-destination options when a platform needs them. See [Compose](/composer).
+  </Step>
+  <Step title="Schedule">
+    Publish now, pick a date and time, or add the post to the account's local-time queue. See [Scheduling posts and using the calendar](/queues).
+  </Step>
+  <Step title="Confirm it went out">
+    A1 Lane reads the post back from the platform where it can check it; only that read-back makes a destination **Verified live**. The receipt shows the platform's link and evidence. Telegram and LinkedIn receipts say **Delivered (limited)**: Telegram has no read-back. That receipt is the end of the loop, and the point of the product. See [What your delivery status means](/delivery).
+  </Step>
+</Steps>
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Prefer an AI assistant?" icon="plug" href="/quickstart">
+    Connect Claude, ChatGPT, Claude Code or Cursor via OAuth 2.1 and run the same five-step loop by asking.
+  </Card>
+  <Card title="Switching from another tool?" icon="file-import" href="/migrate">
+    Import scheduled posts via CSV with preview-first validation, or follow the Buffer and Later checklists.
+  </Card>
+</Columns>

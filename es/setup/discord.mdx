@@ -1,0 +1,68 @@
+---
+title: "Cómo conectar Discord"
+sidebarTitle: "Discord"
+description: "Conecta un canal de Discord a A1 Lane con una URL de webhook en tres pasos, publica con las menciones desactivadas y verifica mensajes mediante lectura de vuelta."
+keywords: "discord, conectar discord, webhook de discord, programar en discord, a1 lane"
+---
+
+<Note>
+**Disponible ahora.**
+</Note>
+
+## Antes de empezar
+
+Discord se conecta mediante un webhook. Cada webhook publica en el único lugar de tu servidor para el que fue creado.
+
+En Discord abre Ajustes del servidor, luego Integraciones, luego Webhooks, luego Nuevo webhook. Elige dónde publica y copia la URL del webhook.
+
+<Steps>
+  <Step title="Paso 1">
+    Crea un webhook en Discord (Ajustes del servidor → Integraciones → Webhooks); copia su URL.
+  </Step>
+  <Step title="Paso 2">
+    Pulsa **Connect** en Discord dentro de **Connections**.
+  </Step>
+  <Step title="Paso 3">
+    Pega la URL. Comprobamos y luego conectamos.
+  </Step>
+</Steps>
+
+## Qué pedimos
+
+Una URL de webhook para un canal. Puede publicar ahí y nada más. La guardamos cifrada.
+
+- **Una URL de webhook:** puede publicar donde se creó para publicar y nada más, así que A1 Lane no obtiene un acceso más amplio a tu servidor.
+
+## Después de conectar
+
+Pega la URL y A1 Lane la comprueba, y luego conecta. Cada publicación va al lugar donde se creó el webhook para publicar. Añade un ID de hilo si quieres que las publicaciones vayan a un hilo.
+
+Las menciones están desactivadas, así que una publicación programada nunca notifica a @everyone. Discord confirma que el mensaje se guardó, y lo leemos de vuelta a través del mismo webhook. Los videos se reproducen en línea.
+
+## Si algo sale mal
+
+<AccordionGroup>
+  <Accordion title="Las publicaciones dejaron de salir después de eliminar el webhook">
+    Crea un nuevo webhook en el mismo lugar y vuelve a conectarlo.
+  </Accordion>
+  <Accordion title="Un archivo es rechazado">
+    Los archivos por encima del tamaño que permite A1 Lane se rechazan antes de enviar. Exporta un archivo más pequeño.
+  </Accordion>
+  <Accordion title="Pegaste la URL en un lugar público">
+    Trátalo como una filtración. Elimina ese webhook en Discord y crea uno nuevo, porque cualquiera que tenga la URL puede publicar con ella.
+  </Accordion>
+</AccordionGroup>
+
+## Preguntas frecuentes
+
+### ¿Necesito añadir un bot a mi servidor?
+
+No. Un webhook es suficiente y no hay nada que revisar ni aprobar.
+
+### ¿Puedo publicar en más de un lugar de mi servidor?
+
+Cada webhook publica en un solo lugar, así que crea y conecta un webhook para cada uno.
+
+## Relacionado
+
+[Discord en A1 Lane](https://a1lane.ai/channels/discord) · [Límites de Discord](https://a1lane.ai/limits/discord) · [Todas las guías de configuración](/es/setup) · [Cómo confirma Discord las publicaciones](/es/receipts-by-platform) · [Matriz de capacidades por plataforma](/es/platform-matrix)

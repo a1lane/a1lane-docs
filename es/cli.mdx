@@ -1,0 +1,90 @@
+---
+title: "Referencia de la CLI"
+sidebarTitle: "Referencia de la CLI"
+description: "Configura la CLI postlane con un token de espacio de trabajo, programa publicaciones desde pipelines de CI/CD, controla el flujo con los códigos de salida 0 a 3 y consulta los 41 comandos."
+keywords: "cli postlane, cli redes sociales, publicación ci cd, códigos de salida, automatización, cli a1 lane"
+---
+
+El comando se llama `postlane`, el nombre del paquete de A1 Lane. Envuelve la [REST API](/es/api-reference/introduction): cada comando imprime JSON y termina con un código sobre el que un pipeline puede decidir. Ejecuta las mismas comprobaciones que la aplicación web y las herramientas para asistentes: las mismas comprobaciones previas, las mismas protecciones de entrega y el mismo recibo. Es el script de consola del paquete de Python de A1 Lane (también ejecutable como `python -m postlane`) y usa únicamente la biblioteca estándar de Python.
+
+## Configuración
+
+- `POSTLANE_URL`: el servidor al que conectarse (o `--url`).
+- `POSTLANE_TOKEN`: un token de API de espacio de trabajo (`plt_…`, permisos `read ⊂ write ⊂ publish`) para pipelines, o un token de sesión (`ses_…`, impreso por `postlane auth login`) para acciones de tu propia cuenta (o `--token`).
+- `POSTLANE_WORKSPACE`: el id del espacio de trabajo predeterminado (o `--workspace` / `-w`). `--pretty` indenta el JSON.
+
+```bash
+export POSTLANE_URL=https://a1lane.ai
+postlane auth login --email you@example.com      # prints a session token
+export POSTLANE_TOKEN=ses_…
+postlane workspaces list
+export POSTLANE_WORKSPACE=ws-…
+postlane tokens create pipeline --scope read --scope write --scope publish   # shown once
+export POSTLANE_TOKEN=plt_…                      # pipelines use the workspace token
+postlane create --caption "Today's clip" --to acc_… --at 2026-11-07T09:00:00-08:00
+postlane status post_… --wait                     # exit 0 only when every destination settled as asked
+```
+
+## Códigos de salida
+
+| Código | Significado |
+| --- | --- |
+| `0` | Listo: todos los destinos se resolvieron según lo solicitado. |
+| `1` | Error: la solicitud fue rechazada o falló; el JSON indica el motivo. |
+| `2` | Aún no ha terminado: todavía hay destinos activos. |
+| `3` | Requiere atención: un destino fallido, incierto o bloqueado, o una cuenta con problemas de estado. |
+
+## Los 41 comandos
+
+Ejecuta cualquier comando con `-h` para ver su uso completo.
+
+| Comando | Qué hace | Uso |
+| --- | --- | --- |
+| `platforms` | Lista las plataformas que puedes conectar y los campos de credenciales que pide cada una. | `postlane platforms [-h]` |
+| `auth` | Crea una cuenta o inicia sesión; imprime un token de sesión. | `postlane auth` |
+| `auth signup` | Crea una cuenta e imprime un token de sesión. Debes aceptar los Términos y la Política de Privacidad. | `postlane auth signup [-h] --email EMAIL [--name NAME] [--password PASSWORD] [--code CODE] --agree` |
+| `auth login` | Inicia sesión e imprime un token de sesión. Añade `--code` si está activado el inicio de sesión en dos pasos. | `postlane auth login [-h] --email EMAIL [--name NAME] [--password PASSWORD] [--code CODE]` |
+| `auth logout` | Cierra la sesión actual. | `postlane auth logout [-h]` |
+| `auth me` | Muestra la cuenta a la que pertenece el token actual. | `postlane auth me [-h]` |
+| `workspaces list` | Lista los espacios de trabajo a los que perteneces. | `postlane workspaces list [-h]` |
+| `workspaces create` | Crea un espacio de trabajo. | `postlane workspaces create [-h] name` |
+| `workspaces delete` | Elimina un espacio de trabajo por id. | `postlane workspaces delete [-h] id` |
+| `workspaces settings` | Cambia la configuración del espacio de trabajo, escrita como `name=value`, por ejemplo `require_approval=true` o `late_policy=hold`. | `postlane workspaces settings [-h] [fields ...]` |
+| `tokens` | Gestiona tokens de API de espacio de trabajo. Necesita un token de sesión. | `postlane tokens` |
+| `tokens list` | Lista los tokens de API del espacio de trabajo. | `postlane tokens list [-h]` |
+| `tokens create` | Crea un token de API de espacio de trabajo con permisos `read`, `write` o `publish`. El token se muestra una sola vez. | `postlane tokens create [-h] [--scope SCOPE] name` |
+| `tokens revoke` | Revoca un token de API de espacio de trabajo. | `postlane tokens revoke [-h] id` |
+| `members list` | Lista los miembros del espacio de trabajo y sus roles. | `postlane members list [-h]` |
+| `members invite` | Invita a alguien al espacio de trabajo por correo electrónico, con un rol. | `postlane members invite [-h] [--role ROLE] email` |
+| `batch` | Envía muchas publicaciones desde un archivo JSON e imprime el resumen agregado, o consulta un lote anterior por id. | `postlane batch [-h] [--wait] [--timeout TIMEOUT] source` |
+| `approval` | Solicita, aprueba o rechaza la aprobación de una publicación. | `postlane approval [-h] [--note NOTE] id {request,approve,reject}` |
+| `release` | Envía una publicación que quedó retenida porque el mismo archivo se publicó recientemente. | `postlane release [-h] id` |
+| `handoff` | Muestra lo que debes terminar a mano en la app de la plataforma para una publicación. | `postlane handoff [-h] id` |
+| `accounts list` | Lista las cuentas conectadas del espacio de trabajo. | `postlane accounts list [-h]` |
+| `accounts connect` | Conecta una cuenta a partir de campos de credenciales `key=value` o un archivo JSON; `--reconnect` repara una existente. | `postlane accounts connect [-h] [--reconnect RECONNECT] [--from-file FROM_FILE] platform [fields ...]` |
+| `accounts probe` | Ejecuta ahora una comprobación de conexión en una cuenta e imprime el resultado. | `postlane accounts probe [-h] id` |
+| `accounts disconnect` | Desconecta una cuenta del espacio de trabajo. | `postlane accounts disconnect [-h] id` |
+| `accounts show` | Muestra una cuenta y su estado. | `postlane accounts show [-h] id` |
+| `accounts settings` | Cambia la configuración de una cuenta, como su límite diario de publicaciones. | `postlane accounts settings [-h] id [fields ...]` |
+| `media add` | Sube un archivo local o una URL https a la biblioteca multimedia. | `postlane media add [-h] source` |
+| `media list` | Lista los archivos multimedia del espacio de trabajo. | `postlane media list [-h]` |
+| `media delete` | Elimina un elemento multimedia. | `postlane media delete [-h] id` |
+| `create` | Crea una publicación: un borrador, o programada con `--at`, para una o más cuentas. `--wait` bloquea hasta que la entrega se resuelva. | `postlane create [-h] [--caption CAPTION] [--media MEDIA] [--to TO] [--at AT] [--draft] [--label LABEL] [--json JSON] [--wait] [--timeout TIMEOUT]` |
+| `status` | Muestra el estado de una publicación; `--receipts` añade los recibos de entrega y `--wait` bloquea hasta que se resuelva. | `postlane status [-h] [--receipts] [--wait] [--timeout TIMEOUT] id` |
+| `list` | Lista publicaciones, opcionalmente filtradas por estado. | `postlane list [-h] [--status STATUS] [--limit LIMIT] [--offset OFFSET]` |
+| `attention` | Lista las publicaciones que requieren tu intervención: una entrega a una cuenta que falló, quedó incierta o está bloqueada. | `postlane attention [-h]` |
+| `retry` | Reintenta las entregas fallidas de una publicación. Una incierta solo se reintenta con `--force`, tras una comprobación, aceptando que puede duplicarse. | `postlane retry [-h] [--force] [--acknowledge] [--destination DESTINATION] id` |
+| `cancel` | Cancela una publicación antes de que salga publicada. | `postlane cancel [-h] id` |
+| `delete` | Elimina una publicación. | `postlane delete [-h] id` |
+| `duplicate` | Copia una publicación en una nueva. | `postlane duplicate [-h] id` |
+| `publish` | Pone en cola un borrador, ahora o a la hora indicada con `--at`. | `postlane publish [-h] [--at AT] id` |
+| `resolve` | Comprueba si una publicación Unconfirmed salió publicada y resuelve su estado. | `postlane resolve [-h] post destination` |
+| `events` | Imprime el flujo de eventos del espacio de trabajo; `--follow` sigue escuchando. | `postlane events [-h] [--after AFTER] [--limit LIMIT] [--follow]` |
+| `export` | Exporta los datos del espacio de trabajo como JSON. | `postlane export [-h]` |
+
+## Relacionado
+
+- Ejemplos prácticos de validación en CI/CD, seguimiento con `--follow` y recuperación: [Recetas de tareas con la CLI](/es/cli-recipes)
+- Resumen de la REST API y especificación OpenAPI acotada: [Introducción a la API](/es/api-reference/introduction)
+- Eventos webhook y firma: [Webhooks y estado de las cuentas](/es/webhooks)
+- Historial de versiones de la API y herramientas: [Historial de cambios de la API y política de obsolescencia](/es/changelog)

@@ -1,0 +1,35 @@
+---
+title: "Support and reporting problems"
+sidebarTitle: "Support"
+description: "How to contact A1 Lane support by email, response times across all plans, and how AI assistants report tool problems."
+keywords: "a1 lane support, contact support, report problem, response time, help"
+---
+
+## Contact support
+
+Write to **[support@a1lane.ai](mailto:support@a1lane.ai)** or use the contact form on [a1lane.ai](https://a1lane.ai).
+
+- **Response time:** first response within **3 business days**, the same on every plan (Free, Solo, Team, Pro and Agency).
+- **Priority:** urgent account, billing and publishing problems are prioritized.
+- **API support endpoint:** `POST /api/v1/support` accepts a support message whether signed in or not.
+
+### What to include when reporting an issue
+
+- The time of the call or scheduled post (with timezone or UTC).
+- The post ID (`post_…`) or destination ID (`dst_…`) if a delivery failed or stayed Unconfirmed.
+- Any error code and message from the receipt, API or MCP server.
+
+## Reporting MCP tool problems from an assistant
+
+AI assistants connected to A1 Lane can send a short structured report directly to the A1 Lane team using the [`report_problem`](/mcp/tools/report_problem) tool when a tool fails, returns an unexpected result, has unclear instructions, or lacks a needed capability (after following the error's `fix_hint`).
+
+- A person reads every report.
+- No reply comes back through the tool, and it does not contact the user or change anything in the workspace.
+- Never include user post text, conversation transcripts, personal details or credentials in a `report_problem` call.
+
+## Self-service troubleshooting
+
+- Delivery statuses and Unconfirmed posts: [Troubleshooting and recovery](/troubleshooting)
+- Platform connection errors: [Platform setup guides](/setup)
+- Billing, failed payments and cancellations: [Plans and billing](/billing)
+- MCP error codes and recovery hints: [MCP errors and fix hints](/mcp/errors)

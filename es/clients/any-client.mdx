@@ -1,0 +1,26 @@
+---
+title: "Cualquier cliente MCP"
+description: "Los datos de conexión que necesita cualquier cliente MCP remoto: URL, transporte, inicio de sesión, registro y permisos."
+---
+
+Cualquier cliente que hable MCP remoto puede conectarse. Esto es lo que necesita saber:
+
+| | |
+| --- | --- |
+| **URL del servidor** | `https://a1lane.ai/mcp/v1` |
+| **Transporte** | Streamable HTTP (JSON-RPC sobre POST) |
+| **Inicio de sesión** | OAuth 2.1 con PKCE (S256). Una solicitud sin autenticar recibe un 401 que apunta a `/.well-known/oauth-protected-resource`; los metadatos del servidor de autorización están en `/.well-known/oauth-authorization-server`. |
+| **Registro de clientes** | Client ID Metadata Documents o Dynamic Client Registration: no requiere registro previo. |
+| **Permisos** | `read`, `write`, `publish`, `accounts` |
+| **Nombre en el registro** | `ai.a1lane/a1lane` |
+| **Tarjeta del servidor** | `server-card.json` en `/.well-known/mcp/`: el nombre, el endpoint y la lista de herramientas en JSON, generados desde el servidor en ejecución. |
+
+**La misma primera comprobación funciona en cualquier cliente:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y luego vuelve a este paso. Los pasos siguen la especificación de autorización de MCP.
+
+Siguiente: [Resumen del servidor MCP](/es/mcp/overview) · [Autenticación y permisos](/es/mcp/authentication) · [Errores y pistas de recuperación MCP](/es/mcp/errors)

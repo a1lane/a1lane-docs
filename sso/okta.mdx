@@ -1,0 +1,60 @@
+---
+title: "Okta SSO setup"
+sidebarTitle: "Okta"
+description: "Configure Okta SAML 2.0 or OIDC single sign-on for an A1 Lane workspace, including signed response and assertion settings and two-factor amr support."
+keywords: "okta sso, okta saml, okta oidc, single sign-on, a1 lane"
+---
+
+Before you start: claim and verify your email domain under **Settings → Single sign-on** (see [Single sign-on](/sso)). Use SAML or OIDC; one of each is allowed per workspace.
+
+## SAML
+
+<Steps>
+  <Step title="Create the SAML app">
+    In Okta Admin Console, go to **Applications → Create App Integration → SAML 2.0**.
+  </Step>
+  <Step title="Set URLs">
+    Single sign-on URL: `https://a1lane.ai/sso/saml/{workspace_id}/acs`. Audience URI (SP Entity ID): `https://a1lane.ai/sso/saml/{workspace_id}/metadata`.
+  </Step>
+  <Step title="Configure Name ID">
+    Name ID format: **EmailAddress**; Application username: **Email**.
+  </Step>
+  <Step title="Add attribute statements">
+    `email` = `user.email`, `firstName` = `user.firstName`, `lastName` = `user.lastName`.
+  </Step>
+  <Step title="Sign response and assertion">
+    Under **Show Advanced Settings**, set Response to **Signed** and Assertion Signature to **Signed** (both are needed for the Okta dashboard tile to work).
+  </Step>
+  <Step title="Copy metadata and assign users">
+    Finish, open the app's **Sign On** tab and copy the **Metadata URL** into the workspace's SAML form. Assign the app to your people.
+  </Step>
+</Steps>
+
+## OIDC
+
+<Steps>
+  <Step title="Create the OIDC app">
+    In Okta Admin Console, go to **Applications → Create App Integration → OIDC - OpenID Connect → Web Application**.
+  </Step>
+  <Step title="Configure grant and redirect">
+    Grant type: Authorization Code. Sign-in redirect URI: `https://a1lane.ai/sso/oidc/callback`. Leave sign-out redirect empty.
+  </Step>
+  <Step title="Copy credentials and issuer">
+    Copy the Client ID and Client secret. Your issuer is your Okta domain (for example `https://your-org.okta.com`) or your authorization server's issuer; copy it exactly.
+  </Step>
+</Steps>
+
+Okta sends `email`, `email_verified` and `amr`, so two-factor in Okta counts here.
+
+## Then, in the workspace
+
+1. Paste the values into **Settings → Single sign-on** and save.
+2. Press **Run test sign-in** and sign in as yourself. When it succeeds, press **Turn on**.
+3. Leave enforcement *Optional* until your people have signed in once; an owner can then choose *Required*.
+
+Not supported yet: SCIM provisioning and single logout. Remove leavers under **Members**.
+
+## Related
+
+- Overview and SP values: [Single sign-on](/sso)
+- Owner recovery path: [If your identity provider is down](/sso/idp-down)

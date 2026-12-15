@@ -1,0 +1,86 @@
+---
+title: "Cómo conectar Tumblr"
+sidebarTitle: "Tumblr"
+description: "Conecta un blog de Tumblr a A1 Lane en tres pasos sin necesidad de crear una app de desarrollador, publica texto, imágenes o video y consulta los límites diarios de Tumblr."
+keywords: "tumblr, conectar tumblr, programar en tumblr, blog tumblr, npf, a1 lane"
+---
+
+<Note>
+**Disponible ahora.**
+
+Conecta un blog de Tumblr y publica texto, imágenes o un video por publicación. Los recibos muestran lo que A1 Lane encontró al comprobar Tumblr.
+
+**Necesitas:** una cuenta de Tumblr con al menos un blog.
+</Note>
+
+## Cómo conectar
+
+<Steps>
+  <Step title="Paso 1">
+    Pulsa **Connect** en Tumblr dentro de **More platforms** en **Connections**.
+  </Step>
+  <Step title="Paso 2">
+    Aprueba a A1 Lane en la página de consentimiento de Tumblr.
+  </Step>
+  <Step title="Paso 3">
+    Elige el blog en el que publicar. Una cuenta es un blog.
+  </Step>
+</Steps>
+
+## Qué pedimos
+
+Tres permisos de Tumblr: ver tus blogs (`basic`), publicar en ellos (`write`) y mantener la sesión iniciada sin volver a pedirla (`offline_access`). Nunca creas una app de Tumblr ni una clave.
+
+## Límites
+
+- **Texto:** hasta 10 000 caracteres en A1 Lane; 4096 caracteres por bloque de texto, con un máximo en Tumblr de 1000 bloques en una publicación.
+- **Imágenes:** hasta 10 MiB por imagen. Tumblr permite hasta 30 imágenes por publicación; A1 Lane permite hasta 10 archivos por publicación.
+- **Video:** un video por publicación, de hasta 500 MiB.
+- **Tu cuenta de Tumblr, por día:** 250 publicaciones nuevas, 20 videos y 60 minutos de video.
+- **Visibilidad:** publicado o privado.
+- **Texto alternativo:** hasta 4096 caracteres por imagen.
+
+## Conviene saber
+
+- Tumblr documenta los límites de tamaño y duración de video solo para sus endpoints de publicación más antiguos. Se aplican los límites propios de Tumblr, y un video rechazado se informa como rechazado.
+- Tumblr limita cuántas solicitudes puede hacer una app por hora y por día, entre todas las personas que usan la app. Una hora con mucha actividad puede retrasar una publicación; A1 Lane retiene la publicación hasta que el límite se libere en lugar de enviarla y que falle.
+- A1 Lane se encarga de la programación. No usa la cola ni los borradores de Tumblr, y no añade un primer comentario.
+
+## Preguntas frecuentes
+
+### ¿Puedo publicar en más de uno de mis blogs?
+
+Sí. Conecta cada blog por separado; cada uno es una cuenta independiente en A1 Lane.
+
+### ¿A1 Lane usa la cola o los borradores de Tumblr?
+
+No. A1 Lane mantiene la programación por sí mismo y publica a la hora que estableces.
+
+### ¿Cómo dejo de permitir que A1 Lane publique en mi blog?
+
+Desconecta la cuenta en A1 Lane, o elimina A1 Lane de las apps permitidas en tu cuenta de Tumblr.
+
+### ¿Necesito crear una app de Tumblr?
+
+No. Apruebas la propia app de A1 Lane en Tumblr y eliges un blog.
+
+### ¿Puedo publicar una entrada privada?
+
+Sí. Establece la visibilidad de la publicación en privada y Tumblr la mantiene fuera de tu blog público.
+
+### ¿Por qué mi publicación esperó en lugar de salir?
+
+Tumblr limita cuántas solicitudes puede hacer una app por hora y por día. A1 Lane retiene la publicación hasta que el límite se libere, en lugar de enviarla y que falle.
+
+### ¿Puede una publicación llevar imágenes y un video?
+
+Tumblr permite un video por publicación. A1 Lane comprueba los archivos multimedia frente a los límites de Tumblr antes de enviar nada.
+
+## Fuentes
+
+- [Documentación de la API de Tumblr](https://github.com/tumblr/docs/blob/master/api.md) consultado el 2026-11-16
+- [Especificación de Tumblr Neue Post Format](https://github.com/tumblr/docs/blob/master/npf-spec.md) consultado el 2026-11-16
+
+## Relacionado
+
+[Tumblr en A1 Lane](https://a1lane.ai/channels/tumblr) · [Todas las guías de configuración](/es/setup) · [Matriz de capacidades por plataforma](/es/platform-matrix) · [Qué significa tu estado de entrega](/es/delivery)

@@ -1,0 +1,90 @@
+---
+title: "How to connect DEV (unofficial)"
+sidebarTitle: "DEV (unofficial)"
+description: "Connect your DEV (dev.to) profile to A1 Lane with an API key, publish Markdown articles with up to 4 tags, and check delivery receipts."
+keywords: "devto, dev.to, connect dev, forem api, markdown articles, a1 lane"
+---
+
+<Note>
+A1 Lane is a community-built app. It is not made by the DEV team.
+
+**Available now.**
+
+You make an API key in your DEV settings and paste it into A1 Lane. A1 Lane then publishes Markdown articles to your own DEV profile with a title and up to four tags. Receipts show what A1 Lane found when checking DEV (unofficial).
+
+**You need:** A DEV account (`dev.to`).
+</Note>
+
+## How to connect
+
+<Steps>
+  <Step title="Step 1">
+    In DEV, make an API key at `dev.to/settings/extensions`.
+  </Step>
+  <Step title="Step 2">
+    Press **Connect** on DEV under **More platforms** in **Connections**.
+  </Step>
+  <Step title="Step 3">
+    Paste the key. A1 Lane checks it, then connects.
+  </Step>
+</Steps>
+
+## What we ask for
+
+A DEV API key. A1 Lane keeps it encrypted. Disconnecting in **Connections** stops A1 Lane from using it.
+
+## Limits
+
+- **Article:** A title is required (up to 128 characters). The body is Markdown from your caption, up to 100,000 characters.
+- **Tags:** Up to 4. A fifth is refused before anything is sent.
+- **Optional fields:** Series, canonical URL, short description, an organization, and a cover image as an https link.
+- **Drafts:** Set `published` to `false` to leave the article in your DEV drafts.
+- **Images and video:** No upload. A1 Lane refuses a post with media attached, and says so before sending. A cover image is a link to an image you host.
+- **Pace:** DEV limits API writes to about one per second per address. A1 Lane spaces its writes to stay under that.
+
+## Good to know
+
+- Unpublishing returns the article to your DEV drafts. It is not deleted.
+- If you mark a post as AI-generated, A1 Lane sends DEV's AI-disclosure field. DEV ignores it where the feature is off, so check the article on DEV; the receipt says whether DEV's own listing showed it.
+- A1 Lane is not made by the DEV team. Following DEV's brand rules, it uses DEV's community logo and the name "DEV (unofficial)".
+
+## Frequently asked questions
+
+### Where does the article go?
+
+To the DEV account the API key belongs to. A1 Lane creates it as a draft first and then publishes it.
+
+### Can I add images or video?
+
+Not as uploads. Put the image link in the cover image field, or write image links in the Markdown.
+
+### How many tags can I use?
+
+Up to 4. A fifth is refused before anything is sent.
+
+### What happens if I unpublish?
+
+The article moves back to your DEV drafts. You can publish it again from DEV.
+
+### Does it label AI-assisted articles?
+
+If you turn on the AI option, A1 Lane sets DEV's AI disclosure on the article. DEV ignores it on communities that have the feature off, and the receipt says whether DEV's own listing showed it.
+
+### Can I post to a DEV organization?
+
+Yes. Give the organization's id in the post's options, if your account belongs to it.
+
+### Is A1 Lane an official DEV app?
+
+No. It is a community-built app that uses DEV's public API.
+
+## Sources
+
+- [Forem API v1 (OpenAPI document)](https://github.com/forem/forem/blob/main/swagger/v1/api_v1.json) read 2026-11-16
+- [Forem API v1 reference](https://developers.forem.com/api/v1) read 2026-11-16
+- [DEV Brand Guidelines: name, logos, community-built apps](https://dev.to/brand) read 2026-11-16
+- [Forem source: API write throttles (rack_attack.rb)](https://github.com/forem/forem/blob/main/config/initializers/rack_attack.rb) read 2026-11-16
+
+## Related
+
+[DEV (unofficial) on A1 Lane](https://a1lane.ai/channels/devto) · [Every setup guide](/setup) · [Platform capability matrix](/platform-matrix) · [What your delivery status means](/delivery)

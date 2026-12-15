@@ -1,0 +1,68 @@
+---
+title: "Por qué una publicación puede decir que se publicó cuando no lo hizo"
+sidebarTitle: "Por qué ocurre Unconfirmed"
+description: "Por qué una publicación programada puede decir que se publicó cuando no lo hizo, qué significa un recibo Unconfirmed y cómo busca A1 Lane la publicación en lugar de enviarla dos veces."
+keywords: "publicación unconfirmed, prevención duplicados, por qué publicación dice publicada cuando no, sondeo de resolución, a1 lane"
+---
+
+## Respuesta corta
+
+Una publicación puede decir que se publicó cuando no lo hizo si la herramienta trata el hecho de que la plataforma acepte una solicitud como prueba: una plataforma puede aceptar una solicitud y la publicación seguir sin aparecer, y una respuesta puede perderse después de que la publicación ya salió en vivo. A1 Lane dice **Verified live** solo después de comprobar la plataforma y encontrar la publicación allí. Cuando la respuesta de la plataforma nunca llega, el recibo dice **Unconfirmed**: la publicación puede estar en vivo, así que A1 Lane nunca la reintenta automáticamente y, donde la plataforma lo permite, busca la publicación en su lugar.
+
+## Qué significa Unconfirmed
+
+**Unconfirmed:** La plataforma no confirmó si esta publicación se publicó. Puede estar en vivo. Comprueba la plataforma antes de enviar de nuevo.
+
+Es un estado distinto de **Couldn't publish**, que significa: No se publicó nada en esta cuenta.
+
+## Por qué nunca se reintenta automáticamente
+
+<Warning>
+**Unconfirmed nunca se reintenta automáticamente.** Un reintento tras una respuesta perdida podría publicar la publicación dos veces.
+</Warning>
+
+## Qué ocurre después
+
+A1 Lane busca la publicación varias veces, con intervalos cada vez más largos. Si la encuentra, el recibo se actualiza. Si la publicación definitivamente no está allí, puedes reintentar con seguridad. Reintentar antes de eso te pide confirmar que es posible un duplicado.
+
+- **Comprobaciones automáticas.** Donde la plataforma ofrece una forma de buscar, A1 Lane comprueba hasta 5 veces, con intervalos de 1 minuto, 5 minutos, 30 minutos, 1 hora y 6 horas.
+- **Encontrada.** El recibo registra la publicación y no se envía nada de nuevo.
+- **Definitivamente no está allí.** El recibo cambia a **Couldn't publish** y un reintento normal es seguro.
+- **Sigue sin poderse determinar.** El recibo permanece en **Unconfirmed**. Comprueba la plataforma antes de enviar de nuevo.
+
+```mermaid
+flowchart TD
+    A["Respuesta de publicación perdida"] --> B["Recibo de entrega en Unconfirmed (nunca se reintenta automáticamente)"]
+    B --> C["Hasta 5 sondeos automáticos (1m, 5m, 30m, 1h, 6h)"]
+    C --> D{"¿Qué encontraron los sondeos?"}
+    D -->|Encontrada| E["Recibo actualizado a Verified live (no se reenvía nada)"]
+    D -->|Definitivamente no está allí| F["Recibo cambiado a Couldn't publish (reintento normal seguro)"]
+    D -->|Sigue sin poderse determinar| G["Permanece en Unconfirmed (una persona comprueba la plataforma)"]
+```
+
+## Cómo busca A1 Lane la publicación, por plataforma
+
+| Plataforma | Cuando se pierde la respuesta |
+| --- | --- |
+| [YouTube](/es/setup/youtube) | Si se pierde la respuesta al último fragmento, A1 Lane pregunta a la sesión de subida qué recibió y nunca inicia una segunda subida. |
+| [Instagram](/es/setup/instagram) | Si se pierde la respuesta al paso de publicación, A1 Lane comprueba el estado del contenedor. Si está terminado pero sigue sin publicarse tras una espera de estabilización, no salió nada y se permite un reintento normal. |
+| [Facebook Pages](/es/setup/facebook) | Si se pierde la respuesta a una publicación en el muro, el recibo dice Unconfirmed y A1 Lane busca en el muro de la Página el mismo mensaje en la misma ventana de tiempo. |
+| [X](/es/setup/x) | Si se pierde la respuesta al crear la publicación, el recibo dice Unconfirmed y A1 Lane recorre tus publicaciones recientes buscando el mismo texto en la misma ventana de tiempo. |
+| [LinkedIn](/es/setup/linkedin) | Si se pierde la respuesta al crear la publicación, el recibo dice Unconfirmed. Buscar la publicación automáticamente requiere un permiso de LinkedIn concedido solo bajo aprobación; sin él, decide una persona. |
+| [Pinterest](/es/setup/pinterest) | Si se pierde la respuesta al crear el Pin, el recibo dice Unconfirmed y A1 Lane busca en tus Pines recientes (`GET /v5/pins`) el mismo tablero, título y descripción, creado después de empezar el envío. |
+| [Threads](/es/setup/threads) | Si se pierde la respuesta al paso de publicación, A1 Lane comprueba el estado del contenedor. Si sigue sin publicarse, no salió nada y se permite un reintento normal. |
+| [Bluesky](/es/setup/bluesky) | Si se pierde la respuesta, A1 Lane pregunta al servidor de tu cuenta por esa clave de registro: encontrado significa que la publicación existe, y no encontrado significa que no se creó. |
+| [Mastodon](/es/setup/mastodon) | Si se pierde la respuesta, el recibo dice Unconfirmed y A1 Lane busca en tus estados recientes por sus IDs de medio o el mismo texto. La publicación se considera ausente solo tras un periodo de estabilización de 10 minutos. |
+| [Discord](/es/setup/discord) | Si se pierde la respuesta después de que Discord devolvió el ID de mensaje, A1 Lane lee el mensaje por ese ID; si Discord indica que no está allí, se permite un reintento normal. Si el ID nunca llegó, no hay forma de buscar el mensaje, así que el recibo permanece en Unconfirmed para que lo compruebe una persona. |
+| [Telegram](/es/setup/telegram) | Si se pierde la respuesta de envío, el recibo dice Unconfirmed y permanece así: A1 Lane no tiene forma de buscar la publicación y nunca la vuelve a enviar por sí sola. Un propietario o administrador del espacio de trabajo la reintenta o la marca como resuelta. |
+
+TikTok forma parte del mismo catálogo, se programa desde el mismo lugar y recibe el mismo recibo de entrega en cada publicación. Consulta [Configuración de TikTok](/es/setup/tiktok) y [TikTok en a1lane.ai](https://a1lane.ai/channels/tiktok).
+
+## Relacionado
+
+- Las definiciones canónicas: [Qué significa tu estado de entrega](/es/delivery)
+- Cómo confirma cada plataforma una publicación: [Cómo confirma cada plataforma tu publicación](/es/receipts-by-platform)
+- Por qué "enviado" no es prueba: [Cómo probar que una publicación social realmente se publicó](/es/prove-it-published)
+- Los pasos de una publicación: [Cómo se publica una publicación, plataforma por plataforma](/es/how-publishing-works)
+
+*Escrito según A1 Lane el 2026-12-11.*

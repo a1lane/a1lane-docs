@@ -1,6 +1,8 @@
 ---
 title: "Authentication"
+sidebarTitle: "Authentication"
 description: "Sign in with OAuth 2.1, or use a workspace token: scopes, registration, and token management."
+keywords: "oauth 2.1 pkce, workspace api token, scopes read write publish accounts, token rotation, a1 lane"
 ---
 
 ## Sign in with OAuth (the normal route)
@@ -24,6 +26,13 @@ Treat the token like a password: anyone holding it can act in that workspace unt
 
 **One workspace per token.** A token is created inside one workspace and works only there. For another workspace, create a token there.
 
+```mermaid
+flowchart LR
+    OAuth["Assistants: OAuth 2.1 + PKCE S256"] -->|"/.well-known/oauth-authorization-server"| Workspace["One workspace per token"]
+    Token["Scripts / non-OAuth clients: Workspace token plt_..."] -->|"Authorization: Bearer"| Workspace
+    Workspace --> Scopes["Scopes: read → write → publish (+ standalone accounts)"]
+```
+
 ### Scopes
 
 Each scope adds to the one before it, except account management, which stands alone.
@@ -38,3 +47,9 @@ An assistant or agent runtime that posts for you needs **Can publish**, which in
 ### Manage tokens
 
 **Settings → API & Webhooks** lists the workspace's tokens with their scopes and when each was last used. **Revoke** stops a token at once; **Rotate** issues a replacement with the same scopes. Assistants you connected by signing in are listed there too, as `assistant: …`.
+
+## Related
+
+- Server endpoint, transport and 19 tools: [MCP server overview](/mcp/overview)
+- Error codes for expired or under-scoped tokens: [MCP errors and fix hints](/mcp/errors)
+- Workspace roles vs assistant scopes: [Can an AI assistant post to social media for you?](/assistant-posting)

@@ -1,0 +1,37 @@
+---
+title: "Scheduling posts and using the calendar"
+sidebarTitle: "Schedules and calendar"
+description: "Posting schedules in local time, add-to-queue, slips and swaps, and the calendar: how scheduled posts are placed and when each one goes out."
+keywords: "posting schedule, queue, social media calendar, timezone slots, slips and swaps, a1 lane"
+---
+
+Give each account its posting times. Queue a post and it takes the next free one.
+
+Each connected account can carry a **posting schedule**: a timezone and times of day per weekday (for example weekdays at 11:00 and 17:00). Slots are anchored in local time, so daylight-saving changes never move the local meaning of a slot.
+
+- **Add to queue** assigns the next free slot of the chosen account. Two posts added at the same moment never share a slot.
+- **Manual time always wins.** A post scheduled at a time you set keeps it and occupies that slot if it lands on one.
+- **Slips.** If a queued post is not publishable when its slot arrives (still a draft, waiting for approval, held), it moves to the next free slot. Nothing else moves: the posts around it keep their slots, and the post is never dropped.
+- **Swaps** are explicit: swap two posts' times, move a post to the next free slot, or set a manual time, from the post page.
+- The **calendar** lists every day's posts and every account's slots, taken or free; the account's **queue** view shows upcoming slots with their posts.
+
+```mermaid
+flowchart TD
+  A["Add to queue"] --> B["Next free local-time slot"]
+  B --> C{"Manual time set?"}
+  C -->|"Yes"| D["Manual time wins (keeps set time, occupies slot if on one)"]
+  C -->|"No"| E{"Ready at slot time?"}
+  E -->|"Yes"| F["Publish"]
+  E -->|"No: draft, approval, or held"| G["Slip to next free slot (other posts keep their slots)"]
+  G --> E
+```
+
+## For developers
+
+Add to queue is `mode: queue`. Swaps and manual times: `POST /posts/{id}/reschedule`. The calendar: `GET /calendar`. A schedule's timezone is an IANA name, for example `America/Los_Angeles`.
+
+## Related
+
+- Write posts, threads, first comments and repeats: [Compose](/composer)
+- Verify scheduled deliveries after they go out: [What your delivery status means](/delivery)
+- Queue depth limits per workspace: [How workspaces and billing work](/workspaces)

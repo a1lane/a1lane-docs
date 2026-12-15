@@ -1,0 +1,61 @@
+---
+title: "Descripción general del servidor MCP"
+sidebarTitle: "Descripción general"
+description: "El servidor MCP de A1 Lane: endpoint, transporte, las 19 herramientas, idempotencia y límites de tasa."
+keywords: "servidor mcp, streamable http, model context protocol, 19 herramientas, idempotencia, límites de tasa, a1 lane"
+---
+
+## Endpoint
+
+```
+https://a1lane.ai/mcp/v1
+```
+
+Streamable HTTP, JSON-RPC sobre POST, revisión de protocolo 2025-11-25. El servidor figura en el MCP Registry como `ai.a1lane/a1lane`. Su tarjeta de servidor legible por máquina está en `/.well-known/mcp/server-card.json`, generada desde el servidor en ejecución.
+
+## Qué puede hacer el asistente
+
+El servidor expone **19 herramientas**. Cubren todo el trabajo, agrupadas de la misma manera que en la referencia:
+
+- **Orientarse**: [`list_accounts`](/es/mcp/tools/list_accounts), [`get_workspace`](/es/mcp/tools/get_workspace), [`get_platform_schema`](/es/mcp/tools/get_platform_schema), [`search_instagram_audio`](/es/mcp/tools/search_instagram_audio), [`list_posts`](/es/mcp/tools/list_posts).
+- **Preparar**: [`add_media`](/es/mcp/tools/add_media), [`list_media`](/es/mcp/tools/list_media), [`save_draft`](/es/mcp/tools/save_draft), [`submit_batch`](/es/mcp/tools/submit_batch).
+- **Programar y gestionar**: [`publish_post`](/es/mcp/tools/publish_post), [`repeat_post`](/es/mcp/tools/repeat_post), [`remove_post`](/es/mcp/tools/remove_post), [`manage_accounts`](/es/mcp/tools/manage_accounts).
+- **Verificar y recuperar**: [`get_receipt`](/es/mcp/tools/get_receipt), [`resolve_attention`](/es/mcp/tools/resolve_attention).
+- **Medir**: [`get_analytics`](/es/mcp/tools/get_analytics).
+- **Responder**: [`list_post_comments`](/es/mcp/tools/list_post_comments), [`reply_to_comment`](/es/mcp/tools/reply_to_comment).
+- **Informar de un problema**: [`report_problem`](/es/mcp/tools/report_problem).
+
+Cada herramienta anterior tiene su propia página de referencia con entradas y argumentos de ejemplo, que coinciden con lo que devuelve `tools/list` (contrato `v1.15`) y con la [referencia MCP en vivo en a1lane.ai](https://a1lane.ai/docs/mcp). Consulta [Errores de MCP y sugerencias de corrección](/es/mcp/errors) para ver los 10 códigos de error y las pautas de recuperación.
+
+## La cadena: borrador, programación y recibo
+
+```mermaid
+flowchart LR
+  C["Cliente (OAuth 2.1 o token Bearer)"] -->|"POST /mcp/v1"| D["save_draft (permiso write)"]
+  D --> P["publish_post (permiso publish)"]
+  P --> R["get_receipt (verificado con lectura de vuelta)"]
+```
+
+```json
+{
+  "save_draft": {
+    "destinations": [{ "account_id": "acc_…" }],
+    "caption": "A weekend outside"
+  },
+  "publish_post": {
+    "post_id": "post_…",
+    "mode": "scheduled",
+    "scheduled_at": "2026-09-19T09:00:00-07:00"
+  },
+  "get_receipt": { "post_id": "post_…" }
+}
+```
+
+`get_receipt` devuelve el ID de la publicación, su estado y sus destinos: cada uno con plataforma, estado (publicado solo después de la lectura de vuelta), URL, etapa y mensaje, además de los puntos de control del recibo.
+
+## Reglas básicas
+
+- **Idempotencia.** Toda herramienta mutable acepta una `idempotency_key` opcional. Reenviar una clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto.
+- **Entradas estrictas.** Las entradas son estrictas (`additionalProperties: false`): los campos desconocidos producen errores, nunca se descartan.
+- **Límite de tasa.** 120 llamadas por minuto por token.
+- **Empieza a medir** con `get_analytics` y `report: delivery_digest`: qué salió, qué se confirmó y qué te necesita.

@@ -1,0 +1,87 @@
+---
+title: "Cómo funcionan los espacios de trabajo y la facturación"
+sidebarTitle: "Espacios de trabajo y roles"
+description: "Qué contiene un espacio de trabajo, qué contiene tu cuenta y cómo se combinan: un plan, una prueba y límites compartidos."
+keywords: "espacios de trabajo, cuenta de facturación, límites compartidos, roles de equipo, owner admin member approver, sso"
+---
+
+Tu **cuenta** contiene el plan. Cada **espacio de trabajo** contiene el trabajo.
+
+- **¿Dónde está el plan?** En tu cuenta. Una sola suscripción cubre todos los espacios de trabajo que posees, y un cambio de plan se aplica a todos a la vez. Nunca pagas por espacio de trabajo.
+- **¿Qué hay en un espacio de trabajo?** Una marca o un cliente. Sus publicaciones, cuentas, archivos multimedia, cola y equipo son propios. Nada de un espacio de trabajo aparece en otro.
+- **¿Qué pasa si me uno a otro?** Nada cambia para ti. Un espacio de trabajo al que te invitan funciona con la cuenta de su propietario. Unirte a él no afecta a tu propia cuenta ni a tu plan.
+
+De un vistazo:
+
+- **Prueba de 30 días, sin tarjeta:** el reloj empieza con tu primera cuenta, no al registrarte.
+- **3 límites compartidos + 1 límite por espacio de trabajo:** tres límites se comparten entre todos tus espacios de trabajo; uno se cuenta por separado en cada espacio de trabajo.
+- **4 roles:** Owner, Admin, Member, Approver. Tu rol se establece en cada espacio de trabajo.
+
+## La prueba
+
+30 días, sin tarjeta. El botón "Start free trial" crea tu cuenta; los 30 días comienzan cuando conectas tu primera cuenta.
+
+1. **Registro:** no se necesita tarjeta; el reloj no está corriendo.
+2. **Primera cuenta:** Día 1, en cualquier espacio de trabajo.
+3. **Día 30:** termina la prueba (30 días).
+
+Las reglas exactas: la prueba dura 30 días y no requiere tarjeta. El reloj no empieza cuando te registras: comienza el día en que conectas tu primera cuenta, en cualquiera de tus espacios de trabajo. Una prueba por cuenta de facturación: una cuenta creada con una dirección de correo electrónico que ya usó su prueba comienza sin ella.
+
+Durante la prueba puedes crear hasta 3 espacios de trabajo. Los planes de pago no limitan la cantidad de espacios de trabajo.
+
+## ¿En qué grupo cuenta cada límite?
+
+Algunos límites se agrupan en toda la cuenta; uno pertenece a cada espacio de trabajo.
+
+```mermaid
+flowchart TD
+    Account["Cuenta de facturación: 1 plan + prueba de 30 días (empieza con la primera cuenta)"]
+
+    subgraph Shared["Compartido en toda la cuenta"]
+        Connected["Cuentas conectadas"]
+        People["Personas (cuentan una sola vez)"]
+        Media["Almacenamiento multimedia"]
+    end
+
+    subgraph Workspaces["Espacios de trabajo aislados"]
+        BrandA["Marca A: profundidad de cola propia"]
+        BrandB["Marca B: profundidad de cola propia"]
+        ClientC["Cliente C: profundidad de cola propia"]
+    end
+
+    Account --> Shared
+    Shared --> Workspaces
+```
+
+| Límite | Grupo | Cómo se cuenta |
+| --- | --- | --- |
+| **Cuentas conectadas** | Compartido en toda la cuenta | Un total entre todos los espacios de trabajo de tu cuenta, repartido entre ellos como prefieras (por ejemplo, 4 en Marca A + 3 en Marca B + 2 en Cliente C = 9 cuentas conectadas). |
+| **Personas** | Compartido en toda la cuenta | Una persona cuenta una sola vez, sin importar a cuántos de tus espacios de trabajo pertenezca. |
+| **Almacenamiento multimedia** | Compartido en toda la cuenta | Un único grupo de almacenamiento para toda la cuenta, usado desde todos tus espacios de trabajo. |
+| **Publicaciones en espera de publicarse (profundidad de la cola)** | Separado por espacio de trabajo | Cada espacio de trabajo puede contener la cantidad de publicaciones en cola o programadas de tu plan. Una cola llena en un espacio de trabajo deja intactos a los demás. |
+
+Los precios de los planes y la tabla completa de límites están en [Planes y facturación](/es/billing).
+
+## Unirse a un espacio de trabajo y qué puede hacer tu rol
+
+Te unes por invitación. Tu rol se define en cada espacio de trabajo.
+
+1. **Recibes una invitación por correo electrónico.** Un propietario o administrador la envía desde **Settings → Members**.
+2. **El enlace funciona durante 7 días.** Acéptalo mientras sea válido.
+3. **El espacio de trabajo aparece en tu selector**, con el rol con el que fuiste invitado.
+
+| Acción | Owner | Admin | Member | Approver |
+| --- | --- | --- | --- | --- |
+| Redactar y programar publicaciones | Sí | Sí | Sí | No |
+| Publicar entradas | Sí | Sí | Sí | No |
+| Conectar cuentas | Sí | Sí | Sí | No |
+| Revisar y aprobar publicaciones | Sí | Sí | No | Sí |
+| Gestionar miembros, tokens y ajustes | Sí | Sí | No | No |
+| Facturación y eliminar el espacio de trabajo | Sí | No | No | No |
+
+- **Owner:** es el propietario del espacio de trabajo; todo lo indicado abajo, además de facturación y eliminación.
+- **Admin:** gestiona miembros, tokens y ajustes; puede publicar y aprobar.
+- **Member:** redacta, programa y publica entradas; puede conectar cuentas. No puede aprobar, gestionar miembros ni acceder a la facturación.
+- **Approver:** revisa y aprueba publicaciones. No puede publicar ni conectar cuentas.
+
+Un espacio de trabajo con inicio de sesión único (SSO) también puede añadir personas automáticamente al iniciar sesión, con el rol de Member. Unirte al espacio de trabajo de otra persona no afecta a tu propia cuenta ni a tu plan: ese espacio de trabajo funciona con la cuenta de su propietario.

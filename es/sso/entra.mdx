@@ -1,0 +1,51 @@
+---
+title: "Configuración SSO con Microsoft Entra ID"
+sidebarTitle: "Microsoft Entra ID"
+description: "Configura inicio de sesión único SAML 2.0 con Microsoft Entra ID para un espacio de trabajo de A1 Lane y descubre por qué hoy se requiere SAML en lugar de OIDC."
+keywords: "microsoft entra id sso, azure ad saml, entra saml, inicio de sesión único, a1 lane"
+---
+
+Antes de empezar: reclama y verifica tu dominio de correo en **Settings → Single sign-on** (consulta [Inicio de sesión único (SSO)](/es/sso)). Usa SAML u OIDC; se permite uno de cada tipo por espacio de trabajo.
+
+## SAML
+
+<Steps>
+  <Step title="Crea la aplicación empresarial">
+    En el centro de administración de Microsoft Entra, ve a **Enterprise applications → New application → Create your own application → Integrate any other application**.
+  </Step>
+  <Step title="Configura los ajustes básicos de SAML">
+    Abre **Single sign-on → SAML**. Define Identifier (Entity ID) como `https://a1lane.ai/sso/saml/{workspace_id}/metadata` y Reply URL (Assertion Consumer Service URL) como `https://a1lane.ai/sso/saml/{workspace_id}/acs`.
+  </Step>
+  <Step title="Configura Attributes and Claims">
+    Define Unique User Identifier (Name ID) = `user.mail` con formato **Email address**; añade una reclamación llamada `email` = `user.mail` (y `firstName` / `lastName` si lo deseas).
+  </Step>
+  <Step title="Configura la firma del certificado">
+    En **SAML Certificates**, define Signing option como **Sign SAML response and assertion**.
+  </Step>
+  <Step title="Copia los metadatos de federación y asigna usuarios">
+    Copia la **App Federation Metadata Url** en el formulario SAML del espacio de trabajo. Asigna usuarios o grupos.
+  </Step>
+</Steps>
+
+## OIDC
+
+1. **App registrations → New registration.** Tipos de cuenta admitidos: **Accounts in this organizational directory only** (solo tu inquilino, nunca multi-inquilino).
+2. Redirect URI: plataforma **Web**, `https://a1lane.ai/sso/oidc/callback`.
+3. **Certificates & secrets → New client secret**; copia el valor. Issuer: `https://login.microsoftonline.com/{tenant_id}/v2.0`.
+
+<Warning>
+**Importante:** los tokens de Entra ID no incluyen la reclamación `email_verified` que exige este producto, por lo que hoy se rechaza el inicio de sesión OIDC desde Entra. Usa **SAML** para Microsoft Entra ID.
+</Warning>
+
+## Después, en el espacio de trabajo
+
+1. Pega los valores en **Settings → Single sign-on** y guarda.
+2. Pulsa **Run test sign-in** e inicia sesión con tu cuenta. Cuando funcione, pulsa **Turn on**.
+3. Deja la exigencia en *Optional* hasta que tu equipo haya iniciado sesión una vez; después un propietario puede elegir *Required*.
+
+Aún no compatible: aprovisionamiento SCIM y cierre de sesión único. Elimina a quienes salgan en **Members**.
+
+## Relacionado
+
+- Resumen y valores SP: [Inicio de sesión único (SSO)](/es/sso)
+- Ruta de recuperación para propietarios: [Si tu proveedor de identidad no está disponible](/es/sso/idp-down)

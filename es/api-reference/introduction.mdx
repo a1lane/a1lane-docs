@@ -1,0 +1,48 @@
+---
+title: "Introducción a la API"
+sidebarTitle: "Introducción a la API"
+description: "La REST API de A1 Lane: URL base, tokens de espacio de trabajo y cómo se relacionan la API, el servidor MCP y la CLI."
+keywords: "api rest a1 lane, api v1, bearer token, openapi 3.1, clave de idempotencia, plan_limit 402"
+---
+
+La REST API es el mismo A1 Lane con el que habla tu asistente. El servidor MCP, la CLI y la aplicación web ejecutan las mismas comprobaciones: las mismas comprobaciones previas, las mismas protecciones de entrega y el mismo recibo.
+
+## URL base
+
+```
+https://a1lane.ai
+```
+
+Las rutas llevan el prefijo `/api/v1` (por ejemplo, `GET /api/v1/workspaces`).
+
+## Autenticación
+
+Envía un token de espacio de trabajo como cabecera bearer en cada solicitud. Crea uno en **Settings → API & Webhooks → Create a token**, dentro del espacio de trabajo en el que deben actuar las llamadas. Ninguna clave va nunca en una URL.
+
+```http
+Authorization: Bearer <redacted>
+```
+
+Los permisos deciden qué puede hacer un token: `read` solo consulta; `write` añade la creación de borradores; `publish` añade poner en cola, programar y publicar; `accounts` añade desconectar cuentas y funciona de forma independiente. Una automatización que publica por ti necesita `publish`. Detalles completos: [Autenticación](/es/mcp/authentication).
+
+## La referencia
+
+El flujo de trabajo práctico que necesitan la mayoría de las integraciones:
+
+1. `GET /api/v1/workspaces` para encontrar el espacio de trabajo al que pertenece tu token.
+2. Crea una publicación como borrador y luego publícala ahora o en una fecha y hora determinadas.
+3. Lee la publicación de vuelta: su estado solo se estabiliza cuando cada destino lo ha hecho, y el recibo muestra el estado en la plataforma y el enlace de cada destino.
+
+## Errores e idempotencia
+
+Los errores se devuelven como JSON con la forma `{error, detail}`. Una solicitud rechazada por un límite del plan responde **402**, con `detail.code = plan_limit`. Las llamadas mutables aceptan una `idempotency_key`: reenviar una clave devuelve el resultado original y no vuelve a ejecutar nada.
+
+## Especificación pública acotada
+
+[`api-reference/openapi.json`](https://github.com/a1lane/a1lane-docs/blob/main/api-reference/openapi.json) es una descripción OpenAPI 3.1 de la API de A1 Lane: las rutas bajo `/api/v1`, además de las entradas `/mcp`, `/oauth` y `/.well-known`. Solo enumera las rutas documentadas en la página activa de la [referencia de la API](https://a1lane.ai/docs/api), cada una con su resumen, autenticación bearer y las respuestas de error compartidas.
+
+## Documentación relacionada para desarrolladores
+
+- Entrega de webhooks firmados, reintentos, suscripciones y estado con fecha de las cuentas: [Webhooks y estado de las cuentas](/es/webhooks)
+- Historial de versiones y política de obsolescencia de 12 meses: [Historial de cambios de la API y política de obsolescencia](/es/changelog)
+- Interfaz de línea de comandos con salida JSON y códigos de salida: [Referencia de la CLI](/es/cli)

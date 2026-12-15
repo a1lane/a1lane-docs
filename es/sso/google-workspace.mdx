@@ -1,0 +1,59 @@
+---
+title: "Configuración SSO con Google Workspace"
+sidebarTitle: "Google Workspace"
+description: "Configura inicio de sesión único SAML 2.0 u OIDC con Google Workspace para un espacio de trabajo de A1 Lane, incluido el mapeo de atributos y el comportamiento 2FA."
+keywords: "google workspace sso, google saml, google oidc, inicio de sesión único, a1 lane"
+---
+
+Antes de empezar: reclama y verifica tu dominio de correo en **Settings → Single sign-on** (consulta [Inicio de sesión único (SSO)](/es/sso)). Usa SAML u OIDC; se permite uno de cada tipo por espacio de trabajo.
+
+## SAML
+
+<Steps>
+  <Step title="Añade una app SAML personalizada">
+    En Google Admin console, ve a **Apps → Web and mobile apps → Add app → Add custom SAML app**.
+  </Step>
+  <Step title="Copia los datos del IdP de Google">
+    En el paso de detalles del proveedor de identidad de Google, copia la SSO URL, el Entity ID y el Certificado (o descarga los metadatos del IdP) para el formulario SAML del espacio de trabajo.
+  </Step>
+  <Step title="Configura los datos del Service Provider">
+    ACS URL: `https://a1lane.ai/sso/saml/{workspace_id}/acs`. Entity ID: `https://a1lane.ai/sso/saml/{workspace_id}/metadata`. Marca **Signed response**; establece Name ID format en **EMAIL** y Name ID en **Basic Information → Primary email**.
+  </Step>
+  <Step title="Mapea los atributos">
+    Primary email → `email`; First name → `firstName`; Last name → `lastName`.
+  </Step>
+  <Step title="Activa para las unidades organizativas">
+    Activa la app (ON) para las unidades organizativas que deban usarla.
+  </Step>
+</Steps>
+
+## OIDC
+
+<Steps>
+  <Step title="Configura la pantalla de consentimiento interna">
+    En un proyecto de Google Cloud propiedad de tu organización, ve a **APIs & Services → OAuth consent screen** y elige tipo de usuario **Internal**.
+  </Step>
+  <Step title="Crea un ID de cliente OAuth">
+    Ve a **Credentials → Create credentials → OAuth client ID → Web application** y establece Authorized redirect URI en `https://a1lane.ai/sso/oidc/callback`.
+  </Step>
+  <Step title="Copia credenciales e issuer">
+    Copia el Client ID y el Client secret. Issuer: `https://accounts.google.com`.
+  </Step>
+</Steps>
+
+<Note>
+Google no informa el uso de autenticación en dos pasos en su token de identidad, así que si el espacio de trabajo exige 2FA, quienes lo tengan activado aquí introducen su código después de Google.
+</Note>
+
+## Después, en el espacio de trabajo
+
+1. Pega los valores en **Settings → Single sign-on** y guarda.
+2. Pulsa **Run test sign-in** e inicia sesión con tu cuenta. Cuando funcione, pulsa **Turn on**.
+3. Deja la exigencia en *Optional* hasta que tu equipo haya iniciado sesión una vez; después un propietario puede elegir *Required*.
+
+Aún no compatible: aprovisionamiento SCIM y cierre de sesión único. Elimina a quienes salgan en **Members**.
+
+## Relacionado
+
+- Resumen y valores SP: [Inicio de sesión único (SSO)](/es/sso)
+- Ruta de recuperación para propietarios: [Si tu proveedor de identidad no está disponible](/es/sso/idp-down)

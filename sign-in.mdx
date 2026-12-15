@@ -1,0 +1,32 @@
+---
+title: "Sign in with Google or Facebook"
+sidebarTitle: "Google and Facebook sign-in"
+description: "Create an A1 Lane account or sign in with Google or Facebook instead of a password, link or unlink providers safely, and see requested OAuth scopes."
+keywords: "sign in with google, sign in with facebook, account linking, unlinking, oauth login, a1 lane"
+---
+
+You can create an account or sign in with **Google** or **Facebook** instead of a password. We ask only for your name and email address. An account created this way is the same as any other: same workspace, same trial (the trial's days start when you connect your first account).
+
+## Linking to an account you already have
+
+If your Google or Facebook email matches an account here, we never join them automatically. We ask you to sign in to the existing account with its password first; then the link is made, and from then on Google or Facebook signs you straight in. You can also link from **Account → Security** while signed in; the provider's verified email must match your account's email. Every link and unlink is emailed to you.
+
+## When Facebook doesn't share an email
+
+Facebook sometimes returns no email (you declined it, or the account uses a phone number). We then ask for your email and send a confirmation link to it. Nothing is created or linked until you open that link.
+
+## Unlinking
+
+Unlink under **Account → Security**. We refuse an unlink that would leave the account with no way to sign in; set a password first with "Forgot your password?" on the sign-in page.
+
+## Availability
+
+Facebook sign-in is limited while Meta reviews our app; until then it may not be offered to everyone. A Google or Facebook account can be linked to one account here only.
+
+For developers: the permissions asked for are Google `openid email profile` and Facebook `public_profile` and `email`.
+
+## Related
+
+- Company single sign-on (OIDC and SAML 2.0): [Single sign-on](/sso)
+- Workspace roles and invitations: [How workspaces and billing work](/workspaces)
+- Recovery if your identity provider is down: [If your identity provider is down](/sso/idp-down)

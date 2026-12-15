@@ -1,0 +1,30 @@
+---
+title: "Cursor"
+description: "Añade A1 Lane a Cursor con un clic o con una entrada en mcp.json, con inicio de sesión mediante OAuth."
+---
+
+Un clic, sin necesidad de revisión: Cursor instala el servidor desde un enlace. El enlace abre Cursor y te pide confirmar la instalación; después Cursor abre la página de inicio de sesión de A1 Lane.
+
+O añádelo manualmente a `~/.cursor/mcp.json` (todos los proyectos) o `.cursor/mcp.json` (un proyecto):
+
+```json
+{
+  "mcpServers": {
+    "a1lane": {
+      "url": "https://a1lane.ai/mcp/v1"
+    }
+  }
+}
+```
+
+Cursor inicia sesión con OAuth (código de autorización con PKCE) y se registra por sí solo en nuestro servidor, así que no hay ningún client id que introducir.
+
+**Prueba a pedir:**
+
+```
+Draft a changelog post for this release from the last few commits. Don't schedule it yet.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y después vuelve a este paso. Los pasos siguen la documentación de MCP de Cursor.
+
+Siguiente: [Resumen del servidor MCP](/es/mcp/overview) · [Autenticación y permisos](/es/mcp/authentication) · [Errores y pistas de recuperación MCP](/es/mcp/errors)

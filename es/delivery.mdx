@@ -1,0 +1,81 @@
+---
+title: "Qué significa tu estado de entrega"
+sidebarTitle: "Estados de entrega"
+description: "Los siete estados que puede mostrar un recibo de entrega (Verified live, Delivered limited, Couldn't publish, Unconfirmed y los demás) y los estados técnicos que hay detrás."
+keywords: "estado de entrega, verified live, delivered limited, unconfirmed, couldnt publish, recibo de entrega"
+---
+
+## Los siete estados de entrega
+
+Cada cuenta a la que va dirigida una publicación recibe uno de estos estados en su recibo. Las mismas palabras aparecen en la aplicación, en notificaciones y correos, y en lo que te informa tu asistente.
+
+| Estado | Significado |
+| --- | --- |
+| **Verified live** | Comprobamos la plataforma después de enviar y encontramos esta publicación allí. |
+| **Delivered (limited)** | La plataforma aceptó esta publicación. Consulta el recibo para ver qué pudo y qué no pudo confirmar A1 Lane. Siempre va seguido del motivo exacto que aplica. |
+| **Couldn't publish** | No se publicó nada en esta cuenta. |
+| **Unconfirmed** | La plataforma no confirmó si esta publicación se publicó. Puede estar en vivo. Comprueba la plataforma antes de enviar de nuevo. |
+| **Reported published** | Informado por una persona; no comprobado con la plataforma. |
+| **Needs finishing in [platform]** | A1 Lane envió esto a la plataforma. Una persona termina de publicarlo en la aplicación de la plataforma. Aún no es público. |
+| **Sending or checking** | A1 Lane sigue enviando esta publicación o comprobando su resultado. |
+
+Ejemplos del motivo concreto que acompaña a un resultado **Delivered (limited)**:
+
+- Enviado: Telegram confirmó el envío. A1 Lane no puede comprobar la publicación en Telegram después.
+- Las publicaciones de LinkedIn se entregan. LinkedIn acepta la publicación y devuelve su ID; el recibo registra esa respuesta y no afirma que se haya comprobado la publicación en vivo.
+
+<Note>
+**La visibilidad se muestra por separado.** **Verified live** significa que la publicación se encontró en la plataforma con la visibilidad mostrada en el recibo (Public, Private, Unlisted o el término propio de la plataforma). No significa pública.
+</Note>
+
+**Una respuesta ausente por sí sola no prueba un fallo.** Si el recibo dice Unconfirmed, comprueba la plataforma antes de intentarlo de nuevo. Por plataforma: [Cómo confirma cada plataforma tu publicación](/es/receipts-by-platform). Consulta también [Por qué una publicación puede decir que se publicó cuando no lo hizo](/es/unconfirmed).
+
+```mermaid
+stateDiagram-v2
+    state "pending / deferred" as queued
+    state "Sending or checking (in_progress)" as sending
+    state "Verified live" as verified
+    state "Delivered (limited)" as limited
+    state "Needs finishing in platform" as handoff
+    state "Couldn't publish (reintentable)" as failed
+    state "Unconfirmed" as unconfirmed
+
+    [*] --> queued
+    queued --> sending : Listo para enviar
+    sending --> verified : La lectura de vuelta confirma la publicación
+    sending --> limited : Aceptada sin lectura de vuelta
+    sending --> handoff : Enviada a la bandeja de entrada
+    handoff --> verified : La lectura de vuelta confirma que terminó
+    sending --> failed : Comprobadamente no publicada
+    failed --> queued : Reintento
+    sending --> unconfirmed : Respuesta ausente o perdida
+    unconfirmed --> verified : El sondeo de resolución la encuentra
+    unconfirmed --> failed : El sondeo de resolución confirma ausencia
+```
+
+## Detalles técnicos
+
+Un destino figura como **publicado** solo cuando la plataforma lo confirma mediante lectura de vuelta, con dos excepciones etiquetadas, cada una mostrada como **Delivered (limited)**: Telegram no tiene lectura de vuelta, por lo que un destino de Telegram figura como publicado con la propia respuesta de envío de Telegram (`evidence_kind = send_response`), y una respuesta perdida de Telegram permanece en `uncertain` hasta que un propietario o administrador del espacio de trabajo fuerza un reintento o la marca como resuelta; y LinkedIn entrega la publicación y devuelve su ID, pero no nos permite leerla de vuelta, por lo que sus recibos registran esa respuesta y no afirman que se haya comprobado la publicación en vivo.
+
+En cualquier otro caso, un destino está en uno de estos estados:
+
+- `pending`
+- `deferred` (límite de frecuencia; consulta [Límites de publicación por plataforma](/es/rate-limits))
+- `in_progress`
+- `published_limited` (está en la plataforma pero no es visible públicamente, por ejemplo solo para el propio usuario antes de una auditoría de la plataforma o solo para el creador en acceso de prueba; nunca se cuenta como en vivo)
+- `awaiting_human_finish` (rutas de bandeja de entrada; no concluye hasta que la lectura de vuelta confirma que la persona terminó)
+- `failed` (comprobadamente no se publicó nada; se puede reintentar)
+- `uncertain` (una solicitud puede haber llegado)
+- `blocked` (la plataforma requiere una acción dentro de su aplicación)
+- `held_same_asset`
+- `cancelled`
+
+Garantías clave de entrega:
+
+- **Los recibos** son un registro de puntos de control de solo adición por destino; un reinicio retoma la etapa, no la publicación completa.
+- **Unconfirmed nunca se reintenta automáticamente.** Un sondeo de resolución (búsqueda por lectura de vuelta) se ejecuta con esperas crecientes; o encuentra la publicación en vivo o desbloquea un reintento normal. Un reintento forzado exige confirmar explícitamente que es posible un duplicado.
+- **Los reintentos automáticos** se aplican únicamente a fallos previos al envío demostrables, limitados a tres intentos con espera creciente.
+- **Las marcas** registran degradaciones en el recibo (aviso de divulgación no configurable en una ruta, fallo al añadir a una lista de reproducción, fallo en el primer comentario, enlace no acortado, fallo en una parte de un hilo) y aparecen en el canal de atención.
+- **Los handoff packs** dan a la persona que termina una publicación de ruta de bandeja de entrada el texto y cada ajuste que debe activar, en formato adaptado al móvil.
+- **La interacción** (vistas, me gusta, comentarios, compartidos) es el número de la plataforma, obtenido tras publicar y nunca parte del estado de entrega. Consulta [Qué estadísticas de publicaciones están disponibles](/es/engagement) para ver qué expone cada plataforma.
+- **Notificaciones:** fallos, resultados inciertos, handoffs, publicaciones aparcadas y aprobaciones pueden enviarte un correo o llamar a un webhook firmado, de modo que una conversación cerrada con un asistente nunca silencia una publicación fallida.

@@ -1,0 +1,96 @@
+---
+title: "Troubleshooting and recovery"
+sidebarTitle: "Troubleshooting"
+description: "How to recover from failed posts, Unconfirmed receipts, stale or revoked account connections, failed payments, import rejections, and MCP errors."
+keywords: "troubleshooting, failed post, unconfirmed receipt, reconnect account, payment failed, mcp errors, recovery, a1 lane"
+---
+
+Use this guide to diagnose why a post did not go live, recover an Unconfirmed delivery without creating duplicates, reconnect an expired account, or resolve billing and API errors.
+
+```mermaid
+flowchart TD
+    Root{"What happened?"}
+
+    Root --> B1["Couldn't publish"]
+    B1 --> B1a["Fix rule or limit"]
+    B1a --> B1b["Safe retry"]
+
+    Root --> B2["Unconfirmed"]
+    B2 --> B2a["Never auto-retry (5 probes)"]
+    B2a --> B2b["Probe or check platform"]
+
+    Root --> B3["Needs finishing in platform"]
+    B3 --> B3a["Open handoff pack"]
+    B3a --> B3b["Finish in app"]
+
+    Root --> B4["Account stopped posting"]
+    B4 --> B4a["Run probe"]
+    B4a --> B4b["Reconnect in browser"]
+
+    Root --> B5["Paused"]
+    B5 --> B5a["Check 7-day billing grace, manual pause, or X $10 hard cap"]
+```
+
+## A post says "Couldn't publish"
+
+**Couldn't publish** (`failed`) means nothing was published to that destination. It is safe to fix the cause and retry.
+
+1. **Check the receipt message.** Open the post page (or call `get_receipt`) to read the platform's exact refusal reason (for example, rejected title/tags on YouTube, missing verified email on Bluesky video, unsupported privacy setting, or file size above platform limits).
+2. **Check platform limits and rules.** Compare your caption, media format and daily allowance against the [Platform capability matrix](/platform-matrix) and [Posting limits by platform](/rate-limits).
+3. **Check account health.** If the platform refused the credential, reconnect the account in **Connections** (see the platform-specific fixes below).
+4. **Retry safely.** Retry from the post page, via `postlane retry` in the CLI, or with [`resolve_attention`](/mcp/tools/resolve_attention) (`action: retry`).
+
+Automatic retries apply only to provable pre-send failures (bounded to three attempts with backoff). Posts hitting a platform rate limit wait as `deferred` instead of failing.
+
+## A post says "Unconfirmed"
+
+**Unconfirmed** (`uncertain`) means the publish request left A1 Lane, but the platform's response never arrived. The post may already be live.
+
+<Warning>
+Never retry an Unconfirmed post blindly. A1 Lane never retries Unconfirmed destinations automatically because a retry could publish the post twice.
+</Warning>
+
+What happens and what to do:
+
+1. **Let automatic probes run.** Where the platform supports lookup, A1 Lane checks up to 5 times at **1 minute, 5 minutes, 30 minutes, 1 hour and 6 hours**.
+   - If found, the receipt updates to **Verified live** and nothing is sent again.
+   - If confirmed absent, the receipt changes to **Couldn't publish** and a normal retry is safe.
+2. **Run a probe or check the platform yourself.** From an assistant, call [`resolve_attention`](/mcp/tools/resolve_attention) with `action: probe` first; from the CLI, run `postlane resolve`. On platforms without search lookup (such as Telegram, or Discord when no message ID arrived), check the channel in the platform app directly.
+3. **Force retry or close only after checking.** If you checked the platform and the post is not there, force-retry (requires explicit acknowledgement that a duplicate is possible) or report it not live (`report_not_live`). On routes without read-back where you verified the post is live yourself, mark it resolved (`mark_resolved`).
+
+Full per-platform lookup rules: [Why a post can say it published when it didn't](/unconfirmed).
+
+## A post says "Needs finishing in [platform]"
+
+Some inbox routes (such as TikTok's app-finish route) send the media to the platform app so you can complete publishing there. Open the post's **handoff pack** (or call [`get_receipt`](/mcp/tools/get_receipt) with `view: finish_in_app`, or `postlane handoff` in the CLI) for the exact caption and settings to apply in the app. The post does not count as published until read-back confirms you finished it.
+
+## An account stopped posting or needs reconnecting
+
+Account health (`ok`, `credential_invalid`, `action_required_in_app`, `unknown`) is a **dated reading** from the last check (`checkedAt`), not a live check. A platform can revoke access after `checkedAt`.
+
+- Run a live check in the API with `POST /api/v1/workspaces/{ws}/accounts/{id}/probe`, or in the CLI with `postlane accounts probe`.
+- To fix a refused credential, reconnect the account from **Connections** in your browser (an AI assistant cannot connect or reconnect accounts on your behalf).
+- Platform-specific connection fixes:
+  - [YouTube](/setup/youtube#if-something-goes-wrong) · [Instagram](/setup/instagram#if-something-goes-wrong) · [Facebook Pages](/setup/facebook#if-something-goes-wrong) · [X](/setup/x#if-something-goes-wrong) · [LinkedIn](/setup/linkedin#if-something-goes-wrong) · [Pinterest](/setup/pinterest#if-something-goes-wrong)
+  - [Threads](/setup/threads#if-something-goes-wrong) · [Bluesky](/setup/bluesky#if-something-goes-wrong) · [Mastodon](/setup/mastodon#if-something-goes-wrong) · [Discord](/setup/discord#if-something-goes-wrong) · [Telegram](/setup/telegram#if-something-goes-wrong) · [WordPress](/setup/wordpress#good-to-know)
+  - [DEV (unofficial)](/setup/devto#good-to-know) · [Slack](/setup/slack#good-to-know) · [Tumblr](/setup/tumblr#good-to-know) · [Pixelfed](/setup/pixelfed#good-to-know)
+
+## A payment failed or publishing paused
+
+- **Failed payment:** Stripe retries automatically. Publishing continues during a **7-day grace period** with a banner, then pauses until payment succeeds. Update your card in the Stripe customer portal from your workspace's **Billing** page. If Stripe's retries run out, the account drops to Free (3 connected accounts keep posting). See [Plans and billing](/billing).
+- **Manual workspace or account pause:** check whether publishing was paused via **Settings** or [`manage_accounts`](/mcp/tools/manage_accounts); queued posts are held rather than failed while paused and resume when you lift the pause.
+- **X spending cap reached:** A1 Lane covers X's per-post cost up to your account's cap ($5 soft cap warning, $10 hard cap). At the hard cap, X posts wait rather than fail. See [X setup](/setup/x).
+
+## CSV import rows were drafted, parked or rejected
+
+- **Past, missing or timezone-free times** become drafts so nothing publishes accidentally at import. Declare the import timezone if timestamps lack UTC offsets.
+- **Ambiguous daylight-saving times** are parked for your decision.
+- **Unmapped destinations** wait in preview until you map them to a connected account; A1 Lane never guesses.
+- **Dead media URLs or files over 5 MB / 2,000 rows** are refused with a downloadable CSV of rejected rows. See [Switching from another tool](/migrate).
+
+## API and MCP error codes
+
+- **REST API:** errors return JSON `{error, detail}`. Plan limits return HTTP **402** with `detail.code = plan_limit`. A workspace your token cannot access returns **404**. See [API introduction](/api-reference/introduction).
+- **MCP server:** errors return `{code, reason, fix_hint}`. See the full 10-code table and recovery steps in [MCP errors and fix hints](/mcp/errors).
+
+Still stuck? Contact [Support](/support).

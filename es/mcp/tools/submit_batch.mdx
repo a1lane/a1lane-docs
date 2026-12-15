@@ -1,0 +1,33 @@
+---
+title: "submit_batch"
+description: "Crea muchas publicaciones a la vez."
+---
+
+Grupo: **Preparar**. Incorpora archivos multimedia y crea borradores. Todavía no se pone nada en cola.
+
+## Qué hace
+
+Úsala cuando el usuario quiera configurar varias publicaciones distintas a la vez: una semana de contenido, un calendario de contenido o una programación masiva. Para una sola publicación dirigida a varias cuentas, usa save_draft con una entrada en destinations por cuenta en su lugar, no esta herramienta. Cada elemento se comprueba y se crea por separado, de modo que un elemento no válido no bloquea a los demás, y el resultado enumera el desenlace de cada elemento junto con un ID de lote para list_posts view batch. De forma predeterminada, todos los elementos se guardan como borrador y no se envía nada. Un elemento que defina mode now, scheduled o queue se publica o programa en sus plataformas, requiere el permiso publish y no puede retirarse mediante esta herramienta: establece un mode solo después de que el usuario haya confirmado toda la programación e indica cada scheduled_at en formato ISO-8601 con desplazamiento UTC explícito (por ejemplo 2026-11-09T09:00:00-08:00).
+
+Annotations: destructive, openWorld.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `posts` | array | obligatorio | Las publicaciones a crear, cada una con la misma estructura que los argumentos de save_draft más un mode opcional. |
+| `labels` | object | opcional | Pequeño objeto clave/valor guardado en cada publicación del lote. |
+| `same_asset_override` | boolean | opcional | true aplica same_asset_override a cada elemento. |
+| `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (8-200 caracteres de A-Z a-z 0-9 . _ : -). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
+
+## Qué devuelve
+
+- Cada elemento se comprueba y se crea por separado, de modo que un elemento no válido no bloquea a los demás, y el resultado enumera el desenlace de cada elemento junto con un ID de lote para list_posts view batch.
+
+## Argumentos de ejemplo
+
+```json
+{"posts": [{"destinations": [{"account_id": "acc_…"}]}]}
+```
+
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.

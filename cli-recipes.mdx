@@ -1,0 +1,145 @@
+---
+title: "CLI task recipes"
+sidebarTitle: "CLI recipes"
+description: "Worked end-to-end recipes for the postlane CLI: GitHub Actions exit-code publishing gate (0-3), live event monitoring with --follow, and attention recovery."
+keywords: "postlane cli recipes, github actions exit codes, postlane events follow, ci cd social publishing, a1 lane cli"
+---
+
+Worked recipes built strictly from the commands, flags and exit codes documented in the [CLI reference](/cli). Every `postlane` command prints JSON to stdout and exits with a code (`0`, `1`, `2` or `3`) that a shell script or CI pipeline can gate on.
+
+## 1. GitHub Actions publishing gate (exit codes 0 to 3)
+
+Use a workspace API token (`plt_…` with `read`, `write` and `publish` scopes) stored as a repository secret (`POSTLANE_TOKEN`) alongside `POSTLANE_WORKSPACE`. Pass `--wait` and `--timeout` on `postlane create` (or `postlane status`) so the job blocks until every destination settles, then branch on the documented exit codes:
+
+| Exit code | Meaning | Pipeline action |
+| --- | --- | --- |
+| `0` | Done: every destination settled as asked. | Pass the workflow step. |
+| `1` | Error: the request was refused or failed; the JSON says why. | Fail the workflow and inspect the JSON output. |
+| `2` | Not done yet: destinations are still active when `--timeout` elapsed. | Re-check later with `postlane status POST_ID --receipts --wait`. |
+| `3` | Attention needed: a failed, uncertain or blocked destination, or an unhealthy account. | Run `postlane attention` and alert a person; never blindly re-send an uncertain post. |
+
+```mermaid
+flowchart TD
+    Cmd["postlane create --wait --timeout 300"]
+    Cmd --> E0["Exit 0: Settled"]
+    E0 --> A0["Pass job"]
+    Cmd --> E1["Exit 1: Error"]
+    E1 --> A1["Fail job, inspect JSON"]
+    Cmd --> E2["Exit 2: Still active"]
+    E2 --> A2["Re-check with postlane status --receipts --wait"]
+    Cmd --> E3["Exit 3: Attention needed"]
+    E3 --> A3["Run postlane attention, alert human"]
+```
+
+```yaml
+name: Publish release post
+
+on:
+  workflow_dispatch:
+    inputs:
+      caption:
+        description: "Post caption"
+        required: true
+      account_id:
+        description: "Connected account id (acc_...)"
+        required: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      POSTLANE_URL: https://a1lane.ai
+      POSTLANE_TOKEN: ${{ secrets.POSTLANE_TOKEN }}
+      POSTLANE_WORKSPACE: ${{ vars.POSTLANE_WORKSPACE }}
+    steps:
+      - name: Publish and wait for receipt settlement
+        run: |
+          set +e
+          postlane create \
+            --caption "${{ inputs.caption }}" \
+            --to "${{ inputs.account_id }}" \
+            --wait \
+            --timeout 300 > result.json
+          code=$?
+          cat result.json
+
+          case "$code" in
+            0)
+              echo "Every destination settled as asked."
+              exit 0
+              ;;
+            1)
+              echo "Request refused or failed; see JSON above."
+              exit 1
+              ;;
+            2)
+              echo "Still active after timeout; check later with postlane status --receipts --wait."
+              exit 2
+              ;;
+            3)
+              echo "Attention needed (failed, uncertain, blocked destination, or unhealthy account):"
+              postlane --pretty attention
+              exit 3
+              ;;
+            *)
+              exit "$code"
+              ;;
+          esac
+```
+
+To draft first and schedule or publish in a separate step, pass `--draft` on `postlane create`, then publish the saved draft later with `postlane publish --at 2026-11-07T09:00:00-08:00 POST_ID` and gate with `postlane status POST_ID --receipts --wait --timeout 300`.
+
+## 2. Live event stream monitoring (`--follow`)
+
+`postlane events` prints the workspace's event stream as JSON. Use `--limit` for an initial snapshot, `--after` to resume from a known cursor, and `--follow` to keep listening for new events.
+
+```bash
+export POSTLANE_URL=https://a1lane.ai
+export POSTLANE_TOKEN=plt_…
+export POSTLANE_WORKSPACE=ws-…
+
+# Read recent workspace events (pretty-printed for terminal inspection)
+postlane --pretty events --limit 20
+
+# Keep listening for new workspace events
+postlane events --follow
+
+# Resume listening after a specific cursor
+postlane events --after CURSOR --follow
+```
+
+For push-based delivery with HMAC-SHA256 signatures, automatic retries and replay instead of a long-running CLI stream, see [Webhooks and account health](/webhooks).
+
+## 3. Probe account health and recover attention items
+
+Before a scheduled release, run a live check on an account rather than relying on its last dated health reading, then inspect or resolve any destination that needs attention:
+
+```bash
+# Run a live connection check on one account
+postlane --pretty accounts probe acc_…
+
+# List posts with failed, uncertain or blocked destinations
+postlane --pretty attention
+
+# Show the full status and delivery receipts for one post
+postlane --pretty status post_… --receipts
+
+# For a failed destination (provably not published): retry safely
+postlane retry --destination dst_… post_…
+
+# For an Unconfirmed destination: probe and settle first instead of forcing a retry
+postlane resolve post_… dst_…
+
+# Only after checking the platform and accepting that a duplicate is possible:
+postlane retry --force --acknowledge --destination dst_… post_…
+```
+
+<Note>
+**Batch JSON input recipe omitted:** The [CLI reference](/cli) documents `postlane batch [-h] [--wait] [--timeout TIMEOUT] source` ("Submit many posts from a JSON file and print the roll-up, or query an earlier batch by id"), but the live reference does not specify the JSON file schema for `source`. Run `postlane batch -h` for the current input structure rather than relying on an unverified example.
+</Note>
+
+## Related
+
+- All 41 commands, environment variables and exit codes: [CLI reference](/cli)
+- Signed webhook delivery and retries: [Webhooks and account health](/webhooks)
+- Delivery statuses and Unconfirmed recovery: [Troubleshooting and recovery](/troubleshooting)

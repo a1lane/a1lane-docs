@@ -1,0 +1,79 @@
+---
+title: "How to connect Pixelfed"
+sidebarTitle: "Pixelfed"
+description: "Connect your Pixelfed server to A1 Lane by server address or handle, publish photos or video, and see server limits and Delivered (limited) receipts."
+keywords: "pixelfed, connect pixelfed, fediverse photos, pixelfed oauth, personal access token, a1 lane"
+---
+
+<Note>
+Name your Pixelfed server, then approve A1 Lane there. Posts carry photos or video. Pixelfed receipts say **Delivered (limited)**.
+
+**You need:** A Pixelfed server that allows app sign-in.
+</Note>
+
+## How to connect
+
+<Steps>
+  <Step title="Step 1">
+    Press **Connect** on Pixelfed under **More platforms** in **Connections**.
+  </Step>
+  <Step title="Step 2">
+    Enter your server address, or your handle like `@you@your.server`.
+  </Step>
+  <Step title="Step 3">
+    Your server asks you to approve A1 Lane. Approve it and you're connected.
+  </Step>
+</Steps>
+
+## What we ask for
+
+Permission to `read` and `write`: see your account and post for you. Pixelfed has only these coarse permissions, so A1 Lane cannot ask for less.
+
+## Limits
+
+Each Pixelfed server sets its own limits; A1 Lane reads them from your server when you post. Defaults on the live channel page:
+
+- **Media:** A photo or a video is required. Pixelfed refuses a post with no media, and A1 Lane refuses it before sending.
+- **Caption, files and file size:** Your server's own limits (defaults: up to 500 characters, up to 4 files per post, up to 15 MiB per image or video).
+- **Visibility:** Public, unlisted or followers only. Pixelfed does not accept direct posts.
+- **Content warning:** Up to 140 characters.
+- **Alt text:** Supported per image.
+
+## Good to know
+
+- A server only works with app sign-in if its admin has turned on the `OAUTH_ENABLED` setting. If yours has not, ask your admin; **Connect** also offers a token paste, using a personal access token with `read` and `write` from your server's settings.
+- If the address you enter is a Mastodon server, A1 Lane tells you to connect it as [Mastodon](/setup/mastodon) instead.
+- Pixelfed sign-ins expire. By default a server's sign-in lasts about a year, so you may be asked to reconnect.
+
+## Frequently asked questions
+
+### My server doesn't let apps sign in. Can I still connect?
+
+Yes. Make a personal access token with `read` and `write` in your server's settings, then paste it with your server's address.
+
+### Why can't I post text on its own?
+
+Pixelfed only accepts posts with a photo or video, so A1 Lane checks for one before anything is sent.
+
+### Can I connect a Mastodon account here?
+
+No. Connect Mastodon accounts as [Mastodon](/setup/mastodon); A1 Lane checks which software your server runs.
+
+### Which Pixelfed servers work?
+
+Any Pixelfed server whose admin allows app sign-in.
+
+### Can I send a direct message?
+
+No. Pixelfed's server refuses direct visibility on posts.
+
+## Sources
+
+- [Pixelfed installation guide (app sign-in setting)](https://docs.pixelfed.org/running-pixelfed/installation.html) read 2026-11-16
+- [Pixelfed API routes](https://github.com/pixelfed/pixelfed/blob/dev/routes/api.php) read 2026-11-16
+- [Mastodon statuses API, which Pixelfed follows](https://docs.joinmastodon.org/methods/statuses/) read 2026-11-16
+- [Pixelfed source (dev branch): API routes and ApiV1Controller, for permissions, visibility and content-warning length](https://github.com/pixelfed/pixelfed) read 2026-11-16
+
+## Related
+
+[Pixelfed on A1 Lane](https://a1lane.ai/channels/pixelfed) · [Every setup guide](/setup) · [Platform capability matrix](/platform-matrix) · [What your delivery status means](/delivery)

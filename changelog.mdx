@@ -1,0 +1,159 @@
+---
+title: "API changelog and deprecation policy"
+sidebarTitle: "API changelog"
+description: "Version history for the A1 Lane REST API and MCP tool contract (v1 to v1.15), plus the 12-month deprecation and 90-day sunset notice policy."
+keywords: "api changelog, mcp tool contract, deprecation policy, sunset header, v1.15, a1 lane api"
+---
+
+Current tool contract: `v1.15` on `/mcp/v1`; REST on `/api/v1`. Every MCP call event carries `toolsVersion`.
+
+## v1.15 · 2026-11-25
+
+The tool list is consolidated from 38 tools to 19. The endpoint stays /mcp/v1: every capability is still there, tools that differed only by object or mode are now one tool with a parameter, and every earlier tool name still answers.
+
+- Five tools are new names for merged jobs: get_analytics (report post_engagement, engagement_rollup, best_times or delivery_digest), save_draft (action create, update or duplicate), remove_post (action cancel, unpublish or delete_record), add_media (source url or upload_link) and manage_accounts (action pause, resume or disconnect).
+- Seven tools keep their name and gain a parameter whose default is what they did before: list_accounts (view connect_link), get_workspace (view brand_instructions), list_posts (view attention, repeats or batch), get_receipt (view verification or handoff), list_media (view upload_status), publish_post (mode approval sends a draft for approval) and repeat_post (action pause, resume or stop).
+- Each operation, scope check, refusal and idempotency record is unchanged. The 24 merged names are no longer listed but still answer with the same result.
+
+## v1.14 · 2026-11-25
+
+An assistant can report a problem to the A1 Lane team. The endpoint stays /mcp/v1: one tool is added, and nothing is removed or renamed.
+
+- report_problem sends the A1 Lane team a short report from the assistant when a tool failed, returned something unexpected, lacked a capability the user needed, or its instructions were unclear. It takes a category, what the assistant was doing and what went wrong, and optionally the tool name and error code. A person reads every report; no reply comes back through the tool, and it changes nothing in the workspace.
+- The server_error and unknown_tool hints now mention report_problem.
+
+## v1.13 · 2026-11-24
+
+A re-issue of the same tool set. The endpoint stays /mcp/v1: no tool is added, removed or renamed, and every tool works exactly as in v1.12.
+
+- The version moves so the plugin directories can pick up the corrected plugin package: its listing text is fixed and its contact email is now support@a1lane.ai.
+
+## v1.12 · 2026-11-22
+
+Comments on your published posts can be read and answered from an assistant. The endpoint stays /mcp/v1: two tools are added, and nothing is removed or renamed.
+
+- list_post_comments reads the comments on one of your published posts: each account's copy of the post, one page of its comments with their replies, a thread's further replies, and the replies sent from A1 Lane with their state. The numbers and labels are the Comments panel's own. Comment text and authors are marked as untrusted text.
+- reply_to_comment posts one public reply from the account that published the post. It needs the publish scope and acknowledge true after the user has confirmed the exact text, and it reports whether the platform shows the reply (confirmed), took it (accepted), or whether the outcome is unknown (uncertain). An uncertain reply is never sent again from an assistant; that stays a person's decision in the app.
+- The listed output schemas of resolve_attention, repeat_post and set_repeat_state are shorter (the same results still validate) so the tool list stays under its size limit.
+
+## v1.11 · 2026-11-22
+
+Missed posts can be decided from an assistant. The endpoint stays /mcp/v1: no tool is added, removed or renamed.
+
+- resolve_attention accepts three more actions for a post that missed its window: missed_publish_now (sends at once), missed_next_slot (books the account's next free posting slot) and missed_reschedule (takes the new time in the optional at field). Nothing was removed and no field became required.
+- A post that is already being sent, or whose outcome is uncertain, is refused rather than repeated.
+- The listed resolve_attention description is shorter than before so the tool list stays under its size limit.
+
+## v1.10 · 2026-11-15
+
+MCP prompts, a smaller tool list and drafts before any account is connected. The endpoint stays /mcp/v1: no tool is added, removed or renamed.
+
+- Five prompts are served (prompts/list, prompts/get): cross_post_video, what_went_out, what_needs_fixing, plan_a_week and did_it_go_live. Apps show them as slash commands or conversation starters; each one puts a request in the conversation and calls nothing.
+- create_draft no longer needs destinations: a draft can be saved before any account is connected. The result says what comes next, and with no account connected it carries the connect_account handoff. Publishing such a draft is still refused until update_draft_settings adds an account.
+- tools/list is about a sixth smaller. The output schemas it serves are lighter (the same results still validate), and the four longest tool descriptions are shorter, with the detail moved into the parameter descriptions.
+- The server negotiates MCP protocol 2025-11-25 as well as 2025-06-18 and 2025-03-26; a client that asks for an older one of these still gets it.
+- The sign-in error for a request without a token says OAuth 2.1, as the documentation does.
+
+## v1.9 · 2026-11-11
+
+The combined revision. The endpoint stays /mcp/v1. Tools are added and three are renamed; every earlier tool name still answers.
+
+- Five tools are added: get_workspace (plan, limits and settings), get_connect_link (the Connect page address and what each platform needs), list_media (the media library), duplicate_post (copy a post into a new draft) and disconnect_account (needs the accounts scope).
+- get_brand_instructions is added: it returns the workspace's stored brand instructions (approved claims, prohibited phrases, caption style and defaults) for an assistant to write from. It changes nothing.
+- Three tools are renamed to say what they do: schedule_draft is now publish_post, delete_draft is now delete_post_record, and upload_media is now import_media. The old names still answer in this release and their results say which name to use.
+- A call refused by a plan limit or a billing pause keeps its factual error and now also carries a humanAction (reason billing_action) with one link: the billing guide (/docs/billing), an informational page for the account holder to open. No tool takes payment details; the resume tool is get_workspace.
+- Every destination in a post summary now says whether the platform's own read-back confirmed it (verified) and on what evidence (evidence); get_verification_status carries evidence too.
+- Text written by someone other than the user is wrapped in `untrusted-text` wrapper tags wherever a result carries it, in addition to the existing list of untrusted fields. The markers are labels: they are stripped from any text sent back in a call.
+- A read-only receipts view for apps that support MCP Apps is built and switched off; nothing about it is served unless a deployment turns it on.
+- get_platform_schema also reports which engagement metrics each platform returns. get_engagement_coverage, which answered that alone, is no longer listed; it still answers.
+
+## v1.8 · 2026-11-08
+
+Seventh post-freeze change (C.426): one revision of the tool surface before the directory filings. The endpoint stays /mcp/v1: no tool is added, removed or renamed, enum values are unchanged, and every v1.7 output field is still returned.
+
+- scheduled_at must be an ISO-8601 date and time with an explicit UTC offset, for example 2026-11-09T09:00:00-08:00 or 2026-11-09T17:00:00Z. A time without an offset was already refused; the listed schema now says so, and a space separator or an offset without a colon is refused too.
+- schedule_draft and update_draft_settings return the scheduled time on the user's own clock as scheduledAtLocal, with scheduledAtTimezone.
+- cancel_scheduled, delete_draft and unpublish_post are marked idempotent: repeating one changes nothing further.
+- Descriptions are clearer about which tool to use: one post to several accounts is one create_draft, submit_batch is for several different posts, delete_draft never removes anything from a platform, and an already-scheduled post moves with update_draft_settings.
+- The server card and listing describe receipts as per-destination delivery receipts with platform read-back where available, not a read-back for every post.
+
+## v1.7 · 2026-11-05
+
+Sixth post-freeze change: the discovery generation. The endpoint stays /mcp/v1, and v1.6 clients keep working: no tool is added, removed or renamed, no input is removed, renamed or tightened, and every v1.6 output field is still returned.
+
+- Tool and server descriptions are rewritten in the words people use to ask for each job. What each tool does is unchanged.
+- get_platform_schema lists more of the options each platform already accepted: YouTube tags, category, subscriber notification and AI-content disclosure; alt text for Instagram, X and LinkedIn; LinkedIn video title and reshare control. Each platform entry also carries optionSpecs, with every option's type, allowed values and limits.
+- get_platform_schema no longer lists Facebook title, which was never used, or Facebook published. Both are still accepted.
+- An option key a platform does not use now returns an unknown_option warning. It is still accepted, as before.
+
+## v1.6 · 2026-11-03
+
+Fifth post-freeze change (C.282). The endpoint stays /mcp/v1, and v1.5 clients keep working: no tool, input or output field is added, removed or renamed.
+
+- get_platform_schema's platform enum now lists exactly the platforms this deployment answers for, built from the same list the tool reads. It no longer names two internal test platforms the service never served.
+- Unpublish handoffs no longer carry the internal basis field, and once A1 Lane can delete on a platform itself, the old delete-in-the-app steps are cleared so the item carries one instruction.
+
+## v1.5 · 2026-11-02
+
+Fourth post-freeze change (C.242). The endpoint stays /mcp/v1, and v1.4 clients keep working: the old tool name still answers for one release.
+
+- create_handoff_pack is renamed get_handoff_pack: it only reads and never creates anything, and the name now says so. Its title, annotations (read-only), inputs and output are unchanged, and the listed tool count stays 26.
+- The old name, create_handoff_pack, is no longer listed in tools/list but still works; its result carries a deprecated note naming get_handoff_pack. It stops working after the next release.
+- create_draft with no destinations, in a workspace with no connected accounts, now says where to connect one: the Connect page address and the one sentence to give the user.
+
+## v1.4 · 2026-10-31
+
+Third post-freeze change. Additive only; the endpoint stays /mcp/v1 and v1.3 clients keep working unchanged.
+
+- Every tool in tools/list now declares an outputSchema describing the structuredContent it already returned: no tool is added or removed, no input changes, and no output field is removed or retyped.
+- Shapes A1 Lane builds itself are closed (no unlisted fields); tools that return a backend view verbatim, and the per-platform media tables, are open, so a future additive field never fails a client's validation.
+- resolve_attention keeps its two result shapes, described as a oneOf: the probe result, or the post summary for retry / release / confirm_deleted / acknowledge_force_retry. get_best_times describes its two outcomes the same way (enough: false, or the suggestions).
+- Mutating tools declare the optional idempotentReplay: true that a replayed idempotency_key adds. Errors keep the `{code, reason, fix_hint}` contract with isError: true.
+- The directory listing (/mcp/listing.json) reports toolCount alongside toolsVersion.
+
+## v1.3 · 2026-10-29
+
+Second post-freeze change (Q-DT-10b). Additive only; the endpoint stays /mcp/v1 and v1.2 clients keep working unchanged.
+
+- resolve_attention gains a confirm_deleted action: it records that the user deleted the post in the platform's app, closing a delete_manual destination whose platform gives no read-back (Telegram) as deleted: human-attested, never read-back verified. It needs the publish scope, the destination_id and acknowledge=true; read-back routes and destinations not waiting on a manual delete are refused.
+- The attention feed carries the same exit: a delete_manual item on a no-read-back route lists confirm_deleted among its exits, with the platform's delete risk notice shown verbatim.
+
+## v1.2 · 2026-10-29
+
+First post-freeze change. Additive only; the endpoint stays /mcp/v1 and v1.1 clients keep working unchanged.
+
+- Four read-only analytics tools (leg 7, held out of the freeze): get_post_engagement, get_engagement_rollup, get_best_times, get_engagement_coverage: the same views as the REST engagement endpoints; unavailable metrics are excluded and named, never zero-filled.
+- get_platform_schema: the platform argument now accepts discord and telegram (Q-DT-7); every other frozen-22 schema is unchanged.
+- The directory listing icon is the 512x512 PNG at /brand/directory-icon-512.png (it replaces the /favicon.svg reference, which no route served).
+
+## v1.1 · 2026-10-29
+
+The freeze (leg 6). Additive only; the endpoint stays /mcp/v1 and /api/v1.
+
+- Five MCP tools complete the frozen 22: get_delivery_digest, create_upload_link, get_upload_status, pause_workspace, unpublish_post.
+- Every mutating MCP tool accepts an optional idempotency_key (durable per workspace, tool and key).
+- upload_media is titled “Import media from a link”; its behaviour and schema are unchanged.
+- OAuth: Client ID Metadata Documents are accepted alongside dynamic client registration; discovery advertises both.
+- REST: post revisions and autosave (/posts/`{id}`/revisions, /posts/`{id}`/autosave), a 409 stale_revision answer on edits that name an old revision, the delivery digest (/digest, /digests), the in-app inbox, per-user notification preferences, upload links, per-token MCP usage.
+- Behaviour: editing an approved or pending post now returns it to pending_approval with the approval bound to the new revision (one rule across web, API and MCP).
+
+## v1 · 2026-10-28
+
+First directory-grade surface (leg 3).
+
+- MCP endpoint /mcp/v1 with 17 tools, strict schemas, readOnly/destructive/idempotent annotations and the `{code, reason, fix_hint}` error contract.
+- OAuth 2.0 authorization server: discovery, dynamic client registration, authorization code + PKCE S256, refresh rotation, revocation, protected-resource metadata.
+- Per-token MCP rate limit; per-tool call, error and latency metrics (R-35); toolsVersion on every call event.
+
+## Deprecation policy
+
+- Within a version, changes are additive only: new routes, new tools, new optional fields. Nothing is renamed, removed or made stricter in place.
+- A breaking change ships as a new version (`/api/v2`, `/mcp/v2`) running alongside the old one.
+- An old version keeps working for at least **12 months** after its successor ships, and removal is announced at least **90 days** ahead: on this page, with `Deprecation` and `Sunset` headers on the affected responses, and by email to the owners of workspaces whose tokens used the affected routes in the previous 30 days.
+- The MCP tool list, annotations and schemas are frozen at `v1.15`: no change ships while a directory listing is under review.
+
+## Related
+
+- REST API overview and scoped OpenAPI spec: [API introduction](/api-reference/introduction)
+- Signed webhook events and rotation windows: [Webhooks and account health](/webhooks)
+- Current MCP tool surface (contract `v1.15`): [MCP server overview](/mcp/overview)

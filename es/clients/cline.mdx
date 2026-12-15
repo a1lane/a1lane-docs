@@ -1,0 +1,35 @@
+---
+title: "Cline"
+description: "Añade A1 Lane a Cline como servidor MCP remoto con Streamable HTTP."
+---
+
+Cline es un agente de programación dentro de VS Code y otros editores. Añade servidores remotos desde su panel MCP.
+
+1. En el panel de Cline, abre **MCP Servers** y luego la pestaña **Remote Servers**.
+2. Llámalo `a1lane`, introduce `https://a1lane.ai/mcp/v1` como **Server URL** y establece el transporte en **Streamable HTTP**. Elige **Add Server**.
+3. Cuando Cline te lo pida, autentícate: inicia sesión en A1 Lane y elige el espacio de trabajo y los permisos. En la CLI de Cline, la acción **Authorize OAuth** del asistente MCP ejecuta el mismo inicio de sesión.
+
+O elige **Configure MCP Servers** en el mismo panel y añade la entrada en `cline_mcp_settings.json`. Conserva la línea `type`: sin ella, Cline usa el transporte SSE anterior, que A1 Lane no ofrece, y la conexión falla.
+
+```json
+{
+  "mcpServers": {
+    "a1lane": {
+      "type": "streamableHttp",
+      "url": "https://a1lane.ai/mcp/v1"
+    }
+  }
+}
+```
+
+<Note>
+Aún no se ha probado de principio a fin con Cline. Estos pasos siguen la propia documentación de Cline; todavía no hemos ejecutado esta conexión nosotros mismos. Si el inicio de sesión falla, añade el token de espacio de trabajo como cabecera `Authorization` dentro de `headers` en la entrada (consulta [Autenticación](/es/mcp/authentication)).
+</Note>
+
+**Prueba a pedir:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y luego vuelve a este paso. Los pasos siguen la guía de servidores remotos de Cline.

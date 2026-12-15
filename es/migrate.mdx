@@ -1,0 +1,98 @@
+---
+title: "Cambiar desde otra herramienta"
+sidebarTitle: "Cambiar desde otra herramienta"
+description: "Importaciones desde la exportación de otro programador o un CSV: vista previa primero, con cada fila registrada. Una lista manual cuando no existe exportación."
+keywords: "migrar programador, importación csv, exportación buffer, migración later, hootsuite, postiz, a1 lane"
+---
+
+Trae tus publicaciones programadas desde otra herramienta. Toda importación muestra primero una vista previa.
+
+Las importaciones se ejecutan desde la página **Import posts** del espacio de trabajo. El tipo de archivo se reconoce por su encabezado; la plantilla de A1 Lane está en la página **Import posts**, y las reglas completas de importación están más abajo.
+
+## Qué ocurre con cada fila
+
+```mermaid
+flowchart TD
+  U["Subir CSV (hasta 5 MB, 2,000 filas) o ZIP de Buffer"] --> P["Vista previa y validación (zona horaria, asignación de @handle, multimedia https)"]
+  P --> R1["Programada (hora futura + cuenta asignada)"]
+  P --> R2["Borrador (hora pasada o ausente)"]
+  P --> R3["Aparcada (horario de verano ambiguo)"]
+  P --> R4["Rechazada (CSV descargable)"]
+  P --> R5["Ya importada (sin cambios)"]
+  R1 --> C["Confirmar"]
+  R2 --> C
+  R3 -->|"Tras tu decisión"| C
+```
+
+- **Programada**: solo con una fecha futura legible y una cuenta conectada coincidente.
+- **Borrador**: las horas en el pasado pasan a ser borradores etiquetados como "was due …" y nunca se publican al importar; una hora ausente o ilegible también convierte la fila en borrador indicando el motivo.
+- **Aparcadas para tu decisión**: una hora que un cambio de horario de verano vuelve ambigua queda en espera hasta que elijas.
+- **Rechazada**: con el motivo y un CSV descargable de esas filas.
+- **Ya importada**: volver a importar el mismo archivo no cambia nada.
+
+<Note>
+**Aviso de procedencia de importación:** El recibo de cada publicación importada registra que el contenido y la programación se copiaron de tu exportación de origen en la fecha de importación, y que A1 Lane NO ha verificado estas publicaciones con las plataformas; la verificación de entrega ocurre en el momento de publicar, como con cualquier publicación.
+</Note>
+
+Para desarrolladores: `POST /api/v1/workspaces/{ws}/imports/preview` y luego `POST /api/v1/workspaces/{ws}/imports/{id}/commit`.
+
+## Reglas de importación: cómo se lee cada archivo
+
+**Formatos que nombra la página Import posts:** un archivo CSV con la plantilla de A1 Lane, reconocido por su encabezado; y la exportación de publicaciones publicadas de Buffer, que es historial y no una cola: selecciónala por su nombre; cada fila pasa a ser un borrador.
+
+- **Horas:** una hora sin desplazamiento UTC se interpreta en la zona horaria elegida para la importación (por defecto tu propia zona horaria, tomada de la configuración de visualización de tu cuenta) y el informe indica cuál se usó; sin zona horaria elegida, esa fila pasa a ser borrador. Una hora ausente, ilegible o ya pasada también convierte la fila en borrador, con el motivo en el informe. Nada se publica en el momento de la importación.
+- **Programada solo cuando es seguro:** una fila se importa programada únicamente con una hora futura legible *y* un destino que coincida con una cuenta conectada; de lo contrario pasa a ser borrador o queda a la espera de tu decisión.
+- **Destinos:** un `@handle` exacto o un ID de cuenta coincide automáticamente. Cualquier otro nombre de destino queda en espera en la vista previa hasta que lo asignes a una cuenta conectada; nunca adivinamos. Las asignaciones confirmadas se recuerdan, y una fila que dejes sin asignar no se importa.
+- **Archivos multimedia:** un enlace https público se descarga una sola vez en la vista previa; un enlace roto rechaza la fila indicando la causa. Una referencia multimedia que no sea un enlace (por ejemplo, un nombre de archivo) no se puede importar; el texto de la publicación se importa como borrador para que puedas adjuntar el archivo.
+- **Límites:** 5 MB y 2,000 filas por archivo. Las filas a partir de la 2,000 se rechazan juntas como un solo grupo en el informe y pueden descargarse e importarse como un segundo archivo.
+- **Cada fila queda registrada:** el informe asigna a cada fila un único resultado: importada programada, importada como borrador, no importada (requiere tu decisión), rechazada con su motivo o ya importada. Las publicaciones importadas pasan por las mismas comprobaciones que una publicación que redactas aquí.
+
+## La plantilla CSV de A1 Lane: guía completa de columnas
+
+| Columna | Obligatoria | Qué contiene |
+| --- | --- | --- |
+| `caption` | obligatoria | El texto de la publicación. Una fila sin texto (y sin archivo multimedia) se rechaza. |
+| `destinations` | opcional | Dónde se publica: un `@handle` o ID de cuenta conectado; varios separados por `\|`. Cualquier otro nombre lo asignas tú en la vista previa, nunca se adivina. |
+| `scheduled_at` | opcional | Cuándo se publica: `YYYY-MM-DD HH:MM`, o ISO 8601 con desplazamiento (`2027-02-01T09:00:00+01:00`). Sin desplazamiento se lee en la zona horaria elegida para esta importación; sin ninguna elegida, la fila se importa como borrador. |
+| `media_url` | opcional | Un enlace https público a una imagen o un video; A1 Lane lo descarga una sola vez en la vista previa. Varios enlaces convierten la fila en borrador enumerándolos. |
+| `media_id` | opcional | Un ID de la biblioteca multimedia de A1 Lane, en lugar de `media_url`. |
+| `first_comment` | opcional | Un primer comentario, donde la plataforma lo admita. |
+| `labels` | opcional | Pares `key=value` separados por `;` (se conservan en la publicación, nunca se publican). |
+| `source_id` | opcional | El ID de la publicación en tu herramienta anterior; hace que volver a importar el mismo archivo no tenga efecto. |
+
+## Hootsuite
+
+Aún no está en la lista: todavía no hemos probado el importador con una exportación real de Hootsuite. Mientras tanto, copia tus publicaciones en la plantilla CSV de A1 Lane.
+
+## Buffer
+
+Buffer **no tiene exportación de su cola**, por lo que no existe una migración de Buffer en un clic. Copia cada publicación en cola desde la pestaña Publish de Buffer a la plantilla CSV de A1 Lane e impórtala. La exportación de publicaciones publicadas de Buffer (su descarga de Insights: un ZIP con `posts.csv`, `summary.csv` y `timeseries.csv`) puede importarse con el origen "Buffer (published posts export)": añade el ZIP tal cual, o `posts.csv` por separado. Cada fila pasa a ser un borrador marcado como "caption may be incomplete; verify before scheduling".
+
+## Later
+
+Later no ofrece exportación de publicaciones programadas, por lo que no existe un importador de Later; sigue esta lista manual:
+
+<Steps>
+  <Step title="Descarga los archivos multimedia desde Later">
+    En Later, abre la Media Library y descarga las fotos y videos que usan tus publicaciones programadas.
+  </Step>
+  <Step title="Copia las publicaciones en la plantilla CSV de A1 Lane">
+    Abre el calendario de Later y copia el texto y la fecha y hora de cada publicación en la plantilla CSV de A1 Lane (columnas: `caption`, `destinations`, `scheduled_at`, `media_url`). Usa tu `@handle` conectado en `destinations`.
+  </Step>
+  <Step title="Referencia tus archivos multimedia">
+    Coloca cada archivo en un enlace https público, o súbelo a la biblioteca de A1 Lane y usa su `media_id`.
+  </Step>
+  <Step title="Previsualiza y confirma">
+    Importa el CSV en A1 Lane con el origen "CSV", declara la zona horaria que usa tu calendario de Later, revisa la vista previa y confirma. Las horas pasadas pasan a ser borradores; nada se publica hasta que valida correctamente.
+  </Step>
+</Steps>
+
+## Metricool y Postiz
+
+Todavía no disponibles: aún no hemos verificado sus formatos de exportación. Usa la plantilla CSV mientras tanto; A1 Lane no afirma ofrecer un importador que no haya probado.
+
+## Relacionado
+
+- Conecta las cuentas de destino antes de importar: [Guías de configuración de plataformas](/es/setup)
+- Funciones de Compose (hilos, primeros comentarios, etiquetas UTM): [Compose](/es/composer)
+- Corrige filas en borrador, aparcadas o rechazadas al importar: [Solución de problemas y recuperación](/es/troubleshooting)

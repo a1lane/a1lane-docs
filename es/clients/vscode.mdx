@@ -1,0 +1,45 @@
+---
+title: "VS Code"
+description: "Añade A1 Lane a VS Code para Copilot Chat: un clic, una entrada de configuración o un comando de terminal."
+---
+
+VS Code ejecuta servidores MCP para su agente en Copilot Chat. Un clic instala A1 Lane; VS Code inicia sesión con OAuth y se registra por sí solo, así que no hay ningún client id ni cabecera que introducir. Cuando el servidor se inicia por primera vez, VS Code abre la página de inicio de sesión de A1 Lane en tu navegador: elige el espacio de trabajo y los permisos.
+
+O añádelo manualmente. Para una configuración nueva, VS Code apunta a `~/.copilot/mcp-config.json` (todos los espacios de trabajo) o `.mcp.json` en la raíz del espacio de trabajo (compartido con tu equipo). Ambos aceptan un objeto `mcpServers` en el nivel superior, y la entrada indica su tipo:
+
+```json
+{
+  "mcpServers": {
+    "a1lane": {
+      "type": "http",
+      "url": "https://a1lane.ai/mcp/v1"
+    }
+  }
+}
+```
+
+Un archivo `.vscode/mcp.json` más antiguo sigue funcionando: usa la clave `servers` en su lugar, y VS Code ahora considera ese formato obsoleto para configuraciones nuevas.
+
+Desde una terminal, la misma entrada en una sola línea. Añade el servidor a tu perfil de usuario de VS Code:
+
+```bash
+code --add-mcp '{"name":"a1lane","type":"http","url":"https://a1lane.ai/mcp/v1"}'
+```
+
+También puedes ejecutar **MCP: Add Server**, elegir **HTTP**, pegar la URL del servidor y seleccionar **Global**. En un plan Copilot Business o Enterprise, la configuración de tu organización decide si los servidores MCP están permitidos.
+
+<Note>
+Aún no probado de principio a fin con VS Code. Estos pasos siguen la propia documentación de VS Code; todavía no hemos ejecutado esta conexión nosotros mismos. Si el inicio de sesión falla, añade el token de espacio de trabajo como cabecera `Authorization` dentro de `headers` en la entrada (consulta [Autenticación](/es/mcp/authentication)).
+</Note>
+
+**Prueba a pedir:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a release-notes post from the changes in this workspace. Don't schedule it yet.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y después vuelve a este paso. Los pasos siguen la referencia de configuración de MCP de VS Code.

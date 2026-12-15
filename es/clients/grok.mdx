@@ -1,0 +1,34 @@
+---
+title: "Grok y Grok Bot"
+description: "Añade A1 Lane a Grok en grok.com o en la aplicación de escritorio Grok Bot como conector personalizado."
+---
+
+Grok añade un servidor MCP remoto como un conector personalizado, tanto en grok.com como en la aplicación de escritorio Grok Bot. Ambos inician sesión con OAuth, el mismo inicio de sesión que Claude y ChatGPT.
+
+**En grok.com:**
+
+1. Abre **Connectors**, elige **New Connector** y luego **Custom**.
+2. Introduce `https://a1lane.ai/mcp/v1` como dirección del servidor y conéctalo.
+3. Inicia sesión en A1 Lane cuando se te pida y elige el espacio de trabajo. Empieza con **read**; añade **write** y **publish** cuando quieras que Grok redacte borradores y programe.
+
+**En Grok Bot:** no hay un campo de dirección. Pídelo en un chat y di "custom MCP server" para que no elija un plugin del catálogo con un nombre parecido:
+
+```
+Add a custom MCP server named A1 Lane at https://a1lane.ai/mcp/v1
+```
+
+Aprueba la tarjeta que muestra, elige **Connect** en la tarjeta de inicio de sesión e inicia sesión en A1 Lane. Después escribe **@** y elige A1 Lane para usarlo. Un conector que añadas queda disponible para todos los Bot de tu cuenta.
+
+**Prueba a pedir:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a Bluesky post that says "Trying A1 Lane from Grok." Show me the draft and don't schedule anything until I say so.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y después vuelve a este paso. Los pasos siguen la página de Connectors de Grok.
+
+Siguiente: [Resumen del servidor MCP](/es/mcp/overview) · [Autenticación y permisos](/es/mcp/authentication) · [Errores y pistas de recuperación MCP](/es/mcp/errors)

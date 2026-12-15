@@ -1,0 +1,36 @@
+---
+title: "Zed"
+description: "Añade A1 Lane a Zed como servidor de contexto remoto."
+---
+
+Zed llama a los servidores MCP servidores de contexto y los lee desde `context_servers`. El bloque habitual `mcpServers` se ignora allí, sin mostrar ningún error.
+
+1. Abre **Settings → AI → MCP Servers**, elige **Add Server** y luego **Add Remote Server**.
+2. Llámalo `a1lane` e introduce `https://a1lane.ai/mcp/v1`. Omite las cabeceras.
+3. Cuando Zed te lo pida, inicia sesión en A1 Lane y elige el espacio de trabajo y los permisos. Un punto verde junto al nombre indica que el servidor está activo.
+
+O edita `settings.json` tú mismo (en `~/.config/zed`; en `%APPDATA%\Zed` en Windows):
+
+```json
+{
+  "context_servers": {
+    "a1lane": {
+      "url": "https://a1lane.ai/mcp/v1"
+    }
+  }
+}
+```
+
+Los servidores remotos requieren una versión reciente de Zed. En una anterior, ejecuta el servidor a través del puente `mcp-remote`.
+
+<Note>
+Aún no se ha probado de principio a fin con Zed. Estos pasos siguen la propia documentación de Zed; todavía no hemos ejecutado esta conexión nosotros mismos. Si el inicio de sesión falla, añade el token de espacio de trabajo como cabecera `Authorization` dentro de `headers` en la entrada (consulta [Autenticación](/es/mcp/authentication)).
+</Note>
+
+**Prueba a pedir:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y luego vuelve a este paso. Los pasos siguen la documentación MCP de Zed.

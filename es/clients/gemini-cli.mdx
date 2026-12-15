@@ -1,0 +1,42 @@
+---
+title: "Gemini CLI"
+description: "Añade A1 Lane a Gemini CLI con un comando e inicia sesión con OAuth."
+---
+
+Gemini CLI añade un servidor MCP remoto con un comando y después inicia sesión con OAuth en tu navegador. La extensión de A1 Lane también está publicada en la galería de extensiones de Gemini CLI.
+
+```bash
+gemini mcp add --transport http a1lane https://a1lane.ai/mcp/v1
+```
+
+Después inicia sesión: ejecuta `/mcp auth a1lane` en Gemini CLI y elige Allow en tu navegador. Comprueba que está conectado: `gemini mcp list`.
+
+O añádelo manualmente en `settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "a1lane": {
+      "httpUrl": "https://a1lane.ai/mcp/v1"
+    }
+  }
+}
+```
+
+Añade `-s user` para usarlo en todos los proyectos; el ámbito predeterminado es el proyecto actual.
+
+<Note>
+Aún no probado de principio a fin con Gemini CLI. Estos pasos siguen la propia documentación de Gemini CLI; todavía no hemos ejecutado esta conexión nosotros mismos. Si el inicio de sesión falla, añade el token de espacio de trabajo con la opción `--header`, como `Authorization: Bearer` (consulta [Autenticación](/es/mcp/authentication)).
+</Note>
+
+**Prueba a pedir:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a Bluesky post that says "Trying A1 Lane from Gemini CLI." Show me the draft and don't schedule anything until I say so.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y después vuelve a este paso. Los pasos siguen la documentación de MCP de Gemini CLI.

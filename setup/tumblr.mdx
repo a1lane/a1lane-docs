@@ -1,0 +1,86 @@
+---
+title: "How to connect Tumblr"
+sidebarTitle: "Tumblr"
+description: "Connect a Tumblr blog to A1 Lane in three steps with no developer app required, post text, images or video, and see Tumblr's daily limits."
+keywords: "tumblr, connect tumblr, tumblr scheduling, tumblr blog, npf, a1 lane"
+---
+
+<Note>
+**Available now.**
+
+Connect one Tumblr blog and post text, images or one video per post. Receipts show what A1 Lane found when checking Tumblr.
+
+**You need:** A Tumblr account with at least one blog.
+</Note>
+
+## How to connect
+
+<Steps>
+  <Step title="Step 1">
+    Press **Connect** on Tumblr under **More platforms** in **Connections**.
+  </Step>
+  <Step title="Step 2">
+    Approve A1 Lane on Tumblr's consent page.
+  </Step>
+  <Step title="Step 3">
+    Pick the blog to post to. One account is one blog.
+  </Step>
+</Steps>
+
+## What we ask for
+
+Three Tumblr permissions: see your blogs (`basic`), post to them (`write`), and stay signed in without asking again (`offline_access`). You never create a Tumblr app or a key.
+
+## Limits
+
+- **Text:** Up to 10,000 characters in A1 Lane; 4,096 characters per text block, with Tumblr allowing up to 1,000 blocks in one post.
+- **Images:** Up to 10 MiB per image. Tumblr allows up to 30 images per post; A1 Lane allows up to 10 files per post.
+- **Video:** One video per post, up to 500 MiB.
+- **Your Tumblr account, per day:** 250 new posts, 20 videos and 60 minutes of video.
+- **Visibility:** Published or private.
+- **Alt text:** Up to 4,096 characters per image.
+
+## Good to know
+
+- Tumblr documents video size and length limits only for its older posting endpoints. Tumblr's own limits apply, and a rejected video is reported as rejected.
+- Tumblr limits how many requests one app can make per hour and per day, across everyone who uses the app. A busy hour can delay a post; A1 Lane holds the post until the limit clears rather than sending it and failing.
+- A1 Lane does the scheduling. It does not use Tumblr's queue or drafts, and it does not add a first comment.
+
+## Frequently asked questions
+
+### Can I post to more than one of my blogs?
+
+Yes. Connect each blog on its own; each one is a separate account in A1 Lane.
+
+### Does A1 Lane use Tumblr's queue or drafts?
+
+No. A1 Lane keeps the schedule itself and posts at the time you set.
+
+### How do I stop A1 Lane posting to my blog?
+
+Disconnect the account in A1 Lane, or remove A1 Lane from the apps allowed on your Tumblr account.
+
+### Do I need to make a Tumblr app?
+
+No. You approve A1 Lane's own app on Tumblr and pick a blog.
+
+### Can I post a private post?
+
+Yes. Set the post's visibility to private and Tumblr keeps it off your public blog.
+
+### Why did my post wait instead of going out?
+
+Tumblr caps how many requests one app can make per hour and per day. A1 Lane holds the post until the limit clears, rather than sending it and failing.
+
+### Can one post carry images and a video?
+
+Tumblr allows one video per post. A1 Lane checks media against Tumblr's limits before it sends anything.
+
+## Sources
+
+- [Tumblr API documentation](https://github.com/tumblr/docs/blob/master/api.md) read 2026-11-16
+- [Tumblr Neue Post Format specification](https://github.com/tumblr/docs/blob/master/npf-spec.md) read 2026-11-16
+
+## Related
+
+[Tumblr on A1 Lane](https://a1lane.ai/channels/tumblr) · [Every setup guide](/setup) · [Platform capability matrix](/platform-matrix) · [What your delivery status means](/delivery)

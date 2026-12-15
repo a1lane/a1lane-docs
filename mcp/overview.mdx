@@ -1,6 +1,8 @@
 ---
 title: "MCP server overview"
+sidebarTitle: "Overview"
 description: "The A1 Lane MCP server: endpoint, transport, the 19 tools, idempotency, and rate limits."
+keywords: "mcp server, streamable http, model context protocol, 19 tools, idempotency, rate limits, a1 lane"
 ---
 
 ## Endpoint
@@ -15,17 +17,24 @@ Streamable HTTP, JSON-RPC over POST, protocol revision 2025-11-25. The server is
 
 The server exposes **19 tools**. They cover the whole job, grouped the way the reference groups them:
 
-- **Orient**: `list_accounts`, `get_workspace`, `get_platform_schema`, `search_instagram_audio`, `list_posts`.
-- **Prepare**: `add_media`, `list_media`, `save_draft`, `submit_batch`.
-- **Schedule and manage**: `publish_post`, `repeat_post`, `remove_post`, `manage_accounts`.
-- **Verify and recover**: `get_receipt`, `resolve_attention`.
-- **Measure**: `get_analytics`.
-- **Respond**: `list_post_comments`, `reply_to_comment`.
-- **Report a problem**: `report_problem`.
+- **Orient**: [`list_accounts`](/mcp/tools/list_accounts), [`get_workspace`](/mcp/tools/get_workspace), [`get_platform_schema`](/mcp/tools/get_platform_schema), [`search_instagram_audio`](/mcp/tools/search_instagram_audio), [`list_posts`](/mcp/tools/list_posts).
+- **Prepare**: [`add_media`](/mcp/tools/add_media), [`list_media`](/mcp/tools/list_media), [`save_draft`](/mcp/tools/save_draft), [`submit_batch`](/mcp/tools/submit_batch).
+- **Schedule and manage**: [`publish_post`](/mcp/tools/publish_post), [`repeat_post`](/mcp/tools/repeat_post), [`remove_post`](/mcp/tools/remove_post), [`manage_accounts`](/mcp/tools/manage_accounts).
+- **Verify and recover**: [`get_receipt`](/mcp/tools/get_receipt), [`resolve_attention`](/mcp/tools/resolve_attention).
+- **Measure**: [`get_analytics`](/mcp/tools/get_analytics).
+- **Respond**: [`list_post_comments`](/mcp/tools/list_post_comments), [`reply_to_comment`](/mcp/tools/reply_to_comment).
+- **Report a problem**: [`report_problem`](/mcp/tools/report_problem).
 
-The full generated reference for every tool, its inputs and examples, is the [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp); the same list is what `tools/list` returns (contract `v1.15`).
+Each tool above has its own reference page with inputs and example arguments, matching what `tools/list` returns (contract `v1.15`) and the live [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp). See [MCP errors and fix hints](/mcp/errors) for all 10 error codes and recovery guidance.
 
 ## The chain: draft, schedule, receipt
+
+```mermaid
+flowchart LR
+  C["Client (OAuth 2.1 or Bearer token)"] -->|"POST /mcp/v1"| D["save_draft (write)"]
+  D --> P["publish_post (publish)"]
+  P --> R["get_receipt (read-back verified)"]
+```
 
 ```json
 {

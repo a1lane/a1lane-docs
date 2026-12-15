@@ -1,0 +1,281 @@
+---
+title: "How a post gets published, platform by platform"
+sidebarTitle: "How publishing works"
+description: "Per social platform: the upload steps, the anchor that stops a double post, lost-answer recovery, and how A1 Lane confirms each post."
+keywords: "how social publishing works, resumable upload anchor, duplicate prevention, lost response recovery, a1 lane"
+---
+
+## Short answer
+
+When you schedule a post, A1 Lane sends it through each platform's own API in stages: upload the media, create the post, then record what the platform confirms. Where a platform offers one, A1 Lane saves an anchor before the publishing step (an upload session, a media ID or a key it creates itself), so a restart continues the same post instead of starting a second one. If the answer to the publishing step is lost, the receipt says **Unconfirmed** and A1 Lane never sends the post again by itself.
+
+## The same three steps on every platform
+
+1. **Send.** Media is uploaded first where the platform needs it, then the post is created.
+2. **Anchor.** Receipts are a checkpoint log for each account a post goes to, so a restart resumes the step it stopped at, not the whole post.
+3. **Confirm.** Where the platform allows it, A1 Lane reads the post back and records what the platform reports; where it can't, the receipt says **Delivered (limited)** and names what it has instead.
+
+```mermaid
+flowchart LR
+    S1["1. Send / upload media"] --> S2["2. Save anchor (upload session, container ID, media ID, record key, Idempotency-Key)"]
+    S2 --> S3["3. Confirm via read-back"]
+    S3 -->|Read-back confirms| V["Verified live"]
+    S3 -->|No read-back API| L["Delivered (limited)"]
+    S3 -->|Answer lost| U["Unconfirmed (never auto-retried)"]
+    U -.->|Checks or resumes from anchor| S2
+```
+
+## YouTube
+
+### How it is sent
+
+The video goes up as a resumable upload, in chunks, and YouTube then processes it.
+
+### What stops a double post
+
+The upload session is the anchor: one session completes at most once. A custom thumbnail or a playlist add, when set, comes after the video is confirmed and can never change the delivery's outcome.
+
+### If the answer is lost
+
+If the answer to the last chunk is lost, A1 Lane asks the upload session what it received and never starts a second upload.
+
+### How it is confirmed
+
+We read the post back and record what it shows.
+
+### Technical references
+
+A resumable upload through the YouTube Data API. Thumbnail: `thumbnails.set`. Playlist: `playlistItems.insert`. Confirm: `videos.list`, polled through processing. [Connect YouTube](/setup/youtube).
+
+## Instagram
+
+### How it is sent
+
+A Reel is created as a media container, its video is uploaded, Instagram processes it, and then the container is published. For a still image, Instagram fetches it from a public JPEG URL.
+
+### What stops a double post
+
+The container ID is the anchor.
+
+### If the answer is lost
+
+If the answer to the publish step is lost, A1 Lane checks the container's status. If it is finished but still not published after a settling delay, nothing went out and a normal retry is allowed.
+
+### How it is confirmed
+
+We read the post back and record what it shows.
+
+### Technical references
+
+Container: `POST /{ig-user}/media` with `media_type=REELS`. Publish: `POST /media_publish`. [Connect Instagram](/setup/instagram).
+
+## Facebook Pages
+
+### How it is sent
+
+A video uploads in the byte ranges Meta asks for, then the upload is finished with your caption; a Reel uploads through Meta's Reels upload the same way. Photos upload unpublished first, then one feed post attaches them.
+
+### What stops a double post
+
+The video ID from the first step is the anchor: a lost answer to the finish step is settled by checking the video's status, never by sending again, and finishing the same video twice cannot create a second Reel. Each photo's ID is saved after it uploads.
+
+### If the answer is lost
+
+If the answer to a feed post is lost, the receipt says Unconfirmed and A1 Lane looks through the Page's feed for the same message in the same time window.
+
+### How it is confirmed
+
+We read the post back and record what it shows.
+
+### Technical references
+
+Video: `POST /{page}/videos` (start, transfer, finish). Reel: `POST /{page}/video_reels`. Photos and text: one `/feed` post. [Connect Facebook Pages](/setup/facebook).
+
+## X
+
+### How it is sent
+
+Media, when the post has any, goes up in chunks first; then the post is created with the media attached.
+
+### What stops a double post
+
+The media ID is saved after the upload, so a retry never uploads the media again.
+
+### If the answer is lost
+
+If the answer to the post create is lost, the receipt says Unconfirmed and A1 Lane scans your recent posts for the same text in the same time window.
+
+### How it is confirmed
+
+We read the post back and record what it shows.
+
+### Technical references
+
+Media: `initialize` → `append` → `finalize`. Post: `POST /2/tweets`. [Connect X](/setup/x).
+
+## LinkedIn
+
+### How it is sent
+
+A video uploads in parts and LinkedIn processes it; images go through LinkedIn's Images API. Then the post is created.
+
+### What stops a double post
+
+The video's ID is the anchor up to the create, and each image's ID is saved after it uploads, so a retry uploads only what is missing. The post create itself has no idempotency key.
+
+### If the answer is lost
+
+If the answer to the post create is lost, the receipt says Unconfirmed. Looking for the post automatically needs a LinkedIn permission granted only on approval; without it, a person decides.
+
+### How it is confirmed
+
+LinkedIn posts are delivered. LinkedIn accepts the post and returns its ID; the receipt records that response and doesn't claim the live post was checked. The receipt says **Delivered (limited)**.
+
+### Technical references
+
+Video: `POST /rest/videos?action=initializeUpload`, one PUT per part, then `?action=finalizeUpload`. Post: `POST /rest/posts`. [Connect LinkedIn](/setup/linkedin).
+
+## Pinterest
+
+### How it is sent
+
+An image Pin is created in one request. A video Pin first registers its media, uploads it and waits for Pinterest to finish processing; then the Pin is created.
+
+### What stops a double post
+
+The media ID is the anchor up to the Pin create; the create itself has no idempotency key. Nothing is public before the create, so a processing failure is not left Unconfirmed: it can be retried.
+
+### If the answer is lost
+
+If the answer to the Pin create is lost, the receipt says Unconfirmed and A1 Lane searches your recent Pins for the same board, title and description, created after the send began.
+
+### How it is confirmed
+
+We read the post back and record what it shows.
+
+### Technical references
+
+Video media: `POST /v5/media`. Pin: `POST /v5/pins`. Lost response: `GET /v5/pins`. Confirm: `GET /v5/pins/{pin_id}`. [Connect Pinterest](/setup/pinterest).
+
+## Threads
+
+### How it is sent
+
+A post is created as a media container (text, or an image or video that Threads fetches from a public URL), Threads processes it, and then the container is published.
+
+### What stops a double post
+
+The container ID is the anchor.
+
+### If the answer is lost
+
+If the answer to the publish step is lost, A1 Lane checks the container's status. If it is still unpublished, nothing went out and a normal retry is allowed.
+
+### How it is confirmed
+
+We read the post back and record what it shows.
+
+### Technical references
+
+Container: `POST /{user}/threads`. Publish: `POST /{user}/threads_publish`. [Connect Threads](/setup/threads).
+
+## Bluesky
+
+### How it is sent
+
+Images upload to your account's server; a video goes to Bluesky's video service, which processes it. Then the post record is created.
+
+### What stops a double post
+
+A1 Lane creates the post's record key itself and saves it before sending, so the same post can't be created twice under two keys.
+
+### If the answer is lost
+
+If the answer is lost, A1 Lane asks your account's server for that record key: found means the post exists, and not found means it wasn't created.
+
+### How it is confirmed
+
+We read the post back and record what it shows.
+
+### Technical references
+
+Media: `com.atproto.repo.uploadBlob`, or `app.bsky.video.uploadVideo` for a video. Post: `com.atproto.repo.createRecord` under the record key A1 Lane mints. Confirm: `com.atproto.repo.getRecord` on that key. [Connect Bluesky](/setup/bluesky).
+
+## Mastodon
+
+### How it is sent
+
+Media uploads first, and your server may take a moment to process it; then the status is created with the visibility you chose.
+
+### What stops a double post
+
+The status create carries an `Idempotency-Key` that A1 Lane creates and saves before sending; your server honours it for up to an hour.
+
+### If the answer is lost
+
+If the answer is lost, the receipt says Unconfirmed and A1 Lane searches your recent statuses for its media IDs or the same text. The post is called absent only after a 10-minute settling period.
+
+### How it is confirmed
+
+We read the post back and record what it shows.
+
+### Technical references
+
+Media: `POST /api/v2/media`. Status: `POST /api/v1/statuses` with an `Idempotency-Key`. Lost response: `GET /api/v1/accounts/:id/statuses`. Confirm: `GET /api/v1/statuses/:id`. [Connect Mastodon](/setup/mastodon).
+
+## Discord
+
+### How it is sent
+
+Through a webhook, the message and its files go in one request, and A1 Lane asks Discord to confirm the message was saved.
+
+### What stops a double post
+
+The message ID Discord returns is saved and checked against the connected channel before the receipt records the post. Through the A1 Lane bot, each message carries a nonce, and Discord drops a repeat of the same nonce sent within a few minutes.
+
+### If the answer is lost
+
+If the answer is lost after Discord returned the message ID, A1 Lane reads the message by that ID; if Discord says it isn't there, a normal retry is allowed. If the ID never arrived, there is no way to search for the message, so the receipt stays Unconfirmed for a person to check.
+
+### How it is confirmed
+
+We read the post back and record what it shows.
+
+### Technical references
+
+Webhook: Execute Webhook with `wait=true`. Bot: Create Message, with a nonce. Confirm: Get Webhook Message through the same webhook (bot: Get Channel Message). [Connect Discord](/setup/discord).
+
+## Telegram
+
+### How it is sent
+
+Text, a photo, an MP4 video, another video format (sent as a file) or an album of 2–10 items each go out in one call through your bot.
+
+### What stops a double post
+
+Telegram offers no idempotency key and no way to read a post back. The send response, with the message's ID, is saved as the receipt's evidence.
+
+### If the answer is lost
+
+If the send response is lost, the receipt says Unconfirmed and stays that way: A1 Lane has no way to look for the post and never sends it again by itself. A workspace owner or admin retries it or marks it resolved.
+
+### How it is confirmed
+
+Telegram has no read-back. The receipt records Telegram's own send response, and says so. The receipt says **Delivered (limited)**.
+
+### Technical references
+
+`sendMessage`, `sendPhoto`, `sendVideo`, `sendDocument` for a video that isn't MP4, and one `sendMediaGroup` for an album. [Connect Telegram](/setup/telegram).
+
+## Also in the lineup
+
+TikTok is part of the same lineup, scheduled from the same place, with the same delivery receipt on every post. See [TikTok setup](/setup/tiktok) and [TikTok on a1lane.ai](https://a1lane.ai/channels/tiktok).
+
+## Related
+
+- How each platform confirms a post: [How each platform confirms your post](/receipts-by-platform)
+- When the answer is lost: [Why a post can say it published when it didn't](/unconfirmed)
+- Posting limits per platform: [Posting limits by platform](/rate-limits)
+- All delivery states: [What your delivery status means](/delivery)
+
+*Written against A1 Lane on 2026-12-11.*

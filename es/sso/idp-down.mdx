@@ -1,0 +1,35 @@
+---
+title: "Si tu proveedor de identidad no está disponible"
+sidebarTitle: "Recuperación ante caída de IdP"
+description: "Cómo conservan los propietarios el acceso por contraseña cuando SSO es Required, cómo cambiar temporalmente a Optional ante una caída o cómo desactivar SSO."
+keywords: "caída sso, idp caído, recuperación sso, contraseña propietario espacio de trabajo, a1 lane"
+---
+
+Tu espacio de trabajo no puede quedar bloqueado por su proveedor de identidad. **Los propietarios siempre conservan su inicio de sesión con contraseña**, incluso cuando el inicio de sesión único está en *Required*: esa es la ruta de recuperación y no tenemos otra vía para eludir tu proveedor de identidad.
+
+## Pasos de recuperación para propietarios
+
+<Steps>
+  <Step title="Propietario: inicia sesión con tu contraseña">
+    Usa la página normal de inicio de sesión con tu correo, contraseña y código de dos pasos. Queda registrado en el registro de auditoría del espacio de trabajo y los demás propietarios reciben un correo.
+  </Step>
+  <Step title="Deja entrar a tu equipo si no puede esperar">
+    En **Settings → Single sign-on**, cambia la exigencia a *Optional*. Los miembros con contraseña pueden iniciar sesión con ella; quien se unió mediante SSO puede crear una con "Forgot your password?" en la página de inicio de sesión (el enlace llega a su buzón de trabajo).
+  </Step>
+  <Step title="Vuelve a activar Required cuando el IdP se recupere">
+    Cuando el proveedor de identidad vuelva a funcionar, cambia de nuevo la exigencia a *Required*; no hace falta repetir ninguna configuración.
+  </Step>
+  <Step title="Desactiva SSO por completo (si hace falta)">
+    Un propietario inicia sesión con contraseña y dos pasos (no con SSO) y lo desactiva en **Settings → Single sign-on**. Surte efecto al instante; las sesiones ya abiertas siguen activas hasta que caduquen o las cierres.
+  </Step>
+</Steps>
+
+<Warning>
+**Lo que soporte no puede hacer:** no podemos restablecer, omitir ni modificar tu proveedor de identidad, y nuestro restablecimiento de dos pasos por pérdida de teléfono solo restablece el 2FA de esa cuenta; nunca desactiva SSO ni inicia sesión por nadie. Mantén en funcionamiento la contraseña y el 2FA de al menos un propietario.
+</Warning>
+
+## Relacionado
+
+- Configuración completa y reglas de SSO: [Inicio de sesión único (SSO)](/es/sso)
+- Acceso social y vinculación de cuentas: [Iniciar sesión con Google o Facebook](/es/sign-in)
+- Contactar con soporte: [Soporte e informe de problemas](/es/support)

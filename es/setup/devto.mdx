@@ -1,0 +1,90 @@
+---
+title: "Cómo conectar DEV (unofficial)"
+sidebarTitle: "DEV (unofficial)"
+description: "Conecta tu perfil de DEV (dev.to) a A1 Lane con una clave de API, publica artículos en Markdown con hasta 4 etiquetas y consulta los recibos de entrega."
+keywords: "devto, dev.to, conectar dev, api forem, artículos markdown, a1 lane"
+---
+
+<Note>
+A1 Lane es una app creada por la comunidad. No está hecha por el equipo de DEV.
+
+**Disponible ahora.**
+
+Creas una clave de API en tus ajustes de DEV y la pegas en A1 Lane. A1 Lane publica entonces artículos en Markdown en tu propio perfil de DEV con un título y hasta cuatro etiquetas. Los recibos muestran lo que A1 Lane encontró al comprobar DEV (unofficial).
+
+**Necesitas:** una cuenta de DEV (`dev.to`).
+</Note>
+
+## Cómo conectar
+
+<Steps>
+  <Step title="Paso 1">
+    En DEV, crea una clave de API en `dev.to/settings/extensions`.
+  </Step>
+  <Step title="Paso 2">
+    Pulsa **Connect** en DEV dentro de **More platforms** en **Connections**.
+  </Step>
+  <Step title="Paso 3">
+    Pega la clave. A1 Lane la comprueba y luego conecta.
+  </Step>
+</Steps>
+
+## Qué pedimos
+
+Una clave de API de DEV. A1 Lane la guarda cifrada. Desconectar en **Connections** hace que A1 Lane deje de usarla.
+
+## Límites
+
+- **Artículo:** se requiere un título (hasta 128 caracteres). El cuerpo es Markdown a partir de tu texto, hasta 100 000 caracteres.
+- **Etiquetas:** hasta 4. Una quinta se rechaza antes de enviar nada.
+- **Campos opcionales:** serie, URL canónica, descripción corta, una organización y una imagen de portada como enlace https.
+- **Borradores:** establece `published` en `false` para dejar el artículo en tus borradores de DEV.
+- **Imágenes y video:** sin subida de archivos. A1 Lane rechaza una publicación con archivos multimedia adjuntos y lo indica antes de enviar. Una imagen de portada es un enlace a una imagen alojada por ti.
+- **Ritmo:** DEV limita las escrituras en la API a alrededor de una por segundo por dirección. A1 Lane espacia sus escrituras para mantenerse por debajo de ese límite.
+
+## Conviene saber
+
+- Despublicar devuelve el artículo a tus borradores de DEV. No se elimina.
+- Si marcas una publicación como generada con IA, A1 Lane envía el campo de divulgación de IA de DEV. DEV lo ignora cuando la función está desactivada, así que comprueba el artículo en DEV; el recibo indica si el propio listado de DEV lo mostró.
+- A1 Lane no está hecho por el equipo de DEV. Siguiendo las normas de marca de DEV, usa el logotipo comunitario de DEV y el nombre "DEV (unofficial)".
+
+## Preguntas frecuentes
+
+### ¿Adónde va el artículo?
+
+A la cuenta de DEV a la que pertenece la clave de API. A1 Lane lo crea primero como borrador y luego lo publica.
+
+### ¿Puedo añadir imágenes o video?
+
+No como subidas de archivos. Pon el enlace de la imagen en el campo de imagen de portada, o escribe enlaces de imágenes en el Markdown.
+
+### ¿Cuántas etiquetas puedo usar?
+
+Hasta 4. Una quinta se rechaza antes de enviar nada.
+
+### ¿Qué ocurre si despublico?
+
+El artículo vuelve a tus borradores de DEV. Puedes volver a publicarlo desde DEV.
+
+### ¿Etiqueta los artículos asistidos por IA?
+
+Si activas la opción de IA, A1 Lane configura la divulgación de IA de DEV en el artículo. DEV la ignora en las comunidades que tienen esa función desactivada, y el recibo indica si el propio listado de DEV lo mostró.
+
+### ¿Puedo publicar en una organización de DEV?
+
+Sí. Indica el ID de la organización en las opciones de la publicación, si tu cuenta pertenece a ella.
+
+### ¿Es A1 Lane una app oficial de DEV?
+
+No. Es una app creada por la comunidad que utiliza la API pública de DEV.
+
+## Fuentes
+
+- [Forem API v1 (documento OpenAPI)](https://github.com/forem/forem/blob/main/swagger/v1/api_v1.json) consultado el 2026-11-16
+- [Referencia de Forem API v1](https://developers.forem.com/api/v1) consultado el 2026-11-16
+- [Directrices de marca de DEV: nombre, logotipos y apps creadas por la comunidad](https://dev.to/brand) consultado el 2026-11-16
+- [Código fuente de Forem: límites de escritura de la API (rack_attack.rb)](https://github.com/forem/forem/blob/main/config/initializers/rack_attack.rb) consultado el 2026-11-16
+
+## Relacionado
+
+[DEV (unofficial) en A1 Lane](https://a1lane.ai/channels/devto) · [Todas las guías de configuración](/es/setup) · [Matriz de capacidades por plataforma](/es/platform-matrix) · [Qué significa tu estado de entrega](/es/delivery)

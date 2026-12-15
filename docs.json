@@ -3,43 +3,141 @@
   "theme": "maple",
   "version": 2,
   "name": "A1 Lane",
+  "description": "Official documentation for A1 Lane: schedule and publish posts and videos to 12 platforms plus 5 community connectors with read-back delivery receipts, OAuth 2.1 MCP server, REST API and CLI.",
   "colors": {
     "primary": "#16A34A",
     "light": "#07C983",
     "dark": "#15803D"
   },
   "favicon": "/favicon.svg",
+  "seo": {
+    "indexing": "navigable",
+    "metatags": {
+      "og:site_name": "A1 Lane Docs",
+      "twitter:card": "summary"
+    }
+  },
   "navigation": {
     "languages": [
       {
         "language": "en",
+        "default": true,
         "tabs": [
           {
-            "tab": "Get started",
+            "tab": "Guides",
             "groups": [
               {
-                "group": "Getting Started",
+                "group": "Start here",
                 "pages": [
                   "index",
-                  "quickstart"
+                  "getting-started",
+                  "quickstart",
+                  "concepts"
+                ]
+              },
+              {
+                "group": "Compose and schedule",
+                "pages": [
+                  "composer",
+                  "queues",
+                  "migrate",
+                  "engagement"
+                ]
+              },
+              {
+                "group": "Delivery and receipts",
+                "pages": [
+                  "delivery",
+                  "prove-it-published",
+                  "receipts-by-platform",
+                  "how-publishing-works",
+                  "unconfirmed",
+                  "read-back-experiments"
+                ]
+              },
+              {
+                "group": "Workspaces, plans and help",
+                "pages": [
+                  "workspaces",
+                  "billing",
+                  "troubleshooting",
+                  "support"
+                ]
+              },
+              {
+                "group": "Sign-in and SSO",
+                "pages": [
+                  "sign-in",
+                  "sso",
+                  "sso/okta",
+                  "sso/entra",
+                  "sso/google-workspace",
+                  "sso/idp-down"
                 ]
               }
             ]
           },
           {
-            "tab": "MCP",
+            "tab": "Platforms",
             "groups": [
+              {
+                "group": "Overview and limits",
+                "pages": [
+                  "setup",
+                  "platform-matrix",
+                  "rate-limits"
+                ]
+              },
+              {
+                "group": "Video and visual",
+                "pages": [
+                  "setup/youtube",
+                  "setup/instagram",
+                  "setup/tiktok",
+                  "setup/pinterest"
+                ]
+              },
+              {
+                "group": "Social and text",
+                "pages": [
+                  "setup/facebook",
+                  "setup/x",
+                  "setup/linkedin",
+                  "setup/threads",
+                  "setup/bluesky",
+                  "setup/mastodon"
+                ]
+              },
+              {
+                "group": "Community and blogs",
+                "pages": [
+                  "setup/discord",
+                  "setup/telegram",
+                  "setup/wordpress",
+                  "setup/devto",
+                  "setup/slack",
+                  "setup/tumblr",
+                  "setup/pixelfed"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "AI & MCP",
+            "groups": [
+              {
+                "group": "Working with agents",
+                "pages": [
+                  "assistant-posting",
+                  "agents"
+                ]
+              },
               {
                 "group": "MCP server",
                 "pages": [
                   "mcp/overview",
-                  "mcp/authentication"
-                ]
-              },
-              {
-                "group": "Working with agents",
-                "pages": [
-                  "agents"
+                  "mcp/authentication",
+                  "mcp/errors"
                 ]
               },
               {
@@ -144,15 +242,258 @@
             "tab": "API & CLI",
             "groups": [
               {
-                "group": "API",
+                "group": "REST API",
                 "pages": [
-                  "api-reference/introduction"
+                  "api-reference/introduction",
+                  "webhooks",
+                  "changelog"
                 ]
               },
               {
                 "group": "CLI",
                 "pages": [
-                  "cli"
+                  "cli",
+                  "cli-recipes"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "es",
+        "tabs": [
+          {
+            "tab": "Guías",
+            "groups": [
+              {
+                "group": "Empezar",
+                "pages": [
+                  "es/index",
+                  "es/getting-started",
+                  "es/quickstart",
+                  "es/concepts"
+                ]
+              },
+              {
+                "group": "Redacción y programación",
+                "pages": [
+                  "es/composer",
+                  "es/queues",
+                  "es/migrate",
+                  "es/engagement"
+                ]
+              },
+              {
+                "group": "Entrega y recibos",
+                "pages": [
+                  "es/delivery",
+                  "es/prove-it-published",
+                  "es/receipts-by-platform",
+                  "es/how-publishing-works",
+                  "es/unconfirmed",
+                  "es/read-back-experiments"
+                ]
+              },
+              {
+                "group": "Espacios de trabajo, planes y ayuda",
+                "pages": [
+                  "es/workspaces",
+                  "es/billing",
+                  "es/troubleshooting",
+                  "es/support"
+                ]
+              },
+              {
+                "group": "Inicio de sesión y SSO",
+                "pages": [
+                  "es/sign-in",
+                  "es/sso",
+                  "es/sso/okta",
+                  "es/sso/entra",
+                  "es/sso/google-workspace",
+                  "es/sso/idp-down"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Plataformas",
+            "groups": [
+              {
+                "group": "Resumen y límites",
+                "pages": [
+                  "es/setup",
+                  "es/platform-matrix",
+                  "es/rate-limits"
+                ]
+              },
+              {
+                "group": "Video y visual",
+                "pages": [
+                  "es/setup/youtube",
+                  "es/setup/instagram",
+                  "es/setup/tiktok",
+                  "es/setup/pinterest"
+                ]
+              },
+              {
+                "group": "Social y texto",
+                "pages": [
+                  "es/setup/facebook",
+                  "es/setup/x",
+                  "es/setup/linkedin",
+                  "es/setup/threads",
+                  "es/setup/bluesky",
+                  "es/setup/mastodon"
+                ]
+              },
+              {
+                "group": "Comunidad y blogs",
+                "pages": [
+                  "es/setup/discord",
+                  "es/setup/telegram",
+                  "es/setup/wordpress",
+                  "es/setup/devto",
+                  "es/setup/slack",
+                  "es/setup/tumblr",
+                  "es/setup/pixelfed"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "IA y MCP",
+            "groups": [
+              {
+                "group": "Trabajar con agentes",
+                "pages": [
+                  "es/assistant-posting",
+                  "es/agents"
+                ]
+              },
+              {
+                "group": "Servidor MCP",
+                "pages": [
+                  "es/mcp/overview",
+                  "es/mcp/authentication",
+                  "es/mcp/errors"
+                ]
+              },
+              {
+                "group": "Orientarse",
+                "pages": [
+                  "es/mcp/tools/list_accounts",
+                  "es/mcp/tools/get_workspace",
+                  "es/mcp/tools/get_platform_schema",
+                  "es/mcp/tools/search_instagram_audio",
+                  "es/mcp/tools/list_posts"
+                ]
+              },
+              {
+                "group": "Preparar",
+                "pages": [
+                  "es/mcp/tools/add_media",
+                  "es/mcp/tools/list_media",
+                  "es/mcp/tools/save_draft",
+                  "es/mcp/tools/submit_batch"
+                ]
+              },
+              {
+                "group": "Programar y gestionar",
+                "pages": [
+                  "es/mcp/tools/publish_post",
+                  "es/mcp/tools/repeat_post",
+                  "es/mcp/tools/remove_post",
+                  "es/mcp/tools/manage_accounts"
+                ]
+              },
+              {
+                "group": "Verificar y recuperar",
+                "pages": [
+                  "es/mcp/tools/get_receipt",
+                  "es/mcp/tools/resolve_attention"
+                ]
+              },
+              {
+                "group": "Medir",
+                "pages": [
+                  "es/mcp/tools/get_analytics"
+                ]
+              },
+              {
+                "group": "Responder",
+                "pages": [
+                  "es/mcp/tools/list_post_comments",
+                  "es/mcp/tools/reply_to_comment"
+                ]
+              },
+              {
+                "group": "Informar de un problema",
+                "pages": [
+                  "es/mcp/tools/report_problem"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Clientes",
+            "groups": [
+              {
+                "group": "Asistentes de chat",
+                "pages": [
+                  "es/clients/claude",
+                  "es/clients/chatgpt",
+                  "es/clients/grok",
+                  "es/clients/gemini-app",
+                  "es/clients/le-chat",
+                  "es/clients/copilot-studio",
+                  "es/clients/notion"
+                ]
+              },
+              {
+                "group": "Editores y terminales",
+                "pages": [
+                  "es/clients/claude-code",
+                  "es/clients/cursor",
+                  "es/clients/vscode",
+                  "es/clients/gemini-cli",
+                  "es/clients/codex-cli",
+                  "es/clients/devin-desktop",
+                  "es/clients/cline",
+                  "es/clients/zed",
+                  "es/clients/goose",
+                  "es/clients/continue"
+                ]
+              },
+              {
+                "group": "Automatización y autoalojados",
+                "pages": [
+                  "es/clients/zapier",
+                  "es/clients/make",
+                  "es/clients/n8n",
+                  "es/clients/librechat",
+                  "es/clients/any-client"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "API y CLI",
+            "groups": [
+              {
+                "group": "REST API",
+                "pages": [
+                  "es/api-reference/introduction",
+                  "es/webhooks",
+                  "es/changelog"
+                ]
+              },
+              {
+                "group": "CLI",
+                "pages": [
+                  "es/cli",
+                  "es/cli-recipes"
                 ]
               }
             ]

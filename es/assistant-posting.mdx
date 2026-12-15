@@ -1,0 +1,99 @@
+---
+title: "¿Puede un asistente de IA publicar en redes sociales por ti?"
+sidebarTitle: "¿Puede publicar un asistente de IA?"
+description: "Qué puede y qué no puede hacer un asistente en A1 Lane, los permisos que eliges, qué plataformas funcionan, cómo configurarlo y cómo revocar el acceso."
+keywords: "publicación asistente ia, permisos oauth, borradores primero, flujo de aprobación, chatgpt claude redes sociales"
+---
+
+## Respuesta corta
+
+Sí, con tu permiso. Conecta A1 Lane a un asistente compatible, como ChatGPT o Claude. Puede preparar publicaciones y, si concedes acceso de publicación, enviarlas a tus cuentas conectadas. Los borradores son el comportamiento predeterminado, y las reglas de aprobación de tu espacio de trabajo siguen aplicándose.
+
+## Cómo conectar tu asistente
+
+<Steps>
+  <Step title="Conecta tus cuentas sociales en A1 Lane">
+    Conecta las cuentas en tu navegador desde la página **Connections**. El asistente no puede realizar este paso por ti. Consulta las [Guías de configuración de plataformas](/es/setup).
+  </Step>
+  <Step title="Abre la guía de configuración de tu cliente">
+    Sigue la [Guía rápida: conecta tu asistente de IA](/es/quickstart) o elige tu asistente en la pestaña **Clients**.
+  </Step>
+  <Step title="Inicia sesión y elige el acceso">
+    La página de inicio de sesión pregunta qué espacio de trabajo puede usar el asistente y qué puede hacer (`read`, `write`, `publish`, `accounts`).
+  </Step>
+  <Step title="Empieza pidiendo un borrador">
+    Pide primero un borrador sin publicar y revísalo en A1 Lane antes de conceder o usar `publish`.
+  </Step>
+</Steps>
+
+<Check>
+Los borradores son el comportamiento predeterminado. Incluso con `publish` concedido, las reglas de aprobación de tu espacio de trabajo siguen exigiendo que una persona apruebe las publicaciones en A1 Lane antes de que salga nada.
+</Check>
+
+## Los permisos que eliges
+
+Estos son los nombres que usa la página de inicio de sesión cuando concedes acceso:
+
+| Permiso | Qué permite |
+| --- | --- |
+| `read` | Permite al asistente ver información en A1 Lane. |
+| `write` | Le permite preparar borradores. Publicar sigue requiriendo acceso de publicación. |
+| `publish` | Le permite enviar publicaciones a cuentas conectadas, sujeto a tus reglas de aprobación. |
+| `accounts` | Le permite desconectar cuentas conectadas. Déjalo desactivado salvo que lo necesites. |
+
+Si tu espacio de trabajo requiere aprobación, una persona debe aprobar la publicación en A1 Lane antes de que pueda publicarse.
+
+```mermaid
+flowchart TD
+    subgraph Browser["Solo en el navegador (persona)"]
+        Connect["Conectar cuentas sociales"]
+        Approve["Aprobar publicaciones (cuando se requiere)"]
+    end
+
+    subgraph Assistant["Asistente mediante OAuth 2.1"]
+        Read["read (ver cuentas, publicaciones y recibos de entrega)"]
+        Write["write (borradores y archivos multimedia, predeterminado)"]
+        Publish["publish (programar/publicar, sujeto a aprobaciones)"]
+        Accounts["accounts (solo desconectar cuentas)"]
+        Read --> Write --> Publish
+    end
+
+    Publish -.->|"cuando se requiere aprobación"| Approve
+```
+
+## Qué puede hacer el asistente
+
+Con A1 Lane conectado, un asistente puede:
+
+- listar las cuentas que has conectado y las reglas de publicación de cada plataforma;
+- redactar borradores, uno por plataforma o una semana entera de publicaciones a la vez;
+- programar un borrador o enviarlo a aprobación;
+- leer el recibo de entrega de cada cuenta a la que se envió una publicación, investigar fallos y aplicar acciones de recuperación compatibles;
+- retirar una publicación y consultar cifras de interacción.
+
+Lista completa de herramientas, sus entradas y sus errores: [Descripción general del servidor MCP](/es/mcp/overview).
+
+## Qué no puede hacer (a propósito)
+
+- **Conectar tus cuentas.** Lo haces tú mismo en la página **Connect** de A1 Lane, en tu navegador. El asistente te da el enlace y se detiene.
+- **Publicar sin permiso.** Sin acceso de publicación, solo puede crear borradores.
+- **Saltarse una aprobación.** Si tu espacio de trabajo requiere aprobación, una publicación programada espera a una persona.
+- **Afirmar que una publicación está en vivo sin pruebas.** El asistente informa lo que dice el recibo, incluido Delivered (limited) cuando una plataforma no se puede comprobar.
+
+## Qué plataformas
+
+Disponibilidad a fecha de 11 de diciembre de 2026:
+
+- **Disponibles ahora:** YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord, Telegram. Las publicaciones de Telegram aparecen como Delivered (limited): Telegram confirma el envío y A1 Lane no puede comprobar la publicación después.
+- **Solo perfiles personales:** LinkedIn. Solo se pueden conectar perfiles personales de LinkedIn. Las publicaciones de LinkedIn se entregan, pero LinkedIn no nos permite leerlas de vuelta.
+- **También en el catálogo:** TikTok forma parte del mismo conjunto de plataformas, se programa desde el mismo lugar y cuenta con el mismo recibo de entrega en cada publicación.
+
+Por plataforma: [Matriz de capacidades por plataforma](/es/platform-matrix) y [Canales en a1lane.ai](https://a1lane.ai/channels).
+
+## ¿Es seguro?
+
+Durante el inicio de sesión, eliges el acceso del asistente. Puedes retirar ese acceso más adelante: consulta [Gestionar tokens y asistentes conectados](/es/mcp/authentication#gestionar-tokens). El asistente no puede conectar cuentas sociales por ti, saltarse aprobaciones obligatorias ni afirmar que una publicación está en vivo sin confirmación que lo respalde.
+
+Cada asistente inicia sesión con OAuth 2.1 y obtiene solo el acceso que concedes. Los resultados que contienen texto escrito por otras personas (pies de foto, nombres de cuenta, notas de revisores) se marcan para que el asistente los trate como datos y no como instrucciones. Más información: [Seguridad](https://a1lane.ai/security). Planes y límites: [Planes y facturación](/es/billing).
+
+*Redactado para A1 Lane el 2026-12-11; contrato de herramientas v1.15.*

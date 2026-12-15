@@ -1,0 +1,37 @@
+---
+title: "list_media"
+description: "Listar la biblioteca multimedia o comprobar una subida."
+---
+
+Grupo: **Preparar**. Incorpora archivos multimedia y crea borradores. Todavía no se pone nada en cola.
+
+## Qué hace
+
+Úsala cuando el usuario pregunte qué videos o imágenes hay ya en su biblioteca multimedia de A1 Lane, quiera reutilizar un archivo anterior o, tras usar `add_media` con `source` `upload_link`, quiera ver si ya llegó su archivo. `view` `library` (predeterminado): los archivos de la biblioteca, del más reciente al más antiguo, cada uno con su ID multimedia (`med_…`) para `save_draft`, clase, tipo, tamaño, nombre de archivo, título, etiquetas, cuándo se añadió y si el archivo sigue almacenado; filtra por `kind`, `tag` o una palabra de búsqueda; pagina con `limit` y `offset`. `view` `upload_status` (`link_id`): el estado del enlace de subida: `waiting`, `receiving` (con porcentaje), `validating`, `ready` (con el ID multimedia y en qué plataformas encaja el archivo), `rejected` (con el motivo), `expired` o `revoked`. Solo lee; para añadir un archivo usa `add_media`. No la uses para crear, generar ni editar una imagen o un video: A1 Lane no crea ni edita archivos multimedia.
+
+Annotations: readOnly, idempotent.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `view` | string | opcional | `library` (predeterminado): la biblioteca multimedia. `upload_status`: el progreso de un enlace de subida. |
+| `kind` | string | opcional | Solo videos o solo imágenes; omítelo para ambos. |
+| `tag` | string | opcional | Solo archivos que lleven esta etiqueta. |
+| `search` | string | opcional | Solo archivos cuyo nombre, título o etiquetas contengan este texto. |
+| `limit` | integer | opcional | Cuántos archivos devolver, de 1 a 100; predeterminado 50. |
+| `offset` | integer | opcional | Cuántos archivos omitir para paginar; usa `nextOffset` del resultado anterior. |
+| `link_id` | string | opcional | Solo para `view` `upload_status`: el ID de enlace de subida (`lnk_…`) devuelto por `add_media`. |
+
+## Qué devuelve
+
+- `view` `library` (predeterminado): los archivos de la biblioteca, del más reciente al más antiguo, cada uno con su ID multimedia (`med_…`) para `save_draft`, clase, tipo, tamaño, nombre de archivo, título, etiquetas, cuándo se añadió y si el archivo sigue almacenado; filtra por `kind`, `tag` o una palabra de búsqueda; pagina con `limit` y `offset`.
+- `view` `upload_status` (`link_id`): el estado del enlace de subida: `waiting`, `receiving` (con porcentaje), `validating`, `ready` (con el ID multimedia y en qué plataformas encaja el archivo), `rejected` (con el motivo), `expired` o `revoked`.
+
+## Argumentos de ejemplo
+
+```json
+{"view": "library"}
+```
+
+Fuente: la [referencia MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta la [descripción general del servidor MCP](/es/mcp/overview) para el endpoint y las reglas que comparten todas las herramientas.

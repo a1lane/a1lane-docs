@@ -1,0 +1,32 @@
+---
+title: "get_platform_schema"
+description: "Obtener las reglas de publicación de una plataforma."
+---
+
+Grupo: **Orientarse**. Consulta qué hay conectado, qué acepta cada plataforma y qué existe ya.
+
+## Qué hace
+
+Úsala antes de redactar o programar una publicación, o cuando el usuario pregunte qué permite una plataforma: longitud del texto, límites de video e imagen, tamaño de carrusel, si funcionan los hilos y los primeros comentarios, indicadores de divulgación y cada opción por publicación con su tipo y valores permitidos. Las opciones incluyen, por ejemplo, título, privacidad, etiquetas y contenido creado para niños en YouTube, tablero en Pinterest y advertencia de contenido en Mastodon. También indica si una cuenta nueva puede conectar la plataforma hoy aquí, así como qué métricas de interacción devuelve la plataforma y con qué frecuencia. Pasa `platform` para una sola plataforma u omítelo para todas. Comprobarlo primero evita borradores rechazados y promesas sobre una plataforma que aún no está abierta. No la uses para solicitudes ajenas a la publicación mediante A1 Lane, como crear, editar o redimensionar archivos multimedia.
+
+Annotations: readOnly, idempotent.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `platform` | string | opcional | Una plataforma para describir; omítelo para obtener todas las plataformas. |
+| `detail` | string | opcional | `full` añade `optionSpecs` tipados, métricas de interacción, reglas multimedia, las tablas completas de video e imagen y el texto completo de las opciones; `summary` los omite. Predeterminado: `full` para una plataforma, `summary` para todas. |
+
+## Qué devuelve
+
+- Qué permite una plataforma: longitud del texto, límites de video e imagen, tamaño de carrusel, si funcionan los hilos y los primeros comentarios, indicadores de divulgación y cada opción por publicación con su tipo y valores permitidos.
+- También indica si una cuenta nueva puede conectar la plataforma hoy aquí, así como qué métricas de interacción devuelve la plataforma y con qué frecuencia.
+
+## Argumentos de ejemplo
+
+```json
+{"platform": "…"}
+```
+
+Fuente: la [referencia MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta la [descripción general del servidor MCP](/es/mcp/overview) para el endpoint y las reglas que comparten todas las herramientas.

@@ -1,0 +1,21 @@
+---
+title: "Zapier"
+description: "Llama a las herramientas de A1 Lane desde un Zap con el MCP Client de Zapier, sin usar chat."
+---
+
+El MCP Client de Zapier (beta) permite que un Zap llame a las herramientas de A1 Lane sin un chat: una nueva fila en una hoja de cálculo, un video publicado o la respuesta de un formulario se convierte en un borrador que te espera en A1 Lane.
+
+1. En la página **Apps** de Zapier, elige **+ Add connection**, busca **MCP Client** y elige **Add connection**.
+2. Introduce `https://a1lane.ai/mcp/v1` como **Server URL**, establece **Transport** en **Streamable HTTP** y **OAuth** en **Yes**.
+3. Elige **Yes, Continue to MCP Client**, inicia sesión en A1 Lane y elige el espacio de trabajo. Elige solo `read` y `write`: una automatización que guarda borradores nunca necesita publicar.
+4. En un Zap, añade la acción **Run Tool** de MCP Client y elige `save_draft`. Asigna los campos de tu disparador al texto y al contenido multimedia.
+
+La estructura de la plantilla: **tu disparador → MCP Client: Run Tool (`save_draft`) → revisas y programas en A1 Lane o desde tu asistente.** Para lecturas, la búsqueda **Run Read-Only Tool** ejecuta herramientas como `list_posts`.
+
+Make y n8n también incluyen clientes MCP: consulta [Make](/es/clients/make) y [n8n](/es/clients/n8n).
+
+<Note>
+Aún no se ha probado de principio a fin con Zapier. Estos pasos siguen la documentación de Zapier, pero todavía no hemos completado esta conexión nosotros mismos. Empieza con el inicio de sesión normal. Si falla, no compartas contraseñas ni tokens de acceso en un chat. Si el inicio de sesión falla, es posible que esta conexión aún no sea compatible.
+</Note>
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y luego vuelve a este paso. Los pasos siguen la guía de MCP Client de Zapier.

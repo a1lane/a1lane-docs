@@ -1,0 +1,159 @@
+---
+title: "Historial de cambios de la API y política de obsolescencia"
+sidebarTitle: "Historial de la API"
+description: "Historial de versiones de la REST API de A1 Lane y del contrato de herramientas MCP (v1 a v1.15), además de la política de obsolescencia de 12 meses y aviso de retiro de 90 días."
+keywords: "historial api, contrato herramientas mcp, política de obsolescencia, cabecera sunset, v1.15, api a1 lane"
+---
+
+Contrato de herramientas actual: `v1.15` en `/mcp/v1`; REST en `/api/v1`. Cada evento de llamada MCP incluye `toolsVersion`.
+
+## v1.15 · 2026-11-25
+
+La lista de herramientas se consolida de 38 herramientas a 19. El endpoint sigue siendo /mcp/v1: todas las capacidades siguen ahí, las herramientas que solo diferían en objeto o modo pasan a ser una sola herramienta con un parámetro, y todos los nombres de herramientas anteriores siguen respondiendo.
+
+- Cinco herramientas son nombres nuevos para tareas fusionadas: get_analytics (report post_engagement, engagement_rollup, best_times o delivery_digest), save_draft (action create, update o duplicate), remove_post (action cancel, unpublish o delete_record), add_media (source url o upload_link) y manage_accounts (action pause, resume o disconnect).
+- Siete herramientas conservan su nombre y ganan un parámetro cuyo valor predeterminado hace lo mismo que hacían antes: list_accounts (view connect_link), get_workspace (view brand_instructions), list_posts (view attention, repeats o batch), get_receipt (view verification o handoff), list_media (view upload_status), publish_post (mode approval envía un borrador a aprobación) y repeat_post (action pause, resume o stop).
+- Cada operación, comprobación de permisos, rechazo y registro de idempotencia permanece sin cambios. Los 24 nombres fusionados ya no se enumeran, pero siguen respondiendo con el mismo resultado.
+
+## v1.14 · 2026-11-25
+
+Un asistente puede informar de un problema al equipo de A1 Lane. El endpoint sigue siendo /mcp/v1: se añade una herramienta y no se elimina ni renombra nada.
+
+- report_problem envía al equipo de A1 Lane un breve informe desde el asistente cuando una herramienta falló, devolvió algo inesperado, carecía de una capacidad que el usuario necesitaba o sus instrucciones no estaban claras. Recibe una categoría, qué estaba haciendo el asistente y qué salió mal, y opcionalmente el nombre de la herramienta y el código de error. Una persona lee cada informe; no llega respuesta a través de la herramienta y no cambia nada en el espacio de trabajo.
+- Las sugerencias de server_error y unknown_tool ahora mencionan report_problem.
+
+## v1.13 · 2026-11-24
+
+Reemisión del mismo conjunto de herramientas. El endpoint sigue siendo /mcp/v1: no se añade, elimina ni renombra ninguna herramienta, y todas funcionan exactamente igual que en v1.12.
+
+- La versión avanza para que los directorios de plugins puedan recoger el paquete corregido del plugin: se corrige el texto de su ficha y su correo de contacto es ahora support@a1lane.ai.
+
+## v1.12 · 2026-11-22
+
+Los comentarios en tus publicaciones ya publicadas se pueden leer y responder desde un asistente. El endpoint sigue siendo /mcp/v1: se añaden dos herramientas y no se elimina ni renombra nada.
+
+- list_post_comments lee los comentarios de una de tus publicaciones publicadas: la copia de la publicación en cada cuenta, una página de sus comentarios con sus respuestas, respuestas adicionales de un hilo y las respuestas enviadas desde A1 Lane con su estado. Los números y etiquetas son los del propio panel Comments. El texto de los comentarios y sus autores se marcan como texto no confiable.
+- reply_to_comment publica una respuesta pública desde la cuenta que publicó la entrada. Necesita el permiso publish y acknowledge true después de que el usuario haya confirmado el texto exacto, e informa si la plataforma muestra la respuesta (confirmed), la aceptó (accepted) o si el resultado es desconocido (uncertain). Una respuesta uncertain nunca se vuelve a enviar desde un asistente; eso sigue siendo decisión de una persona en la aplicación.
+- Los esquemas de salida listados de resolve_attention, repeat_post y set_repeat_state son más cortos (los mismos resultados siguen validando) para que la lista de herramientas se mantenga por debajo de su límite de tamaño.
+
+## v1.11 · 2026-11-22
+
+Las publicaciones que perdieron su ventana pueden decidirse desde un asistente. El endpoint sigue siendo /mcp/v1: no se añade, elimina ni renombra ninguna herramienta.
+
+- resolve_attention acepta tres acciones más para una publicación que perdió su ventana: missed_publish_now (envía de inmediato), missed_next_slot (reserva la siguiente franja libre de publicación de la cuenta) y missed_reschedule (recibe la nueva hora en el campo opcional at). No se eliminó nada y ningún campo pasó a ser obligatorio.
+- Una publicación que ya se está enviando, o cuyo resultado es incierto, se rechaza en lugar de repetirse.
+- La descripción listada de resolve_attention es más corta que antes para que la lista de herramientas se mantenga por debajo de su límite de tamaño.
+
+## v1.10 · 2026-11-15
+
+Prompts MCP, una lista de herramientas más pequeña y borradores antes de conectar ninguna cuenta. El endpoint sigue siendo /mcp/v1: no se añade, elimina ni renombra ninguna herramienta.
+
+- Se sirven cinco prompts (prompts/list, prompts/get): cross_post_video, what_went_out, what_needs_fixing, plan_a_week y did_it_go_live. Las aplicaciones los muestran como comandos slash o iniciadores de conversación; cada uno coloca una solicitud en la conversación y no llama a nada.
+- create_draft ya no requiere destinos: se puede guardar un borrador antes de conectar ninguna cuenta. El resultado indica qué sigue y, sin ninguna cuenta conectada, incluye el traspaso connect_account. Publicar ese borrador sigue rechazándose hasta que update_draft_settings añade una cuenta.
+- tools/list es aproximadamente una sexta parte más pequeña. Los esquemas de salida que sirve son más ligeros (los mismos resultados siguen validando) y las cuatro descripciones de herramientas más largas son más breves, trasladando el detalle a las descripciones de los parámetros.
+- El servidor negocia el protocolo MCP 2025-11-25 además de 2025-06-18 y 2025-03-26; un cliente que pida una de las versiones anteriores sigue obteniéndola.
+- El error de inicio de sesión para una solicitud sin token dice OAuth 2.1, tal como indica la documentación.
+
+## v1.9 · 2026-11-11
+
+La revisión combinada. El endpoint sigue siendo /mcp/v1. Se añaden herramientas y se renombran tres; todos los nombres de herramientas anteriores siguen respondiendo.
+
+- Se añaden cinco herramientas: get_workspace (plan, límites y configuración), get_connect_link (la dirección de la página Connect y lo que necesita cada plataforma), list_media (la biblioteca multimedia), duplicate_post (copiar una publicación en un nuevo borrador) y disconnect_account (necesita el permiso accounts).
+- Se añade get_brand_instructions: devuelve las instrucciones de marca almacenadas del espacio de trabajo (afirmaciones aprobadas, frases prohibidas, estilo de texto y valores predeterminados) para que un asistente escriba a partir de ellas. No cambia nada.
+- Tres herramientas cambian de nombre para decir lo que hacen: schedule_draft ahora es publish_post, delete_draft ahora es delete_post_record y upload_media ahora es import_media. Los nombres antiguos siguen respondiendo en esta versión y sus resultados indican qué nombre usar.
+- Una llamada rechazada por un límite del plan o una pausa de facturación mantiene su error objetivo y ahora incluye también un humanAction (reason billing_action) con un único enlace: la guía de facturación (/docs/billing), una página informativa para que la abra el titular de la cuenta. Ninguna herramienta recopila datos de pago; la herramienta para reanudar es get_workspace.
+- Cada destino en un resumen de publicación indica ahora si la propia lectura de vuelta de la plataforma lo confirmó (verified) y con qué evidencia (evidence); get_verification_status también incluye evidence.
+- El texto escrito por alguien distinto del usuario va envuelto en etiquetas envolventes `untrusted-text` dondequiera que un resultado lo incluya, además de la lista existente de campos no confiables. Los marcadores son etiquetas: se eliminan de cualquier texto enviado de vuelta en una llamada.
+- Se compila una vista de solo lectura de recibos para aplicaciones compatibles con MCP Apps y se mantiene desactivada; no se sirve nada al respecto salvo que un despliegue la active.
+- get_platform_schema informa también qué métricas de interacción devuelve cada plataforma. get_engagement_coverage, que respondía únicamente eso, ya no aparece listada, aunque sigue respondiendo.
+
+## v1.8 · 2026-11-08
+
+Séptimo cambio posterior al congelamiento (C.426): una revisión de la superficie de herramientas antes de los envíos a directorios. El endpoint sigue siendo /mcp/v1: no se añade, elimina ni renombra ninguna herramienta, los valores de enum no cambian y todos los campos de salida de v1.7 siguen devolviéndose.
+
+- scheduled_at debe ser una fecha y hora ISO-8601 con desplazamiento UTC explícito, por ejemplo 2026-11-09T09:00:00-08:00 o 2026-11-09T17:00:00Z. Una hora sin desplazamiento ya se rechazaba; el esquema listado ahora lo indica, y también se rechaza un separador de espacio o un desplazamiento sin dos puntos.
+- schedule_draft y update_draft_settings devuelven la hora programada en el propio reloj del usuario como scheduledAtLocal, junto con scheduledAtTimezone.
+- cancel_scheduled, delete_draft y unpublish_post se marcan como idempotentes: repetir una no cambia nada más.
+- Las descripciones aclaran mejor qué herramienta usar: una publicación para varias cuentas es un solo create_draft, submit_batch es para varias publicaciones distintas, delete_draft nunca elimina nada de una plataforma y una publicación ya programada se mueve con update_draft_settings.
+- La tarjeta del servidor y su ficha describen los recibos como recibos de entrega por destino con lectura de vuelta en la plataforma cuando esté disponible, no como una lectura de vuelta para cada publicación.
+
+## v1.7 · 2026-11-05
+
+Sexto cambio posterior al congelamiento: la generación de descubrimiento. El endpoint sigue siendo /mcp/v1 y los clientes v1.6 siguen funcionando: no se añade, elimina ni renombra ninguna herramienta, ninguna entrada se elimina, renombra ni restringe, y todos los campos de salida de v1.6 siguen devolviéndose.
+
+- Las descripciones de las herramientas y del servidor se reescriben con las palabras que usa la gente para pedir cada tarea. Lo que hace cada herramienta no cambia.
+- get_platform_schema enumera más opciones que cada plataforma ya aceptaba: etiquetas, categoría, notificación a suscriptores y declaración de contenido con IA en YouTube; texto alternativo para Instagram, X y LinkedIn; título de video y control de republicación en LinkedIn. Cada entrada de plataforma también incluye optionSpecs, con el tipo, los valores permitidos y los límites de cada opción.
+- get_platform_schema ya no enumera title de Facebook, que nunca se utilizó, ni published de Facebook. Ambos siguen aceptándose.
+- Una clave de opción que una plataforma no utiliza devuelve ahora una advertencia unknown_option. Sigue aceptándose, igual que antes.
+
+## v1.6 · 2026-11-03
+
+Quinto cambio posterior al congelamiento (C.282). El endpoint sigue siendo /mcp/v1 y los clientes v1.5 siguen funcionando: no se añade, elimina ni renombra ninguna herramienta, entrada ni campo de salida.
+
+- El enum platform de get_platform_schema ahora enumera exactamente las plataformas para las que responde este despliegue, construido a partir de la misma lista que lee la herramienta. Ya no nombra dos plataformas internas de prueba que el servicio nunca sirvió.
+- Los handoffs de despublicación ya no incluyen el campo interno basis y, una vez que A1 Lane puede eliminar en una plataforma por sí mismo, los pasos antiguos de eliminación en la app se limpian para que el elemento incluya una sola instrucción.
+
+## v1.5 · 2026-11-02
+
+Cuarto cambio posterior al congelamiento (C.242). El endpoint sigue siendo /mcp/v1 y los clientes v1.4 siguen funcionando: el nombre antiguo de la herramienta sigue respondiendo durante una versión.
+
+- create_handoff_pack se renombra a get_handoff_pack: solo lee y nunca crea nada, y el nombre ahora lo refleja. Su título, anotaciones (solo lectura), entradas y salida no cambian, y el conteo de herramientas listadas sigue en 26.
+- El nombre antiguo, create_handoff_pack, ya no aparece en tools/list pero sigue funcionando; su resultado lleva una nota de obsolescencia que nombra get_handoff_pack. Deja de funcionar después de la siguiente versión.
+- create_draft sin destinos, en un espacio de trabajo sin cuentas conectadas, ahora indica dónde conectar una: la dirección de la página Connect y la frase única para darle al usuario.
+
+## v1.4 · 2026-10-31
+
+Tercer cambio posterior al congelamiento. Solo aditivo; el endpoint sigue siendo /mcp/v1 y los clientes v1.3 siguen funcionando sin cambios.
+
+- Cada herramienta en tools/list declara ahora un outputSchema que describe el structuredContent que ya devolvía: no se añade ni elimina ninguna herramienta, ninguna entrada cambia y ningún campo de salida se elimina ni cambia de tipo.
+- Las estructuras que A1 Lane construye por sí mismo son cerradas (sin campos no listados); las herramientas que devuelven una vista del backend tal cual, y las tablas multimedia por plataforma, son abiertas, de modo que un campo aditivo futuro nunca haga fallar la validación de un cliente.
+- resolve_attention conserva sus dos estructuras de resultado, descritas como un oneOf: el resultado del sondeo, o el resumen de la publicación para retry / release / confirm_deleted / acknowledge_force_retry. get_best_times describe sus dos resultados de la misma manera (enough: false, o las sugerencias).
+- Las herramientas mutables declaran el campo opcional idempotentReplay: true que añade una idempotency_key reenviada. Los errores conservan el contrato `{code, reason, fix_hint}` con isError: true.
+- La ficha de directorio (/mcp/listing.json) informa toolCount junto a toolsVersion.
+
+## v1.3 · 2026-10-29
+
+Segundo cambio posterior al congelamiento (Q-DT-10b). Solo aditivo; el endpoint sigue siendo /mcp/v1 y los clientes v1.2 siguen funcionando sin cambios.
+
+- resolve_attention gana la acción confirm_deleted: registra que el usuario eliminó la publicación en la app de la plataforma, cerrando un destino delete_manual cuya plataforma no ofrece lectura de vuelta (Telegram) como eliminado: atestiguado por una persona, nunca verificado por lectura de vuelta. Necesita el permiso publish, el destination_id y acknowledge=true; las rutas con lectura de vuelta y los destinos que no están esperando una eliminación manual se rechazan.
+- El feed de atención incluye la misma salida: un elemento delete_manual en una ruta sin lectura de vuelta enumera confirm_deleted entre sus salidas, mostrando literalmente el aviso de riesgo de eliminación de la plataforma.
+
+## v1.2 · 2026-10-29
+
+Primer cambio posterior al congelamiento. Solo aditivo; el endpoint sigue siendo /mcp/v1 y los clientes v1.1 siguen funcionando sin cambios.
+
+- Cuatro herramientas de analítica de solo lectura (tramo 7, reservadas fuera del congelamiento): get_post_engagement, get_engagement_rollup, get_best_times, get_engagement_coverage: las mismas vistas que los endpoints REST de interacción; las métricas no disponibles se excluyen y se nombran, nunca se rellenan con ceros.
+- get_platform_schema: el argumento platform ahora acepta discord y telegram (Q-DT-7); todos los demás esquemas de las 22 congeladas permanecen sin cambios.
+- El icono de la ficha de directorio es el PNG de 512x512 en /brand/directory-icon-512.png (reemplaza la referencia /favicon.svg, que ninguna ruta servía).
+
+## v1.1 · 2026-10-29
+
+El congelamiento (tramo 6). Solo aditivo; el endpoint sigue siendo /mcp/v1 y /api/v1.
+
+- Cinco herramientas MCP completan las 22 congeladas: get_delivery_digest, create_upload_link, get_upload_status, pause_workspace, unpublish_post.
+- Cada herramienta MCP mutable acepta una idempotency_key opcional (duradera por espacio de trabajo, herramienta y clave).
+- upload_media lleva el título “Import media from a link”; su comportamiento y esquema no cambian.
+- OAuth: se aceptan Client ID Metadata Documents junto con el registro dinámico de clientes; el descubrimiento anuncia ambos.
+- REST: revisiones y autoguardado de publicaciones (/posts/`{id}`/revisions, /posts/`{id}`/autosave), una respuesta 409 stale_revision en ediciones que nombran una revisión antigua, el resumen de entregas (/digest, /digests), la bandeja de entrada en la app, preferencias de notificación por usuario, enlaces de carga y uso de MCP por token.
+- Comportamiento: editar una publicación aprobada o pendiente ahora la devuelve a pending_approval con la aprobación vinculada a la nueva revisión (una sola regla en web, API y MCP).
+
+## v1 · 2026-10-28
+
+Primera superficie apta para directorios (tramo 3).
+
+- Endpoint MCP /mcp/v1 con 17 herramientas, esquemas estrictos, anotaciones readOnly/destructive/idempotent y el contrato de error `{code, reason, fix_hint}`.
+- Servidor de autorización OAuth 2.0: descubrimiento, registro dinámico de clientes, código de autorización + PKCE S256, rotación de refresh, revocación y metadatos de recurso protegido.
+- Límite de tasa MCP por token; métricas de llamadas, errores y latencia por herramienta (R-35); toolsVersion en cada evento de llamada.
+
+## Política de obsolescencia
+
+- Dentro de una versión, los cambios son solo aditivos: nuevas rutas, nuevas herramientas y nuevos campos opcionales. Nada se renombra, elimina ni vuelve más estricto en el mismo lugar.
+- Un cambio incompatible se publica como una nueva versión (`/api/v2`, `/mcp/v2`) ejecutándose junto a la anterior.
+- Una versión anterior sigue funcionando durante al menos **12 meses** después de que salga su sucesora, y su retirada se anuncia con al menos **90 días** de antelación: en esta página, con cabeceras `Deprecation` y `Sunset` en las respuestas afectadas y por correo electrónico a los propietarios de espacios de trabajo cuyos tokens usaron las rutas afectadas en los 30 días anteriores.
+- La lista de herramientas MCP, sus anotaciones y sus esquemas están congelados en `v1.15`: no se publica ningún cambio mientras una ficha de directorio esté en revisión.
+
+## Relacionado
+
+- Resumen de la REST API y especificación OpenAPI acotada: [Introducción a la API](/es/api-reference/introduction)
+- Eventos webhook firmados y ventanas de rotación: [Webhooks y estado de las cuentas](/es/webhooks)
+- Superficie actual de herramientas MCP (contrato `v1.15`): [Resumen del servidor MCP](/es/mcp/overview)

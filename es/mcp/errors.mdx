@@ -1,0 +1,42 @@
+---
+title: "Errores de MCP y sugerencias de corrección"
+sidebarTitle: "Errores y sugerencias"
+description: "Cada código de error que devuelve el servidor MCP de A1 Lane ({code, reason, fix_hint}), qué lo provoca y la sugerencia exacta de recuperación del servidor."
+keywords: "errores mcp, fix_hint, plan_limit, rate_limited, conflict, unauthorized, a1 lane mcp"
+---
+
+Cada error devuelto por el servidor MCP de A1 Lane (`https://a1lane.ai/mcp/v1`) tiene la forma `{code, reason, fix_hint}`.
+
+La tabla siguiente enumera todos los códigos de error del traductor de errores del servidor en vivo (contrato de herramientas `v1.15`).
+
+## Códigos de error y sugerencias `fix_hint` del servidor
+
+| Código | Motivo de ejemplo | `fix_hint` del servidor |
+| --- | --- | --- |
+| `invalid_input` | `caption is required.` | Corrige el campo indicado en el motivo. |
+| `unauthorized` | `The token is invalid, expired or revoked.` | El inicio de sesión detrás de esta conexión ha caducado o fue revocado. Indica al usuario que vuelva a conectar A1 Lane en los ajustes de conectores de su asistente; con un token de espacio de trabajo pegado, debe crear uno nuevo en los ajustes de A1 Lane. |
+| `plan_limit` | `Plan limit reached on this workspace's plan. The call was not performed.` | Indica al usuario qué límite del plan se alcanzó; no se modificó nada y la misma llamada volverá a ser rechazada. |
+| `forbidden` | `Forbidden.` | Esta conexión no recibió el permiso que necesita esta llamada. Indica al usuario que vuelva a conectar A1 Lane en los ajustes de conectores de su asistente y lo autorice; con un token de espacio de trabajo pegado, debe crear uno que lo incluya en los ajustes de A1 Lane. Aprobar publicaciones y gestionar el espacio de trabajo se hacen en la propia app de A1 Lane, nunca a través de un asistente. |
+| `not_found` | `Post not found.` | No hay ninguna publicación con este ID en este espacio de trabajo: puede haberse eliminado o creado en otro espacio de trabajo (este token solo ve un espacio de trabajo). Llama a `list_posts` con estado `all` para obtener los IDs de publicación de aquí; nunca construyas ni adivines un ID. |
+| `conflict` | `Destination is uncertain.` | Ejecuta primero `resolve_attention` `action=probe`; si el sondeo informa que no está presente, reintenta normalmente. Forzar requiere `acknowledge_force_retry` con `acknowledge=true`. |
+| `too_large` | `File too large.` | Usa un archivo más pequeño o libera espacio en la biblioteca. |
+| `rate_limited` | `Too many requests.` | Espera y reintenta con retroceso exponencial (unos segundos, duplicando en cada rechazo); los límites son por token y por plan de cuenta. |
+| `provider_unavailable` | `The platform or an upstream provider did not answer correctly.` | Reintenta más tarde; no se publicó nada. |
+| `server_error` | `The request could not be completed; no changes were confirmed.` | No se confirmó ningún envío. Reintenta una vez; si vuelve a fallar, indica al usuario que escriba a `support@a1lane.ai` indicando la hora de la llamada. |
+
+## Reglas que previenen errores
+
+- **Entradas estrictas (`additionalProperties: false`):** los campos desconocidos se devuelven como `invalid_input`, nunca se descartan en silencio. Consulta la tabla de entradas de cada herramienta o llama a [`get_platform_schema`](/es/mcp/tools/get_platform_schema) antes de redactar un borrador.
+- **Idempotencia (`idempotency_key`):** toda herramienta mutable acepta una clave opcional (de 8 a 200 caracteres de `A-Z`, `a-z`, `0-9`, `.`, `_`, `:`, `-`). Reenviar una clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto.
+- **Límite de tasa:** 120 llamadas por minuto por token.
+- **Un espacio de trabajo por token:** un token ve solo el espacio de trabajo para el que se creó o autorizó. Si `list_posts` o `get_workspace` nombra el espacio de trabajo equivocado, desconecta y vuelve a conectar, y luego elige el espacio de trabajo correcto en la página de inicio de sesión.
+
+## Informar un problema de herramienta
+
+Si una herramienta sigue fallando, devuelve un resultado inesperado, tiene instrucciones poco claras o carece de una capacidad después de seguir su `fix_hint`, un asistente puede llamar a [`report_problem`](/es/mcp/tools/report_problem). Una persona lee cada informe; nunca incluyas el texto de la publicación del usuario, la conversación, datos personales ni credenciales.
+
+## Relacionado
+
+- [Descripción general del servidor MCP](/es/mcp/overview)
+- [Autenticación y permisos](/es/mcp/authentication)
+- [Solución de problemas y recuperación](/es/troubleshooting)

@@ -1,0 +1,104 @@
+---
+title: "Planes y facturación"
+sidebarTitle: "Planes y facturación"
+description: "Prueba, planes, límites, Stripe, periodo de gracia y retención: qué incluye cada plan, cómo funciona la prueba de 30 días sin tarjeta y qué pasa si falla un pago."
+keywords: "precios a1 lane, plan free, prueba 30 días, solo team pro agency, facturación stripe, periodo de gracia"
+---
+
+Una sola suscripción para toda tu cuenta, con todos los espacios de trabajo de la cuenta incluidos. Todos los planes incluyen la API, la CLI y el servidor MCP. Las cuentas nuevas reciben una prueba gratuita de 30 días sin tarjeta; no se cobra nada a menos que elijas un plan.
+
+## Planes de un vistazo
+
+| Plan | Mensual | Anual (21% de descuento) | Espacios de trabajo | Cuentas conectadas | Personas | Almacenamiento multimedia | Publicaciones en cola | Historial | SSO (OIDC/SAML) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Free** | $0 | $0 | 1 | 3 | 1 | 2 GB | 50 | 30 días | No |
+| **Solo** | $12/mes | $114/año ($9.50/mes) | Ilimitados | 12 | 3 | 10 GB | 200 | 90 días | No |
+| **Team** | $24/mes | $228/año ($19/mes) | Ilimitados | 20 | Ilimitadas | 25 GB | 500 | 180 días | No |
+| **Pro** | $44/mes | $418/año ($34.83/mes) | Ilimitados | 30 | Ilimitadas | 50 GB | 1,000 | 365 días | Sí |
+| **Agency** | $89/mes | $845/año ($70.42/mes) | Ilimitados | 100 | Ilimitadas | 100 GB | Ilimitadas | 365 días | Sí |
+
+Las cuentas conectadas, las personas y el almacenamiento multimedia se comparten entre toda tu cuenta de facturación; las publicaciones en cola se cuentan por espacio de trabajo. Consulta [Cómo funcionan los espacios de trabajo y la facturación](/es/workspaces).
+
+## Detalles de los planes
+
+### Free
+
+3 cuentas, $0 para siempre: cada publicación sigue recibiendo un recibo. Sin tarjeta, sin cargos. Todas las cuentas pasan a este plan cuando termina su prueba, salvo que elijan un plan de pago.
+
+### Solo
+
+Hasta 12 cuentas, cada publicación con recibo. $12/mes en total, o $114/año con facturación anual ($9.50/mes, 21% de descuento). Espacios de trabajo ilimitados, 3 personas, 10 GB de almacenamiento, 200 publicaciones en cola, 90 días de historial.
+
+### Team
+
+Para un equipo pequeño de marca, con cada cuenta controlada. $24/mes en total, o $228/año con facturación anual ($19/mes, 21% de descuento). Espacios de trabajo ilimitados, 20 cuentas conectadas, personas ilimitadas, 25 GB de almacenamiento, 500 publicaciones en cola, 180 días de historial.
+
+### Pro
+
+Hasta 30 cuentas, todas controladas. $44/mes en total, o $418/año con facturación anual ($34.83/mes, 21% de descuento). Espacios de trabajo ilimitados, personas ilimitadas, 50 GB de almacenamiento, 1,000 publicaciones en cola, 365 días de historial, además de inicio de sesión único (SSO) con el proveedor de identidad de tu empresa (OIDC y SAML).
+
+### Agency
+
+Hasta 100 cuentas en todos los espacios de trabajo que gestiones. $89/mes en total, o $845/año con facturación anual ($70.42/mes, 21% de descuento). Espacios de trabajo ilimitados, personas ilimitadas, 100 GB de almacenamiento, publicaciones en cola ilimitadas, 365 días de historial, además de inicio de sesión único (SSO) con el proveedor de identidad de tu empresa (OIDC y SAML).
+
+## Todos los planes incluyen
+
+- 12 plataformas, además de 5 conectores comunitarios: YouTube, Instagram, TikTok, Facebook Pages, X, LinkedIn, Pinterest, Threads, Bluesky, Mastodon, Discord, Telegram
+- Entrega verificada por lectura de vuelta donde podemos comprobar la publicación. Los recibos de Telegram y LinkedIn dicen **Delivered (limited)**: Telegram no tiene lectura de vuelta (una publicación de Telegram se apoya en la respuesta de envío); incierto es un estado explícito, nunca un fallo silencioso.
+- Recibos de entrega en cada destino
+- Flujo de aprobación (`draft → pending approval → approved → scheduled`)
+- Enlaces de revisión para clientes sin inicio de sesión y con el recibo adjunto
+- REST API con tokens limitados al espacio de trabajo
+- Servidor MCP para asistentes (orientado a borradores)
+- Interfaz de línea de comandos (CLI)
+- Soporte por correo electrónico: primera respuesta en un máximo de 3 días hábiles, igual en todos los planes
+
+A1 Lane programa publicaciones y videos en YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord y Telegram hoy mismo. Los perfiles personales de LinkedIn se conectan hoy; las publicaciones en LinkedIn se entregan y sus recibos dicen **Delivered (limited)**. TikTok forma parte de ese mismo catálogo, se programa desde el mismo lugar y genera el mismo recibo de entrega en cada publicación.
+
+<Note>
+Los impuestos se calculan al finalizar la compra. El proceso de pago solicita tu dirección de facturación completa para calcularlos.
+</Note>
+
+```mermaid
+stateDiagram-v2
+    state "Registro (sin tarjeta, reloj en pausa)" as signup
+    state "Primera cuenta conectada (prueba de 30 días)" as trial
+    state "Plan de pago (Solo, Team, Pro, Agency)" as paid
+    state "Free ($0, 3 cuentas)" as free
+    state "Periodo de gracia de 7 días (la publicación continúa)" as grace
+    state "Publicación en pausa" as paused
+
+    [*] --> signup
+    signup --> trial : Conectar la primera cuenta
+    trial --> paid : Elegir un plan de pago
+    trial --> free : Termina la prueba (sin cargos)
+    free --> paid : Elegir un plan de pago en cualquier momento
+    paid --> free : Cancelar (activo hasta el fin del periodo)
+    paid --> grace : Falla un pago (Stripe reintenta)
+    grace --> paid : El pago se completa
+    grace --> paused : Sin pago tras 7 días
+    paused --> paid : El pago se completa
+    paused --> free : Reintentos agotados (3 cuentas siguen publicando)
+```
+
+## Preguntas frecuentes sobre facturación
+
+### ¿Qué pasa cuando termina la prueba?
+
+La cuenta pasa al plan Free (hasta 3 cuentas conectadas, $0, sin tarjeta) a menos que elijas un plan. No se cobra nada, y tus cuentas, publicaciones, recibos y exportación se conservan. Puedes elegir un plan de pago en cualquier momento para ampliar límites.
+
+### ¿Cómo pago?
+
+A través de Stripe Checkout; las tarjetas las gestiona Stripe y nunca pasan por A1 Lane. Los impuestos se calculan al finalizar la compra. El proceso de pago solicita tu dirección de facturación completa para calcularlos. Gestiona o cancela tu suscripción en el portal de clientes de Stripe desde la página **Billing** de tu espacio de trabajo.
+
+### ¿Qué pasa si falla un pago?
+
+Stripe reintenta automáticamente. La publicación continúa durante un periodo de gracia de 7 días con un aviso; después de eso se pausa hasta que el pago se complete. Si se agotan los reintentos de Stripe, la suscripción termina y la cuenta baja a Free: el espacio de trabajo mantiene sus 3 cuentas de Free publicando.
+
+### ¿Qué pasa si cancelo?
+
+Tu plan sigue activo hasta el final del periodo pagado. Cancelar un plan de pago pasa la cuenta a Free: el espacio de trabajo mantiene sus 3 cuentas de Free publicando y nada se pausa; tus cuentas, publicaciones, recibos y exportación siguen disponibles mientras decides.
+
+### ¿Pago por cada espacio de trabajo?
+
+No. Una sola suscripción cubre tu cuenta: todos los espacios de trabajo que posees están incluidos y funcionan con el plan de la cuenta. Las cuentas conectadas y los miembros del equipo se cuentan en toda la cuenta, así que un espacio de trabajo sin cuentas conectadas no le cuesta nada al plan. Consulta [Cómo funcionan los espacios de trabajo y la facturación](/es/workspaces).

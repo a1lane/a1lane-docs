@@ -1,0 +1,20 @@
+---
+title: "Make"
+description: "Llama a las herramientas de A1 Lane desde un escenario de Make con la aplicación MCP Client."
+---
+
+La aplicación MCP Client de Make (beta abierta) permite que un escenario llame a las herramientas de A1 Lane: una nueva fila, la respuesta de un formulario o una programación se convierte en un borrador que te espera en A1 Lane.
+
+1. En un escenario, añade la aplicación **MCP Client** y elige **Create a connection**; luego añade un nuevo servidor MCP.
+2. Introduce `https://a1lane.ai/mcp/v1` como URL del servidor y guarda. Inicia sesión en A1 Lane cuando se te pida y elige el espacio de trabajo. Elige solo `read` y `write`: una automatización que guarda borradores nunca necesita publicar.
+3. Añade el módulo **Call a tool**, elige `save_draft` y asigna los campos de tu disparador al texto y al contenido multimedia. Pruébalo con **Run once**.
+
+La estructura del escenario: **tu disparador → MCP Client: Call a tool (`save_draft`) → revisas y programas en A1 Lane o desde tu asistente.**
+
+<Note>
+Aún no se ha probado de principio a fin con Make. Estos pasos siguen la documentación de Make, pero todavía no hemos completado esta conexión nosotros mismos. Empieza con el inicio de sesión normal. Si falla, no compartas contraseñas ni tokens de acceso en un chat. Si el inicio de sesión falla, es posible que esta conexión aún no sea compatible.
+</Note>
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y luego vuelve a este paso. Los pasos siguen la página de la aplicación MCP Client de Make.
+
+Siguiente: [Resumen del servidor MCP](/es/mcp/overview) · [Autenticación y permisos](/es/mcp/authentication) · [Errores y pistas de recuperación MCP](/es/mcp/errors)

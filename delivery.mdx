@@ -1,0 +1,81 @@
+---
+title: "What your delivery status means"
+sidebarTitle: "Delivery statuses"
+description: "The seven statuses a delivery receipt can show (Verified live, Delivered limited, Couldn't publish, Unconfirmed and the rest) and the technical states behind them."
+keywords: "delivery status, verified live, delivered limited, unconfirmed, couldnt publish, delivery receipt"
+---
+
+## The seven delivery statuses
+
+Every account a post goes to gets one of these statuses on its receipt. The same words appear in the app, in notifications and emails, and in what your assistant tells you.
+
+| Status | Meaning |
+| --- | --- |
+| **Verified live** | We checked the platform after sending and found this post there. |
+| **Delivered (limited)** | The platform accepted this post. See the receipt for what A1 Lane could and couldn't confirm. It is always followed by the one reason that applies. |
+| **Couldn't publish** | Nothing was published to this account. |
+| **Unconfirmed** | The platform didn't confirm whether this post published. It may be live. Check the platform before sending again. |
+| **Reported published** | Reported by a person; not checked with the platform. |
+| **Needs finishing in [platform]** | A1 Lane sent this to the platform. A person finishes posting it in the platform's app. It isn't public yet. |
+| **Sending or checking** | A1 Lane is still sending this post or checking its result. |
+
+Examples of the one reason a **Delivered (limited)** result carries:
+
+- Sent: Telegram confirmed the send. A1 Lane can't check the post on Telegram afterwards.
+- LinkedIn posts are delivered. LinkedIn accepts the post and returns its ID; the receipt records that response and doesn't claim the live post was checked.
+
+<Note>
+**Visibility is shown separately.** Verified live means the post was found on the platform with the visibility shown on the receipt (Public, Private, Unlisted or the platform's own word). It does not mean public.
+</Note>
+
+**A missing reply alone does not prove failure.** If the receipt is Unconfirmed, check the platform before trying again. Per platform: [How each platform confirms your post](/receipts-by-platform). See also [Why a post can say it published when it didn't](/unconfirmed).
+
+```mermaid
+stateDiagram-v2
+    state "pending / deferred" as queued
+    state "Sending or checking (in_progress)" as sending
+    state "Verified live" as verified
+    state "Delivered (limited)" as limited
+    state "Needs finishing in platform" as handoff
+    state "Couldn't publish (retryable)" as failed
+    state "Unconfirmed" as unconfirmed
+
+    [*] --> queued
+    queued --> sending : Ready to send
+    sending --> verified : Read-back confirms post
+    sending --> limited : Accepted without read-back
+    sending --> handoff : Sent to platform inbox
+    handoff --> verified : Read-back confirms finish
+    sending --> failed : Provably not published
+    failed --> queued : Retry
+    sending --> unconfirmed : Answer missing or lost
+    unconfirmed --> verified : Resolution probe finds post
+    unconfirmed --> failed : Resolution probe confirms absent
+```
+
+## Technical details
+
+A destination is **published** only when the platform confirms it on read-back, with two labelled exceptions, each shown as Delivered (limited): Telegram has no read-back, so a Telegram destination is published on Telegram's own send response (`evidence_kind = send_response`), and a lost Telegram response stays `uncertain` until a workspace owner or admin forces a retry or marks it resolved; and LinkedIn delivers the post and returns its ID, but doesn't let us read it back, so its receipts record that response and don't claim the live post was checked.
+
+Otherwise a destination is one of:
+
+- `pending`
+- `deferred` (rate limit; see [Posting limits by platform](/rate-limits))
+- `in_progress`
+- `published_limited` (on the platform but not publicly visible, for example self-only before a platform audit or creator-only on trial access; never counted as live)
+- `awaiting_human_finish` (inbox routes; not done until the read-back confirms the human finished)
+- `failed` (provably nothing published; retryable)
+- `uncertain` (a request may have landed)
+- `blocked` (the platform needs an in-app action)
+- `held_same_asset`
+- `cancelled`
+
+Key delivery guarantees:
+
+- **Receipts** are an append-only checkpoint log per destination; a restart resumes the stage, not the post.
+- **Unconfirmed is never retried automatically.** A resolution probe (read-back search) runs on a backoff; it either finds the post live or unlocks a normal retry. A forced retry requires an explicit acknowledgement that a duplicate is possible.
+- **Automatic retries** apply only to provable pre-send failures, bounded to three attempts with backoff.
+- **Flags** record degradations on the receipt (disclosure not settable on a route, playlist add failed, first comment failed, link not shortened, thread part failed) and surface in the attention feed.
+- **Handoff packs** give the human finishing an inbox-route post the caption and every toggle to set, phone-sized.
+- **Engagement** (views, likes, comments, shares) is the platform's number, pulled after publish and never part of the delivery status. See [Which post statistics are available](/engagement) for what each platform exposes.
+- **Notifications:** failures, uncertain outcomes, handoffs, parked posts and approvals can email you or call a signed webhook, so a closed assistant conversation never silences a failed post.

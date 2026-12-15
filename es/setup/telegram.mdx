@@ -1,0 +1,64 @@
+---
+title: "Cómo conectar Telegram"
+sidebarTitle: "Telegram"
+description: "Conecta un canal o grupo de Telegram a A1 Lane usando un token de bot de BotFather, envía texto, fotos, videos y álbumes, y entiende los recibos Delivered (limited)."
+keywords: "telegram, conectar telegram, botfather, bot canal telegram, a1 lane"
+---
+
+<Note>
+**Disponible ahora.**
+</Note>
+
+## Antes de empezar
+
+Telegram publica a través de un bot que creas tú mismo. Abre @BotFather en Telegram, crea un bot y copia su token de bot.
+
+Luego haz que el bot sea administrador donde vaya a publicar, con permiso para publicar mensajes. Para un grupo, añade el bot al grupo.
+
+<Steps>
+  <Step title="Paso 1">
+    Crea un bot con @BotFather; hazlo administrador del canal.
+  </Step>
+  <Step title="Paso 2">
+    Pulsa **Connect** en Telegram dentro de **Connections**.
+  </Step>
+  <Step title="Paso 3">
+    Pega el token y el @username del canal. Comprobamos y luego conectamos.
+  </Step>
+</Steps>
+
+## Qué pedimos
+
+Un token de bot. El bot publica solo donde lo hiciste administrador. Lo guardamos cifrado.
+
+- **Un token de bot:** permite que el bot publique como sí mismo. El bot publica solo donde lo hiciste administrador. Guardamos el token cifrado, y cualquiera que lo tenga controla el bot, así que mantenlo en privado.
+
+## Después de conectar
+
+Pega el token del bot y el @username o el ID numérico donde publica. A1 Lane los comprueba y luego conecta. Las publicaciones salen allí desde tu bot. El primer comentario sale como respuesta al mensaje publicado.
+
+Telegram no nos da ninguna forma de consultar un mensaje después. El recibo se registra a partir de la respuesta de Telegram al envío y nunca se marca como verificado.
+
+## Si algo sale mal
+
+<AccordionGroup>
+  <Accordion title="Un envío falla">
+    Asegúrate de que el bot siga siendo administrador allí, con permiso para publicar mensajes.
+  </Accordion>
+  <Accordion title="Se perdió la respuesta de Telegram a un envío">
+    La publicación queda en estado incierto. Nunca se reintenta por sí sola, así que un propietario o administrador del espacio de trabajo decide: reintentar o marcarla como resuelta.
+  </Accordion>
+  <Accordion title="Un video llega como archivo">
+    Telegram reproduce MP4 en línea. Otros formatos se envían como archivo, y el recibo lo indica.
+  </Accordion>
+</AccordionGroup>
+
+## Preguntas frecuentes
+
+### ¿Qué pego como dirección?
+
+Usa el @username público si existe uno. De lo contrario, usa el ID numérico.
+
+## Relacionado
+
+[Telegram en A1 Lane](https://a1lane.ai/channels/telegram) · [Límites de Telegram](https://a1lane.ai/limits/telegram) · [Todas las guías de configuración](/es/setup) · [Cómo confirma Telegram las publicaciones](/es/receipts-by-platform) · [Matriz de capacidades por plataforma](/es/platform-matrix)

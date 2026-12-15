@@ -1,0 +1,98 @@
+---
+title: "Switching from another tool"
+sidebarTitle: "Switching from another tool"
+description: "Imports from another scheduler's export or a CSV: preview first, every row accounted for. A manual checklist where there is no export."
+keywords: "migrate scheduler, csv import, buffer export, later migration, hootsuite, postiz, a1 lane"
+---
+
+Bring your scheduled posts from another tool. Every import previews first.
+
+Imports run from the workspace's **Import posts** page. The file's type is recognised from its header; the A1 Lane template is on the Import posts page, and the full import rules are below.
+
+## What happens to each row
+
+```mermaid
+flowchart TD
+  U["Upload CSV (up to 5 MB, 2,000 rows) or Buffer ZIP"] --> P["Preview and validate (timezone, @handle mapping, https media)"]
+  P --> R1["Scheduled (future time + mapped account)"]
+  P --> R2["Draft (past or missing time)"]
+  P --> R3["Parked (ambiguous DST)"]
+  P --> R4["Rejected (downloadable CSV)"]
+  P --> R5["Already imported (no-op)"]
+  R1 --> C["Commit"]
+  R2 --> C
+  R3 -->|"After you pick"| C
+```
+
+- **Scheduled**: only with a readable future time and a matching connected account.
+- **Draft**: times in the past become drafts labelled "was due …" and never publish at import; a missing or unreadable time also makes the row a draft, saying why.
+- **Parked for your decision**: a time that a daylight-saving change makes ambiguous waits for you to pick.
+- **Rejected**: with the reason and a downloadable CSV of those rows.
+- **Already imported**: re-importing the same file changes nothing.
+
+<Note>
+**Import provenance notice:** Every imported post's receipt records that content and schedule were copied from your source export on the import date, and that A1 Lane has NOT verified these posts with the platforms; delivery verification happens at publish time, as with any post.
+</Note>
+
+For developers: `POST /api/v1/workspaces/{ws}/imports/preview` then `POST /api/v1/workspaces/{ws}/imports/{id}/commit`.
+
+## Import rules: how each file is read
+
+**Formats the Import posts page names:** a CSV file in the A1 Lane template, recognised from its header; and Buffer's published-posts export, which is history, not a queue: choose it by name; every row becomes a draft.
+
+- **Times:** a time without a UTC offset is read in the timezone chosen for the import (by default your own timezone, from your account's display settings) and the report says which; with no timezone chosen, that row becomes a draft. A time that is missing, unreadable or already past also makes the row a draft, with the reason on the report. Nothing publishes at import time.
+- **Scheduled only when safe:** a row is imported scheduled only with a readable future time *and* a destination that matches a connected account; otherwise it is a draft or waits for you.
+- **Destinations:** an exact `@handle` or account id matches. Any other destination name waits on the preview until you map it to a connected account; we never guess. Confirmed mappings are remembered, and a row you leave unmapped is not imported.
+- **Media:** a public https link is fetched once at preview; a dead link refuses the row naming the cause. A media reference that is not a link (a file name, say) cannot be imported; the post text is imported as a draft so you can attach the file.
+- **Limits:** 5 MB and 2,000 rows per file. Rows past 2,000 are refused as one group on the report and can be downloaded and imported as a second file.
+- **Every row is accounted for:** the report gives each row one outcome: imported scheduled, imported as draft, not imported (needs your decision), refused with its reason, or already imported. Imported posts go through the same checks as a post you compose.
+
+## The A1 Lane CSV template: full column guide
+
+| Column | Required | What it holds |
+| --- | --- | --- |
+| `caption` | required | The post text. A row without text (and without media) is refused. |
+| `destinations` | optional | Where it posts: a connected `@handle` or account id, several separated by `\|`. Any other name is mapped by you in the preview, never guessed. |
+| `scheduled_at` | optional | When it posts: `YYYY-MM-DD HH:MM`, or ISO 8601 with an offset (`2027-02-01T09:00:00+01:00`). Without an offset it is read in the timezone chosen for this import; with none chosen, the row is imported as a draft. |
+| `media_url` | optional | A public https link to one image or video; A1 Lane fetches it once at preview. Several links make the row a draft listing them. |
+| `media_id` | optional | An A1 Lane media-library id, instead of `media_url`. |
+| `first_comment` | optional | A first comment, where the platform supports it. |
+| `labels` | optional | `key=value` pairs separated by `;` (kept on the post, never published). |
+| `source_id` | optional | Your old tool's post id; makes re-importing the same file a no-op. |
+
+## Hootsuite
+
+Not listed yet: we have not tested the importer against a real Hootsuite export. Copy your posts into the A1 Lane CSV template meanwhile.
+
+## Buffer
+
+Buffer has **no export of its queue**, so there is no one-click Buffer migration. Copy each queued post from Buffer's Publish tab into the A1 Lane CSV template and import it. Buffer's published-posts export (its Insights download: a ZIP of `posts.csv`, `summary.csv` and `timeseries.csv`) can be imported with source "Buffer (published posts export)": add the ZIP as it is, or `posts.csv` on its own. Every row becomes a draft marked "caption may be incomplete; verify before scheduling".
+
+## Later
+
+Later offers no export of scheduled posts, so there is no Later importer; use this manual checklist:
+
+<Steps>
+  <Step title="Download media from Later">
+    In Later, open the Media Library and download the photos and videos your scheduled posts use.
+  </Step>
+  <Step title="Copy posts into the A1 Lane CSV template">
+    Open Later's Calendar and copy each post's caption and date/time into the A1 Lane CSV template (columns: `caption`, `destinations`, `scheduled_at`, `media_url`). Use your connected `@handle` in `destinations`.
+  </Step>
+  <Step title="Reference your media files">
+    Put each file at a public https link, or upload it to the A1 Lane library and use its `media_id`.
+  </Step>
+  <Step title="Preview and commit">
+    Import the CSV in A1 Lane with source "CSV", declare the timezone your Later calendar uses, preview, and commit. Past times become drafts; nothing publishes until it validates.
+  </Step>
+</Steps>
+
+## Metricool and Postiz
+
+Not available yet: we have not verified their export formats. Use the CSV template meanwhile; A1 Lane does not claim an importer it has not tested.
+
+## Related
+
+- Connect destination accounts before importing: [Platform setup guides](/setup)
+- Compose features (threads, first comments, UTM tags): [Compose](/composer)
+- Fix drafted, parked or rejected import rows: [Troubleshooting and recovery](/troubleshooting)

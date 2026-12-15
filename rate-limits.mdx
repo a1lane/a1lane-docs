@@ -1,0 +1,36 @@
+---
+title: "Posting limits by platform"
+sidebarTitle: "Posting limits by platform"
+description: "Per connectable platform: the rate and size limits A1 Lane works within, and what happens when a platform's allowance is spent."
+keywords: "social media rate limits, youtube daily upload limit, instagram 100 posts, threads 250, bluesky points, mastodon limits"
+---
+
+## Short answer
+
+Every platform sets its own limits on how much and how fast a connected app can post. This page lists, for each platform you can connect today, the limit A1 Lane works within, in the same words the product uses. When a platform's allowance is spent, the post waits as `deferred` instead of failing; the table says where A1 Lane reads or tracks the allowance itself.
+
+## Limits by platform
+
+| Platform | Limits |
+| --- | --- |
+| [YouTube](/setup/youtube) | YouTube sets a daily upload limit; A1 Lane tracks it and waits instead of failing. |
+| [Instagram](/setup/instagram) | 100 API-published posts per 24 hours per account; A1 Lane reads the live count and waits. |
+| [Facebook Pages](/setup/facebook) | About 30 Reels per 24 hours per Page. |
+| [X](/setup/x) | Per-app and per-user rate limits; A1 Lane waits when X asks it to slow down. |
+| [LinkedIn](/setup/linkedin) | LinkedIn's per-member daily posting limits apply. |
+| [Pinterest](/setup/pinterest) | Standard access: 100 writes per minute per user. Trial access is read-only: it allows no Pin or board writes. A1 Lane spaces Pins one minute apart per account by default. |
+| [Threads](/setup/threads) | 250 API-published posts and 1,000 replies per profile per rolling 24 hours; A1 Lane reads the live quota before publishing. |
+| [Bluesky](/setup/bluesky) | 5,000 write points per hour and 35,000 per day per account (a post is 3 points); video uploads have daily count/byte allowances read before upload. |
+| [Mastodon](/setup/mastodon) | 300 requests per 5 minutes per account and 30 media uploads per 30 minutes; character and media limits come from the instance itself and are enforced before sending. |
+| [Discord](/setup/discord) | 2,000 characters per message; 20 MiB per file (the default; a boosted server may allow more, but a webhook cannot read that, so larger files are refused before sending); A1 Lane paces posts per webhook and honours Discord's `retry_after`. |
+| [Telegram](/setup/telegram) | 4,096 characters for text, 1,024 for a caption on media; 50 MB per video or file, 10 MB per photo; about 20 messages per minute in a group, and Telegram's `retry_after` is honoured. |
+
+Also in the lineup: [TikTok](/setup/tiktok) ([TikTok on a1lane.ai](https://a1lane.ai/channels/tiktok)).
+
+## Related
+
+- Every platform's capabilities side by side: [Platform capability matrix](/platform-matrix)
+- What `deferred` means: [What your delivery status means](/delivery)
+- Plans and limits: [Plans and billing](/billing)
+
+*Written against A1 Lane on 2026-12-11.*

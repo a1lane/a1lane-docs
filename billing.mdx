@@ -1,0 +1,104 @@
+---
+title: "Plans and billing"
+sidebarTitle: "Plans and billing"
+description: "Trial, plans, limits, Stripe, grace and retention: what each plan includes, how the 30-day no-card trial works, and what happens if a payment fails."
+keywords: "a1 lane pricing, free plan, 30 day trial, solo team pro agency, stripe billing, grace period"
+---
+
+One subscription for your whole account, with every workspace on the account included. Every plan includes the API, CLI and MCP server. New accounts get a 30-day free trial with no card required; nothing is charged unless a plan is chosen.
+
+## Plans at a glance
+
+| Plan | Monthly | Annual (21% off) | Workspaces | Connected accounts | People | Media storage | Queued posts | History | SSO (OIDC/SAML) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Free** | $0 | $0 | 1 | 3 | 1 | 2 GB | 50 | 30 days | No |
+| **Solo** | $12/mo | $114/yr ($9.50/mo) | Unlimited | 12 | 3 | 10 GB | 200 | 90 days | No |
+| **Team** | $24/mo | $228/yr ($19/mo) | Unlimited | 20 | Unlimited | 25 GB | 500 | 180 days | No |
+| **Pro** | $44/mo | $418/yr ($34.83/mo) | Unlimited | 30 | Unlimited | 50 GB | 1,000 | 365 days | Yes |
+| **Agency** | $89/mo | $845/yr ($70.42/mo) | Unlimited | 100 | Unlimited | 100 GB | Unlimited | 365 days | Yes |
+
+Connected accounts, people and media storage pool across your whole billing account; queued posts count per workspace. See [How workspaces and billing work](/workspaces).
+
+## Plan details
+
+### Free
+
+3 accounts, $0 forever: every post still gets a receipt. No card, nothing charged. Every account lands here when its trial ends unless it chooses a paid plan.
+
+### Solo
+
+Up to 12 accounts, every post with a receipt. $12/month total, or $114/year billed annually ($9.50/month, 21% off). Unlimited workspaces, 3 people, 10 GB storage, 200 queued posts, 90 days of history.
+
+### Team
+
+A small brand team, every account accounted for. $24/month total, or $228/year billed annually ($19/month, 21% off). Unlimited workspaces, 20 connected accounts, unlimited people, 25 GB storage, 500 queued posts, 180 days of history.
+
+### Pro
+
+Up to 30 accounts, every one accounted for. $44/month total, or $418/year billed annually ($34.83/month, 21% off). Unlimited workspaces, unlimited people, 50 GB storage, 1,000 queued posts, 365 days of history, plus Single sign-on (SSO) with your company's identity provider (OIDC and SAML).
+
+### Agency
+
+Up to 100 accounts across every workspace you run. $89/month total, or $845/year billed annually ($70.42/month, 21% off). Unlimited workspaces, unlimited people, 100 GB storage, unlimited queued posts, 365 days of history, plus Single sign-on (SSO) with your company's identity provider (OIDC and SAML).
+
+## Every plan includes
+
+- 12 platforms, plus 5 community connectors: YouTube, Instagram, TikTok, Facebook Pages, X, LinkedIn, Pinterest, Threads, Bluesky, Mastodon, Discord, Telegram
+- Read-back verified delivery where we can check the post. Telegram and LinkedIn receipts say Delivered (limited): Telegram has no read-back (a Telegram post rests on the send response); uncertain is a state, never a silent failure.
+- Delivery receipts on every destination
+- Approval workflow (draft → pending approval → approved → scheduled)
+- No-login client review links with the receipt attached
+- REST API with workspace-scoped tokens
+- MCP server for assistants (draft-first)
+- Command-line interface
+- Email support: first response within 3 business days, the same on every plan
+
+A1 Lane schedules posts and video to YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram today. LinkedIn personal profiles connect today; posts to LinkedIn are delivered, and their receipts say Delivered (limited). TikTok is part of that same lineup, scheduled from the same place, with the same delivery receipt on every post.
+
+<Note>
+Tax is calculated at checkout. Checkout asks for your full billing address to calculate it.
+</Note>
+
+```mermaid
+stateDiagram-v2
+    state "Sign up (no card, clock paused)" as signup
+    state "First account connected (30-day trial)" as trial
+    state "Paid plan (Solo, Team, Pro, Agency)" as paid
+    state "Free ($0, 3 accounts)" as free
+    state "7-day grace period (publishing continues)" as grace
+    state "Publishing paused" as paused
+
+    [*] --> signup
+    signup --> trial : Connect first account
+    trial --> paid : Choose a paid plan
+    trial --> free : Trial ends (no card charged)
+    free --> paid : Choose a paid plan anytime
+    paid --> free : Cancel (active until period end)
+    paid --> grace : Payment fails (Stripe retries)
+    grace --> paid : Payment succeeds
+    grace --> paused : Still unpaid after 7 days
+    paused --> paid : Payment succeeds
+    paused --> free : Retries exhausted (3 accounts keep posting)
+```
+
+## Billing FAQ
+
+### What happens when the trial ends?
+
+The account moves to Free (up to 3 connected accounts, $0, no card) unless you choose a plan. Nothing is charged, and your accounts, posts, receipts and export stay. Choose a paid plan any time for more.
+
+### How do I pay?
+
+Through Stripe Checkout; cards are handled by Stripe and never touch A1 Lane. Tax is calculated at checkout. Checkout asks for your full billing address to calculate it. Manage or cancel in the Stripe customer portal from your workspace's Billing page.
+
+### What if a payment fails?
+
+Stripe retries automatically. Publishing continues for a 7-day grace period with a banner; after that it pauses until the payment succeeds. If Stripe's retries run out, the subscription ends and the account drops to Free: the workspace keeps its 3 Free accounts posting.
+
+### What if I cancel?
+
+Your plan stays active until the end of the paid period. Cancelling a paid plan drops the account to Free: the workspace keeps its 3 Free accounts posting, and nothing pauses; your accounts, posts, receipts and export stay available while you decide.
+
+### Do I pay for each workspace?
+
+No. One subscription covers your account: every workspace you own is included and runs on the account's plan. Connected accounts and team members are counted across the whole account, so a workspace with no connected accounts costs the plan nothing. See [How workspaces and billing work](/workspaces).

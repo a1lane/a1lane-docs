@@ -1,0 +1,34 @@
+---
+title: "get_receipt"
+description: "Obtén el recibo de entrega de una publicación."
+---
+
+Grupo: **Verificar y recuperar**. Consulta el recibo; resuelve lo que no llegó a publicarse; entrega el último paso a una persona.
+
+## Qué hace
+
+Úsala cuando el usuario pregunte si una publicación salió publicada, dónde está en vivo, cuál es su enlace, qué ocurrió con ella o cómo terminarla en la app de una plataforma. view receipt (predeterminada): el recibo de entrega completo de una publicación: el estado de cada destino, el ID de publicación y la URL en la plataforma, las marcas y cada punto de control registrado; un destino solo cuenta como en vivo cuando su estado es published. view verification: para una publicación, o (sin post_id) entre las publicaciones que se están enviando ahora y las finalizadas más recientemente, qué destinos están verificados en vivo mediante lectura de vuelta desde la plataforma, pendientes, esperando a que el usuario los termine en la app o en estado uncertain. view finish_in_app: para una publicación, los pasos de finalización de cada destino que espera a que el usuario la complete en la app de la plataforma, con el texto y los ajustes exactos. No modifica nada. Para visualizaciones y me gusta usa get_analytics.
+
+Annotations: readOnly, idempotent.
+
+## Entradas
+
+| Nombre | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `view` | string | opcional | receipt (predeterminada), verification (comprobación por lectura de vuelta) o finish_in_app (pasos para terminar en la app de la plataforma). |
+| `post_id` | string | opcional | ID de publicación (post_…) de save_draft, list_posts o un recibo. Obligatorio para las vistas receipt y finish_in_app. |
+| `limit` | integer | opcional | Para view verification sin post_id: cuántas publicaciones, de 1 a 200. |
+
+## Qué devuelve
+
+- view receipt (predeterminada): el recibo de entrega completo de una publicación: el estado de cada destino, el ID de publicación y la URL en la plataforma, las marcas y cada punto de control registrado; un destino solo cuenta como en vivo cuando su estado es published.
+- view verification: para una publicación, o (sin post_id) entre las publicaciones que se están enviando ahora y las finalizadas más recientemente, qué destinos están verificados en vivo mediante lectura de vuelta desde la plataforma, pendientes, esperando a que el usuario los termine en la app o en estado uncertain.
+- view finish_in_app: para una publicación, los pasos de finalización de cada destino que espera a que el usuario la complete en la app de la plataforma, con el texto y los ajustes exactos.
+
+## Argumentos de ejemplo
+
+```json
+{"view": "receipt"}
+```
+
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.
