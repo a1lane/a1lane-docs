@@ -1,0 +1,56 @@
+---
+title: "How to connect Discord to A1 Lane"
+sidebarTitle: "Discord"
+description: "Connect a Discord channel to A1 Lane with a webhook URL in three steps, post with mentions disabled, and verify messages via read-back."
+keywords: "discord, connect discord, discord webhook, discord scheduling, a1 lane"
+---
+
+**Available now.**
+
+## Before you start
+
+Discord connects through a webhook. Each webhook posts to the one place in your server it was made for.
+
+In Discord open Server Settings, then Integrations, then Webhooks, then New Webhook. Choose where it posts and copy the webhook URL.
+
+1. Create a webhook in Discord (Server Settings → Integrations → Webhooks); copy its URL.
+2. Press Connect on Discord in Connections.
+3. Paste the URL. We check, then connect.
+
+## What we ask for
+
+A webhook URL for one channel. It can post there and nothing else. We store it encrypted.
+
+**A webhook URL**
+It can post where it was made to post and nothing else, so A1 Lane gets no wider access to your server.
+
+## After you connect
+
+Paste the URL and A1 Lane checks it, then connects. Every post goes where the webhook was made to post. Add a thread id if you want posts in a thread.
+
+Mentions are switched off, so a scheduled post never pings @everyone. Discord confirms the message was saved, and we read it back through the same webhook. Videos play inline.
+
+## If something goes wrong
+
+**Posts stopped after you deleted the webhook.**
+Make a new webhook in the same place and connect it again.
+
+**A file is refused.**
+Files above the size A1 Lane allows are refused before sending. Export a smaller file.
+
+**You pasted the URL somewhere public.**
+Treat it as a leak. Delete that webhook in Discord and make a new one, because anyone holding the URL can post with it.
+
+## Frequently asked questions
+
+### Do I need to add a bot to my server?
+
+No. A webhook is enough and there is nothing to review or approve.
+
+### Can I post to more than one place in my server?
+
+Each webhook posts to one place, so make and connect one webhook for each.
+
+## Related
+
+[Discord on A1 Lane](https://a1lane.ai/channels/discord) · [Discord limits](https://a1lane.ai/limits/discord) · [Every setup guide](/setup) · [How Discord confirms posts](/receipts-by-platform) · [Platform capability matrix](/platform-matrix)

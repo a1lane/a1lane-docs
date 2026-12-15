@@ -1,0 +1,65 @@
+---
+title: "How to connect Mastodon to A1 Lane"
+sidebarTitle: "Mastodon"
+description: "Connect any Mastodon server to A1 Lane by handle with no developer app required, enforce instance limits, and verify statuses on your server."
+keywords: "mastodon, connect mastodon, fediverse, mastodon scheduling, a1 lane"
+---
+
+**Available now.**
+
+## Before you start
+
+Mastodon is a network of servers, so connect with the server your account lives on. Enter your handle, like @you@your.server, or just the server.
+
+You need nothing else. There is no app to create and no key to copy.
+
+1. Press Connect on Mastodon in Connections.
+2. Enter your handle, like @you@your.server.
+3. Your server asks you to approve A1 Lane. Approve it and you're connected.
+
+## What we ask for
+
+Permission to see your account and posts, and to post and upload media.
+
+**See your account**
+To show which account is connected.
+
+**See your posts**
+So we can check your server and find your post after it goes out.
+
+**Post statuses**
+To publish what you schedule.
+
+**Upload media**
+To attach images and video.
+
+## After you connect
+
+Your own server asks you to approve A1 Lane, and the first time anyone on that server connects, A1 Lane registers itself there and reuses it afterwards. Posts go to your account on that server.
+
+Each post is sent once, and we look it up on your server by its id. The receipt links to the post. Character and media limits come from your server and are checked before sending.
+
+## If something goes wrong
+
+**Your server does not allow apps to register.**
+Use the advanced route. In Mastodon open Preferences, then Development, then New application. Give it the read and write access named on the guide, and paste the access key it gives you with your server address.
+
+**A post is refused for length or media.**
+Your server sets those rules. Shorten the text or change the file and retry.
+
+**The server refuses the credential.**
+Reconnect Mastodon and approve again.
+
+## Frequently asked questions
+
+### Which Mastodon server can I use?
+
+Any server that lets apps connect. You do not have to pick one of ours.
+
+### Does A1 Lane see my private messages?
+
+We do not ask for that. The permissions are your account, your posts, posting and media.
+
+## Related
+
+[Mastodon on A1 Lane](https://a1lane.ai/channels/mastodon) · [Mastodon limits](https://a1lane.ai/limits/mastodon) · [Every setup guide](/setup) · [How Mastodon confirms posts](/receipts-by-platform) · [Platform capability matrix](/platform-matrix)

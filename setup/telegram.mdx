@@ -1,0 +1,52 @@
+---
+title: "How to connect Telegram to A1 Lane"
+sidebarTitle: "Telegram"
+description: "Connect a Telegram channel or group to A1 Lane using a BotFather bot token, send text, photos, videos and albums, and understand Delivered (limited) receipts."
+keywords: "telegram, connect telegram, botfather, telegram channel bot, a1 lane"
+---
+
+**Available now.**
+
+## Before you start
+
+Telegram posts through a bot you make yourself. Open @BotFather in Telegram, create a bot and copy its bot token.
+
+Then make the bot an administrator where it will post, with the right to post messages. For a group, add the bot to the group.
+
+1. Create a bot with @BotFather; make it a channel admin.
+2. Press Connect on Telegram in Connections.
+3. Paste the token and channel @username. We check, then connect.
+
+## What we ask for
+
+A bot token. The bot posts only where you made it an admin. We store it encrypted.
+
+**A bot token**
+It lets the bot post as itself. The bot posts only where you made it an administrator. We store the token encrypted, and anyone holding it controls the bot, so keep it private.
+
+## After you connect
+
+Paste the bot token and the @username or numeric id it posts to. A1 Lane checks them, then connects. Posts go there from your bot. A first comment goes out as a reply to the published message.
+
+Telegram gives us no way to look a message up afterwards. The receipt is recorded from Telegram's answer to the send and is never called verified.
+
+## If something goes wrong
+
+**A send fails.**
+Make sure the bot is still an administrator there, with the right to post messages.
+
+**Telegram's answer to a send was lost.**
+The post stays uncertain. It is never retried on its own, so a workspace owner or admin decides: retry, or mark it resolved.
+
+**A video arrives as a file.**
+Telegram plays MP4 inline. Other formats are sent as a file, and the receipt says so.
+
+## Frequently asked questions
+
+### What do I paste as the address?
+
+Use the public @username if there is one. Otherwise use the numeric id.
+
+## Related
+
+[Telegram on A1 Lane](https://a1lane.ai/channels/telegram) · [Telegram limits](https://a1lane.ai/limits/telegram) · [Every setup guide](/setup) · [How Telegram confirms posts](/receipts-by-platform) · [Platform capability matrix](/platform-matrix)
