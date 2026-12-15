@@ -1,0 +1,79 @@
+---
+title: "Qué estadísticas de publicaciones están disponibles"
+sidebarTitle: "Estadísticas de publicaciones"
+description: "Qué cifras comparte cada plataforma, cuáles requieren un permiso adicional y qué tan recientes son."
+keywords: "estadísticas publicaciones, analíticas redes sociales, vistas me gusta comentarios compartidos, frecuencia métricas, a1 lane"
+---
+
+Las cifras que comparte cada plataforma para las publicaciones que publicas aquí: 12 plataformas, además de 5 conectores comunitarios.
+
+Valores de estado en la tabla siguiente:
+
+- `disponible`
+- `requiere un permiso adicional`
+- `-` significa que la plataforma no expone ese número.
+
+## Métricas por plataforma
+
+| Plataforma | Vistas | Me gusta | Comentarios | Compartidos | Extras |
+| --- | --- | --- | --- | --- | --- |
+| Bluesky | - | disponible | disponible | disponible | quotes |
+| DEV (unofficial) | disponible | disponible | disponible | - | - |
+| Discord | - | - | - | - | - |
+| Facebook Pages | requiere un permiso adicional | disponible | disponible | disponible | - |
+| Instagram | requiere un permiso adicional | disponible | disponible | requiere un permiso adicional | - |
+| LinkedIn | requiere un permiso adicional | requiere un permiso adicional | requiere un permiso adicional | requiere un permiso adicional | - |
+| Mastodon | - | disponible | disponible | disponible | - |
+| Pinterest | disponible | - | - | - | saves, pin_clicks, outbound_clicks |
+| Pixelfed | - | - | - | - | - |
+| Slack | - | - | - | - | - |
+| Telegram | - | - | - | - | - |
+| Threads | requiere un permiso adicional | requiere un permiso adicional | requiere un permiso adicional | requiere un permiso adicional | - |
+| TikTok | disponible | disponible | disponible | disponible | TikTok forma parte del mismo catálogo, se programa desde el mismo lugar y recibe el mismo recibo de entrega en cada publicación. |
+| Tumblr | - | - | - | - | - |
+| WordPress | - | - | - | - | - |
+| X | disponible | disponible | disponible | disponible | quotes, bookmarks (no se leen en este servicio por ahora) |
+| YouTube | disponible | disponible | disponible | requiere un permiso adicional | - |
+
+## Cuando falta una cifra
+
+Se muestra como "unavailable from the platform" (no disponible desde la plataforma) junto con el motivo. Nunca como cero. Los totales excluyen esas publicaciones e indican cuántas quedaron fuera.
+
+## Qué tan recientes son las cifras
+
+Se leen 8 veces después de publicar: a las 6 horas y luego en los días 1, 3, 7, 14, 30, 60 y 90. Cada cifra muestra cuándo se leyó.
+
+### Cuándo se lee cada plataforma
+
+- **Según el calendario anterior:** Bluesky, DEV (unofficial), Facebook Pages, Instagram, Mastodon, Pinterest, TikTok, YouTube.
+- **Threads:** Según el calendario, una vez que la cuenta tiene el permiso de estadísticas (`threads_manage_insights`).
+- **X:** No se lee en este servicio por ahora.
+- **Nunca se lee:** Discord, LinkedIn, Pixelfed, Slack, Telegram, Tumblr, WordPress.
+
+| Plataforma | Cuándo se leen las cifras |
+| --- | --- |
+| Bluesky | en la cadencia |
+| DEV (unofficial) | en la cadencia |
+| Discord | ninguna: no se leen métricas en esta ruta |
+| Facebook Pages | en la cadencia |
+| Instagram | en la cadencia |
+| LinkedIn | ninguna: no se leen métricas en esta ruta |
+| Mastodon | en la cadencia |
+| Pinterest | en la cadencia |
+| Pixelfed | ninguna: no se leen métricas en esta ruta |
+| Slack | ninguna: no se leen métricas en esta ruta |
+| Telegram | ninguna: no se leen métricas en esta ruta |
+| Threads | en la cadencia, solo para conexiones cuya autorización registrada incluye `threads_manage_insights` |
+| TikTok | en la cadencia |
+| Tumblr | ninguna: no se leen métricas en esta ruta |
+| WordPress | ninguna: no se leen métricas en esta ruta |
+| X | desactivada: las cifras de X se leen solo donde este servicio tiene activadas las lecturas de X |
+| YouTube | en la cadencia |
+
+La publicación y las comprobaciones de entrega siempre tienen prioridad, por lo que una lectura puede ejecutarse más tarde que su franja.
+
+## Relacionado
+
+- Cómo el estado de entrega se mantiene separado de la interacción: [Qué significa tu estado de entrega](/es/delivery)
+- Consulta métricas de interacción mediante MCP: [`get_analytics`](/es/mcp/tools/get_analytics)
+- Capacidades y límites por plataforma: [Matriz de capacidades por plataforma](/es/platform-matrix)

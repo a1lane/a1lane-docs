@@ -1,0 +1,198 @@
+---
+title: "Cómo confirma cada plataforma tu publicación"
+sidebarTitle: "Recibos por plataforma"
+description: "Por plataforma: cómo A1 Lane confirma una publicación mediante lectura de vuelta, qué ocurre si falta la confirmación, un ejemplo paso a paso y las llamadas técnicas a la API."
+keywords: "cómo confirman publicaciones plataformas, youtube videos.list, instagram media_publish, bluesky getRecord, linkedin delivered limited"
+---
+
+## Respuesta corta
+
+A1 Lane registra lo que cada plataforma confirma después de enviar una publicación. Algunas plataformas nos permiten comprobar la publicación después; otras solo confirman el envío. El recibo muestra qué tipo de confirmación tenemos.
+
+## Qué puede decir un recibo
+
+| Estado | Significado |
+| --- | --- |
+| **Verified live** | Comprobamos la plataforma después de enviar y encontramos esta publicación allí. |
+| **Delivered (limited)** | La plataforma aceptó esta publicación. Consulta el recibo para ver qué pudo y qué no pudo confirmar A1 Lane. Siempre va seguido del motivo exacto que aplica. |
+| **Couldn't publish** | No se publicó nada en esta cuenta. |
+| **Unconfirmed** | La plataforma no confirmó si esta publicación se publicó. Puede estar en vivo. Comprueba la plataforma antes de enviar de nuevo. |
+
+Una respuesta ausente por sí sola no prueba un fallo. Si el recibo dice Unconfirmed, comprueba la plataforma antes de intentarlo de nuevo.
+
+- Los siete estados: [Qué significa tu estado de entrega](/es/delivery)
+- Resultados de pruebas con fecha por plataforma: [¿Podemos confirmar que tu publicación está en vivo?](/es/read-back-experiments)
+- Cómo se publica una publicación: [Cómo se publica una publicación, plataforma por plataforma](/es/how-publishing-works)
+- Cuando se pierde la respuesta: [Por qué una publicación puede decir que se publicó cuando no lo hizo](/es/unconfirmed)
+
+## YouTube
+
+### Cómo lo confirmamos
+
+A1 Lane comprueba el estado del video después de que YouTube termina de procesarlo y registra la visibilidad que informa YouTube. Una miniatura personalizada, cuando se configura, se confirma después del video y figura en el recibo; nunca puede hacer fallar la entrega.
+
+### Si falta la confirmación
+
+A1 Lane comprueba la subida existente y nunca inicia una segunda.
+
+### Ejemplo paso a paso
+
+Programas un video como Public. La subida termina y YouTube devuelve un ID de video: el recibo muestra la subida aceptada. El procesamiento concluye y la lectura informa `privacyStatus: public`: el recibo muestra **Verified live**, visibilidad solicitada Public, visibilidad observada Public. [Ver el registro de prueba de YouTube](https://a1lane.ai/features/receipts#post_bfc22a33b70baa7b).
+
+### Referencias técnicas
+
+Publicación: una subida reanudable mediante la YouTube Data API; la sesión de subida es el ancla y una sesión se completa como máximo una vez. Confirmación: `videos.list` sobre el nuevo ID de video, consultado periódicamente durante el procesamiento y luego leído para obtener su estado, incluido `privacyStatus`.
+
+## Instagram
+
+Puedes conectar tu cuenta de Instagram ([Configuración de Instagram](/es/setup/instagram)).
+
+### Cómo lo confirmamos
+
+A1 Lane lee la publicación de vuelta desde Instagram: espera hasta que Instagram informa la publicación como `PUBLISHED` y luego lee su dirección. Cuando Instagram devuelve la dirección de la publicación, el recibo muestra **Open on Instagram**. Abre la publicación en Instagram para que puedas verla allí.
+
+### Si falta la confirmación
+
+El recibo dice **Unconfirmed**, y A1 Lane comprueba el estado del contenedor multimedia que ya creó. Si el contenedor está terminado pero sigue sin publicarse tras una espera de estabilización, no salió nada y se permite un reintento normal.
+
+### Referencias técnicas
+
+Contenedor: `POST /{ig-user}/media` con `media_type=REELS`. Publicación: `POST /media_publish`. Lectura de vuelta: A1 Lane lee el `status_code` del contenedor hasta que Instagram informa `PUBLISHED`, y después lee el `permalink` del medio publicado. También lee `is_ai_generated` cuando se solicitó una etiqueta de IA y `media_audio_type` cuando se adjuntó audio, y en un carrusel cuenta los elementos que devuelve Instagram; el recibo marca la etiqueta de IA o el audio como confirmados solo cuando Instagram devuelve ese campo. Cuando la lectura de estado informa que la publicación está publicada, el recibo dice **Verified live**. Si Instagram rechaza la lectura de estado, el recibo dice **Unconfirmed** y la publicación no cuenta como entregada; si rechaza únicamente la lectura de dirección, el recibo sigue diciendo **Verified live**, solo que sin el enlace.
+
+## Facebook Pages
+
+Puedes conectar tu Página de Facebook ([Configuración de Facebook Pages](/es/setup/facebook)).
+
+### Cómo lo confirmamos
+
+A1 Lane lee la publicación de vuelta desde Facebook antes de darla por publicada: una publicación de foto, texto o enlace mediante su ID de publicación, y un video o Reel mediante el estado del video. El recibo registra el enlace de la publicación.
+
+### Si falta la confirmación
+
+El recibo dice **Unconfirmed**. Para un video o un Reel, A1 Lane comprueba el estado del video que ya subió y nunca vuelve a enviarlo. Para una publicación de foto o texto, A1 Lane busca en el muro de la Página el mismo mensaje en la misma ventana de tiempo.
+
+### Referencias técnicas
+
+Video: `POST /{page}/videos` (start, transfer, finish). Reel: `POST /{page}/video_reels`. Fotos y texto: una publicación en `/feed`.
+
+## X
+
+### Cómo lo confirmamos
+
+A1 Lane lee la publicación de vuelta desde X.
+
+### Si falta la confirmación
+
+El recibo dice **Unconfirmed**, y A1 Lane busca una publicación reciente coincidente en lugar de publicar de nuevo.
+
+### Referencias técnicas
+
+Publicación: subida de medios en fragmentos (`initialize` → `append` → `finalize`), y luego `POST /2/tweets`; el ID del medio se guarda para que un reintento nunca vuelva a subirlo. Confirmación: `GET /2/tweets/:id`. Respuesta perdida: un recorrido de tus publicaciones recientes buscando el mismo texto en la misma ventana de tiempo.
+
+## LinkedIn (perfiles personales)
+
+Puedes conectar un perfil personal ([Configuración de LinkedIn](/es/setup/linkedin)).
+
+### Cómo lo confirmamos
+
+Las publicaciones de LinkedIn se entregan. LinkedIn acepta la publicación y devuelve su ID; el recibo registra esa respuesta y no afirma que se haya comprobado la publicación en vivo. El recibo dice **Delivered (limited)**. Para comprobarla por ti mismo, elige **Open on LinkedIn** en el recibo. Abre la publicación en LinkedIn para que puedas verla allí.
+
+### Si falta la confirmación
+
+El recibo dice **Unconfirmed**. Que A1 Lane pueda buscar la publicación automáticamente depende de los permisos que conceda LinkedIn; de lo contrario, una persona la comprueba.
+
+### Referencias técnicas
+
+Publicación: subida de video por partes (las imágenes van por la Images API de LinkedIn) y luego `POST /rest/posts`; LinkedIn devuelve el URN de la publicación. Lectura de vuelta: `GET /rest/posts/{urn}` requiere `r_member_social`, un permiso que LinkedIn concede solo bajo aprobación y que A1 Lane no solicita; hasta entonces el recibo se apoya en la respuesta de creación. La llamada de creación no tiene clave de idempotencia.
+
+## Pinterest
+
+### Cómo lo confirmamos
+
+A1 Lane lee el Pin de vuelta desde Pinterest y registra lo que devuelve Pinterest, incluido el tablero en el que se publicó el Pin.
+
+### Si falta la confirmación
+
+El recibo dice **Unconfirmed**, y A1 Lane busca en tus Pines recientes el que acaba de enviar (mismo tablero, título y descripción, creado después de empezar el envío) en lugar de crearlo otra vez.
+
+### Referencias técnicas
+
+Publicación: `POST /v5/pins`; un Pin de video primero registra su medio (`POST /v5/media`), lo sube y espera a que Pinterest termine de procesarlo. Confirmación: `GET /v5/pins/{pin_id}`, leído hasta que Pinterest devuelve el Pin. Respuesta perdida: una búsqueda en tus Pines recientes (`GET /v5/pins`) por el mismo tablero, título y descripción. La llamada de creación no tiene clave de idempotencia.
+
+## Threads
+
+Puedes conectar un perfil de Threads ([Configuración de Threads](/es/setup/threads)).
+
+### Cómo lo confirmamos
+
+A1 Lane lee la publicación de vuelta desde Threads y registra su enlace. A1 Lane no puede eliminar una publicación de Threads; elimínala en Threads.
+
+### Si falta la confirmación
+
+El recibo dice **Unconfirmed**, y A1 Lane comprueba el estado del contenedor multimedia que ya creó. Si el contenedor sigue sin publicarse, no salió nada y se permite un reintento normal.
+
+### Referencias técnicas
+
+Contenedor: `POST /{user}/threads`. Publicación: `POST /{user}/threads_publish`. Confirmación: `GET /{media_id}` para obtener su `permalink`.
+
+## Bluesky
+
+### Cómo lo confirmamos
+
+A1 Lane comprueba el servidor de tu cuenta para buscar la publicación.
+
+### Si falta la confirmación
+
+A1 Lane comprueba si se creó el original: encontrado significa **Verified live**; no encontrado significa que no se creó.
+
+### Referencias técnicas
+
+Publicación: un registro creado en tu repositorio bajo una clave de registro que genera la propia A1 Lane, de modo que la misma publicación no puede crearse dos veces bajo dos claves. Confirmación: `com.atproto.repo.getRecord` sobre esa clave, desde el propio servidor de tu cuenta.
+
+## Mastodon
+
+### Cómo lo confirmamos
+
+A1 Lane comprueba tu servidor para buscar la publicación y registra la visibilidad que aplicó realmente tu servidor.
+
+### Si falta la confirmación
+
+El recibo dice **Unconfirmed** mientras A1 Lane busca, dando tiempo a tu servidor para actualizarse.
+
+### Referencias técnicas
+
+Publicación: `POST /api/v1/statuses` con un `Idempotency-Key`, que tu servidor respeta durante aproximadamente una hora. Confirmación: `GET /api/v1/statuses/:id`, incluida la `visibility` que aplicó tu servidor. Respuesta perdida: una búsqueda en tus estados recientes por sus IDs de medio o el mismo texto; la publicación se considera ausente solo tras un periodo de estabilización.
+
+## Discord
+
+### Cómo lo confirmamos
+
+A1 Lane lee el mensaje de vuelta desde Discord.
+
+### Si falta la confirmación
+
+Si falta la confirmación de Discord, el recibo dice **Unconfirmed**. A1 Lane comprueba automáticamente cinco veces durante las siguientes siete horas y media. Si Discord responde que el mensaje no está allí, el recibo cambia a **Couldn't publish** y puedes reintentar con seguridad. Si Discord no puede informarnos, el recibo permanece en **Unconfirmed** y A1 Lane nunca reenvía por sí sola: comprueba el canal y luego elige 'Check Discord now' o reintenta desde el recibo.
+
+### Referencias técnicas
+
+Publicación: Execute Webhook con `wait=true`, para que Discord confirme que el mensaje se guardó; las menciones están desactivadas para que una publicación programada nunca mencione a todos. Confirmación: Get Webhook Message a través del mismo webhook.
+
+## Telegram
+
+### Cómo lo confirmamos
+
+Telegram solo confirma el envío. La Bot API de Telegram no tiene forma de leer de vuelta una publicación de canal, por lo que el recibo registra la propia respuesta de envío de Telegram y dice **Delivered (limited)**.
+
+### Si falta la confirmación
+
+El recibo permanece en **Unconfirmed** hasta que un propietario o administrador del espacio de trabajo lo reintenta o lo marca como resuelto. Comprueba Telegram primero.
+
+### Referencias técnicas
+
+Publicación: `sendMessage`, `sendPhoto` o `sendVideo` a través de tu bot; un video que no sea MP4 sale como archivo mediante `sendDocument`, y un álbum de 2 a 10 elementos como una sola llamada `sendMediaGroup`.
+
+## También en el catálogo
+
+TikTok forma parte del mismo catálogo, se programa desde el mismo lugar y recibe el mismo recibo de entrega en cada publicación. Sus rutas se describen en cada [página de canales](https://a1lane.ai/channels) y en [Configuración de TikTok](/es/setup/tiktok).
+
+*Escrito según A1 Lane el 2026-12-11.*

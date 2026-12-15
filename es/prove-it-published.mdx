@@ -1,0 +1,86 @@
+---
+title: "Cómo probar que una publicación social realmente se publicó"
+sidebarTitle: "Probar que se publicó"
+description: "Por qué 'enviado', una respuesta exitosa de la API y un ID de publicación no son prueba, y qué prueba hoy el recibo de entrega de A1 Lane en cada plataforma."
+keywords: "probar publicación redes sociales, verificación por lectura de vuelta, recibo de entrega, comprobación de visibilidad, a1 lane"
+---
+
+## Respuesta corta
+
+Que un programador diga "enviado" solo prueba que salió una solicitud. Para probar que una publicación está en vivo, hay que preguntar después a la plataforma si la publicación existe y quién puede verla, y conservar esa respuesta. A1 Lane hace esto para cada destino: después de publicar, lee la publicación de vuelta desde la plataforma y registra lo que respondió la plataforma en un recibo de entrega. Cuando una plataforma no ofrece ninguna forma de leer una publicación de vuelta, el recibo dice **Delivered (limited)** e indica qué tiene en su lugar.
+
+## Tres cosas que parecen prueba pero no lo son
+
+1. **"Programada" o "enviada" en un programador.** Eso registra una intención, o que una solicitud salió. La plataforma todavía puede rechazar la publicación, retenerla para procesarla o publicarla con una visibilidad distinta.
+2. **Una respuesta exitosa de la API de la plataforma.** En muchas plataformas una llamada de creación exitosa significa "aceptada", no "visible". Las subidas de video en particular pasan por un procesamiento después de que la llamada responde.
+3. **Un ID de publicación.** Un ID prueba que la plataforma creó un registro. No prueba que el registro sea público: un video puede existir y ser privado.
+
+## Cómo es una prueba real
+
+| Pregunta | De dónde viene la respuesta |
+| --- | --- |
+| ¿Existe la publicación? | Una lectura de la publicación por su ID, después de publicar |
+| ¿Quién puede verla? | La visibilidad que informa la plataforma en esa lectura |
+| ¿Es la publicación que querías? | Lo que informa la plataforma, comparado con lo que se envió |
+| ¿Cuándo se comprobó esto? | La hora de la lectura, guardada con el registro |
+
+## Programa una publicación y prueba que llegó
+
+Una tarea, contada de tres maneras. Cada columna termina en el mismo estado: el destino queda **Verified live** solo después de que A1 Lane lee la publicación de vuelta desde la plataforma.
+
+| Paso | Aplicación web | Asistente | API |
+| --- | --- | --- | --- |
+| 1. Conecta una cuenta | Página **Connections** → elige una plataforma marcada como "Available now" y sigue sus pasos. | "¿Qué cuentas están conectadas?" → `list_accounts` | `POST /api/v1/workspaces/{ws}/accounts` |
+| 2. Redacta la publicación | **Compose** → texto, elige el destino → Save draft. | "Redacta una publicación: Un fin de semana al aire libre." → `save_draft` | `POST /api/v1/workspaces/{ws}/posts` con `mode: draft` |
+| 3. Prográmala | En el borrador → Schedule → Sáb 09:00. | "Prográmala para el sábado a las 9am." → `publish_post` | `PUT /api/v1/workspaces/{ws}/posts/{id}` con `scheduled_at` |
+| 4. Prueba que llegó | Página de la publicación → el recibo de cada destino. | "¿Se publicó?" → `get_receipt` con `view: verification` | `GET /api/v1/workspaces/{ws}/posts/{id}` → el estado de cada destino |
+
+### Las tres terminan aquí
+
+<Note>
+**Ejemplo.** El recibo al que llega cada columna anterior: una muestra almacenada, no una publicación comprobada.
+</Note>
+
+**Recibo de entrega (Ejemplo):** Un fin de semana al aire libre (Mastodon · @northcoast@mastodon.example)
+
+| Campo | Solicitado | Lo que volvió | |
+| --- | --- | --- | --- |
+| Programada | Sáb 09:00 PT | Sáb 09:01 PT | ✓ |
+| Visibilidad | Public | Public | ✓ |
+| Título | Un fin de semana al aire libre | Coincide | ✓ |
+
+La secuencia completa de llamadas con sus argumentos está en [Configuración de asistentes](/es/agents#una-publicacion-de-principio-a-fin); cada ruta y herramienta enlaza aquí desde el [resumen del servidor MCP](/es/mcp/overview).
+
+## Cuando la respuesta es "no podemos saberlo"
+
+A veces la solicitud de publicación sale y la respuesta nunca regresa. La publicación puede existir o no. A1 Lane marca esto como **Unconfirmed** y nunca lo reintenta automáticamente, porque un reintento podría publicar dos veces. En su lugar, un sondeo de resolución busca la publicación; si no puede decidirlo, lo hace una persona.
+
+## Por plataforma: qué puede probar hoy el recibo
+
+| Plataforma | Conectable hoy | Qué prueba el recibo |
+| --- | --- | --- |
+| YouTube | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Lectura de vuelta mediante `videos.list`. |
+| Instagram | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Se lee de vuelta el estado de publicación de cada entrada. |
+| Facebook Pages | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Cada publicación se lee de vuelta antes de llamarla publicada. |
+| X | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. |
+| LinkedIn | Sí, con limitaciones | **Delivered (limited):** Las publicaciones de LinkedIn se entregan. LinkedIn acepta la publicación y devuelve su ID; el recibo registra esa respuesta y no afirma que se haya comprobado la publicación en vivo. |
+| Pinterest | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Lectura de vuelta por ID del Pin. |
+| Threads | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Lectura de vuelta por ID de medio y enlace permanente. |
+| Bluesky | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Lectura de vuelta desde el propio PDS de la cuenta. |
+| Mastodon | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Lectura de vuelta por ID de estado. |
+| Discord | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Verificado leyendo el mensaje de vuelta a través del mismo webhook (Get Webhook Message). |
+| Telegram | Sí | **Delivered (limited):** Telegram no tiene lectura de vuelta. El recibo registra la propia respuesta de envío de Telegram y lo indica. |
+| TikTok | En el catálogo | TikTok forma parte del mismo catálogo, se programa desde el mismo lugar y recibe el mismo recibo de entrega en cada publicación. |
+
+## Relacionado
+
+- Las capacidades de cada plataforma lado a lado: [Matriz de capacidades por plataforma](/es/platform-matrix)
+- Cómo se confirma cada recibo: [Cómo confirma cada plataforma tu publicación](/es/receipts-by-platform)
+- Todos los estados de entrega: [Qué significa tu estado de entrega](/es/delivery)
+- Conecta una cuenta y lee tu primer recibo: [Primeros pasos](/es/getting-started)
+- Recibos reales: [Publicaciones reales, recibos reales](https://a1lane.ai/features/receipts#real)
+- Planes y límites: [Planes y facturación](/es/billing)
+- Cómo se publica una publicación: [Cómo se publica una publicación, plataforma por plataforma](/es/how-publishing-works)
+- Cuando se pierde la respuesta: [Por qué una publicación puede decir que se publicó cuando no lo hizo](/es/unconfirmed)
+
+*Escrito según A1 Lane el 2026-12-11.*

@@ -1,0 +1,35 @@
+---
+title: "Soporte y reporte de problemas"
+sidebarTitle: "Soporte"
+description: "Cómo contactar al soporte de A1 Lane por correo electrónico, tiempos de respuesta en todos los planes y cómo los asistentes de IA reportan problemas de herramientas."
+keywords: "soporte a1 lane, contactar soporte, reportar problema, tiempo de respuesta, ayuda"
+---
+
+## Contactar con soporte
+
+Escribe a **[support@a1lane.ai](mailto:support@a1lane.ai)** o usa el formulario de contacto en [a1lane.ai](https://a1lane.ai).
+
+- **Tiempo de respuesta:** primera respuesta en un máximo de **3 días hábiles**, igual en todos los planes (Free, Solo, Team, Pro y Agency).
+- **Prioridad:** los problemas urgentes de cuenta, facturación y publicación tienen prioridad.
+- **Endpoint de soporte de la API:** `POST /api/v1/support` acepta un mensaje de soporte tanto si has iniciado sesión como si no.
+
+### Qué incluir al reportar un problema
+
+- La hora de la llamada o de la publicación programada (con zona horaria o UTC).
+- El ID de la publicación (`post_…`) o el ID del destino (`dst_…`) si una entrega falló o quedó **Unconfirmed**.
+- Cualquier código y mensaje de error del recibo, la API o el servidor MCP.
+
+## Reportar problemas de herramientas MCP desde un asistente
+
+Los asistentes de IA conectados a A1 Lane pueden enviar un breve informe estructurado directamente al equipo de A1 Lane mediante la herramienta [`report_problem`](/es/mcp/tools/report_problem) cuando una herramienta falla, devuelve un resultado inesperado, tiene instrucciones poco claras o carece de una capacidad necesaria (después de seguir el `fix_hint` del error).
+
+- Una persona lee cada informe.
+- No llega ninguna respuesta a través de la herramienta, y no contacta al usuario ni cambia nada en el espacio de trabajo.
+- Nunca incluyas texto de publicaciones del usuario, transcripciones de conversación, datos personales ni credenciales en una llamada a `report_problem`.
+
+## Solución de problemas por autoservicio
+
+- Estados de entrega y publicaciones **Unconfirmed**: [Solución de problemas y recuperación](/es/troubleshooting)
+- Errores de conexión de plataformas: [Guías de configuración de plataformas](/es/setup)
+- Facturación, pagos fallidos y cancelaciones: [Planes y facturación](/es/billing)
+- Códigos de error de MCP y sugerencias de recuperación: [Errores de MCP y sugerencias de solución](/es/mcp/errors)

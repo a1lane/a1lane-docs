@@ -1,0 +1,271 @@
+---
+title: "Cómo se publica una publicación, plataforma por plataforma"
+sidebarTitle: "Cómo funciona la publicación"
+description: "Por plataforma social: los pasos de subida, el ancla que evita una publicación doble, la recuperación ante respuestas perdidas y cómo confirma A1 Lane cada publicación."
+keywords: "cómo funciona publicación social, ancla subida reanudable, prevención duplicados, recuperación respuesta perdida, a1 lane"
+---
+
+## Respuesta corta
+
+Cuando programas una publicación, A1 Lane la envía a través de la propia API de cada plataforma por etapas: sube los archivos multimedia, crea la publicación y luego registra lo que confirma la plataforma. Donde la plataforma ofrece uno, A1 Lane guarda un ancla antes del paso de publicación (una sesión de subida, un ID de medio o una clave que crea ella misma), de modo que un reinicio continúa la misma publicación en lugar de iniciar una segunda. Si la respuesta al paso de publicación se pierde, el recibo dice **Unconfirmed** y A1 Lane nunca vuelve a enviar la publicación por sí sola.
+
+## Los mismos tres pasos en todas las plataformas
+
+1. **Enviar.** Primero se suben los archivos multimedia donde la plataforma lo requiere y luego se crea la publicación.
+2. **Anclar.** Los recibos son un registro de puntos de control para cada cuenta a la que va una publicación, así que un reinicio retoma el paso donde se detuvo, no la publicación entera.
+3. **Confirmar.** Donde la plataforma lo permite, A1 Lane lee la publicación de vuelta y registra lo que informa la plataforma; donde no puede, el recibo dice **Delivered (limited)** e indica qué tiene en su lugar.
+
+## YouTube
+
+### Cómo se envía
+
+El video sube mediante una subida reanudable, en fragmentos, y luego YouTube lo procesa.
+
+### Qué evita una publicación doble
+
+La sesión de subida es el ancla: una sesión se completa como máximo una vez. Una miniatura personalizada o la adición a una lista de reproducción, cuando se configuran, ocurren después de confirmar el video y nunca pueden cambiar el resultado de la entrega.
+
+### Si se pierde la respuesta
+
+Si se pierde la respuesta al último fragmento, A1 Lane pregunta a la sesión de subida qué recibió y nunca inicia una segunda subida.
+
+### Cómo se confirma
+
+Leemos la publicación de vuelta y registramos lo que muestra.
+
+### Referencias técnicas
+
+Una subida reanudable mediante la YouTube Data API. Miniatura: `thumbnails.set`. Lista de reproducción: `playlistItems.insert`. Confirmación: `videos.list`, consultado periódicamente durante el procesamiento. [Conectar YouTube](/es/setup/youtube).
+
+## Instagram
+
+### Cómo se envía
+
+Un Reel se crea como un contenedor multimedia, se sube su video, Instagram lo procesa y luego se publica el contenedor. Para una imagen fija, Instagram la obtiene desde una URL JPEG pública.
+
+### Qué evita una publicación doble
+
+El ID del contenedor es el ancla.
+
+### Si se pierde la respuesta
+
+Si se pierde la respuesta al paso de publicación, A1 Lane comprueba el estado del contenedor. Si está terminado pero sigue sin publicarse tras una espera de estabilización, no salió nada y se permite un reintento normal.
+
+### Cómo se confirma
+
+Leemos la publicación de vuelta y registramos lo que muestra.
+
+### Referencias técnicas
+
+Contenedor: `POST /{ig-user}/media` con `media_type=REELS`. Publicación: `POST /media_publish`. [Conectar Instagram](/es/setup/instagram).
+
+## Facebook Pages
+
+### Cómo se envía
+
+Un video se sube en los rangos de bytes que pide Meta y luego la subida se finaliza con tu texto; un Reel se sube mediante la subida de Reels de Meta de la misma manera. Las fotos se suben primero sin publicar y luego una única publicación en el muro las adjunta.
+
+### Qué evita una publicación doble
+
+El ID de video del primer paso es el ancla: una respuesta perdida al paso de finalización se resuelve comprobando el estado del video, nunca volviendo a enviarlo, y finalizar el mismo video dos veces no puede crear un segundo Reel. El ID de cada foto se guarda después de subirla.
+
+### Si se pierde la respuesta
+
+Si se pierde la respuesta a una publicación en el muro, el recibo dice Unconfirmed y A1 Lane busca en el muro de la Página el mismo mensaje en la misma ventana de tiempo.
+
+### Cómo se confirma
+
+Leemos la publicación de vuelta y registramos lo que muestra.
+
+### Referencias técnicas
+
+Video: `POST /{page}/videos` (start, transfer, finish). Reel: `POST /{page}/video_reels`. Fotos y texto: una publicación en `/feed`. [Conectar Facebook Pages](/es/setup/facebook).
+
+## X
+
+### Cómo se envía
+
+Los archivos multimedia, cuando la publicación lleva alguno, se suben primero en fragmentos; luego se crea la publicación con el medio adjunto.
+
+### Qué evita una publicación doble
+
+El ID del medio se guarda tras la subida, de modo que un reintento nunca vuelve a subir el archivo.
+
+### Si se pierde la respuesta
+
+Si se pierde la respuesta al crear la publicación, el recibo dice Unconfirmed y A1 Lane recorre tus publicaciones recientes buscando el mismo texto en la misma ventana de tiempo.
+
+### Cómo se confirma
+
+Leemos la publicación de vuelta y registramos lo que muestra.
+
+### Referencias técnicas
+
+Medios: `initialize` → `append` → `finalize`. Publicación: `POST /2/tweets`. [Conectar X](/es/setup/x).
+
+## LinkedIn
+
+### Cómo se envía
+
+Un video se sube por partes y LinkedIn lo procesa; las imágenes pasan por la Images API de LinkedIn. Luego se crea la publicación.
+
+### Qué evita una publicación doble
+
+El ID del video es el ancla hasta la creación, y el ID de cada imagen se guarda tras subirla, de modo que un reintento sube solo lo que falta. La creación de la publicación en sí no tiene clave de idempotencia.
+
+### Si se pierde la respuesta
+
+Si se pierde la respuesta al crear la publicación, el recibo dice Unconfirmed. Buscar la publicación automáticamente requiere un permiso de LinkedIn concedido solo bajo aprobación; sin él, decide una persona.
+
+### Cómo se confirma
+
+Las publicaciones de LinkedIn se entregan. LinkedIn acepta la publicación y devuelve su ID; el recibo registra esa respuesta y no afirma que se haya comprobado la publicación en vivo. El recibo dice **Delivered (limited)**.
+
+### Referencias técnicas
+
+Video: `POST /rest/videos?action=initializeUpload`, un PUT por parte y luego `?action=finalizeUpload`. Publicación: `POST /rest/posts`. [Conectar LinkedIn](/es/setup/linkedin).
+
+## Pinterest
+
+### Cómo se envía
+
+Un Pin de imagen se crea en una sola solicitud. Un Pin de video primero registra su medio, lo sube y espera a que Pinterest termine de procesarlo; luego se crea el Pin.
+
+### Qué evita una publicación doble
+
+El ID del medio es el ancla hasta la creación del Pin; la creación en sí no tiene clave de idempotencia. Nada es público antes de la creación, así que un fallo de procesamiento no queda en Unconfirmed: puede reintentarse.
+
+### Si se pierde la respuesta
+
+Si se pierde la respuesta al crear el Pin, el recibo dice Unconfirmed y A1 Lane busca en tus Pines recientes el mismo tablero, título y descripción, creado después de empezar el envío.
+
+### Cómo se confirma
+
+Leemos la publicación de vuelta y registramos lo que muestra.
+
+### Referencias técnicas
+
+Medio de video: `POST /v5/media`. Pin: `POST /v5/pins`. Respuesta perdida: `GET /v5/pins`. Confirmación: `GET /v5/pins/{pin_id}`. [Conectar Pinterest](/es/setup/pinterest).
+
+## Threads
+
+### Cómo se envía
+
+Una publicación se crea como un contenedor multimedia (texto, o una imagen o video que Threads obtiene desde una URL pública), Threads lo procesa y luego se publica el contenedor.
+
+### Qué evita una publicación doble
+
+El ID del contenedor es el ancla.
+
+### Si se pierde la respuesta
+
+Si se pierde la respuesta al paso de publicación, A1 Lane comprueba el estado del contenedor. Si sigue sin publicarse, no salió nada y se permite un reintento normal.
+
+### Cómo se confirma
+
+Leemos la publicación de vuelta y registramos lo que muestra.
+
+### Referencias técnicas
+
+Contenedor: `POST /{user}/threads`. Publicación: `POST /{user}/threads_publish`. [Conectar Threads](/es/setup/threads).
+
+## Bluesky
+
+### Cómo se envía
+
+Las imágenes se suben al servidor de tu cuenta; un video va al servicio de video de Bluesky, que lo procesa. Luego se crea el registro de la publicación.
+
+### Qué evita una publicación doble
+
+A1 Lane crea ella misma la clave de registro de la publicación y la guarda antes de enviar, de modo que la misma publicación no puede crearse dos veces bajo dos claves.
+
+### Si se pierde la respuesta
+
+Si se pierde la respuesta, A1 Lane pregunta al servidor de tu cuenta por esa clave de registro: encontrado significa que la publicación existe, y no encontrado significa que no se creó.
+
+### Cómo se confirma
+
+Leemos la publicación de vuelta y registramos lo que muestra.
+
+### Referencias técnicas
+
+Medios: `com.atproto.repo.uploadBlob`, o `app.bsky.video.uploadVideo` para un video. Publicación: `com.atproto.repo.createRecord` bajo la clave de registro que genera A1 Lane. Confirmación: `com.atproto.repo.getRecord` sobre esa clave. [Conectar Bluesky](/es/setup/bluesky).
+
+## Mastodon
+
+### Cómo se envía
+
+Los archivos multimedia se suben primero y tu servidor puede tardar un momento en procesarlos; luego se crea el estado con la visibilidad que elegiste.
+
+### Qué evita una publicación doble
+
+La creación del estado lleva un `Idempotency-Key` que A1 Lane crea y guarda antes de enviar; tu servidor lo respeta hasta por una hora.
+
+### Si se pierde la respuesta
+
+Si se pierde la respuesta, el recibo dice Unconfirmed y A1 Lane busca en tus estados recientes por sus IDs de medio o el mismo texto. La publicación se considera ausente solo tras un periodo de estabilización de 10 minutos.
+
+### Cómo se confirma
+
+Leemos la publicación de vuelta y registramos lo que muestra.
+
+### Referencias técnicas
+
+Medios: `POST /api/v2/media`. Estado: `POST /api/v1/statuses` con un `Idempotency-Key`. Respuesta perdida: `GET /api/v1/accounts/:id/statuses`. Confirmación: `GET /api/v1/statuses/:id`. [Conectar Mastodon](/es/setup/mastodon).
+
+## Discord
+
+### Cómo se envía
+
+A través de un webhook, el mensaje y sus archivos salen en una sola solicitud, y A1 Lane pide a Discord que confirme que el mensaje se guardó.
+
+### Qué evita una publicación doble
+
+El ID de mensaje que devuelve Discord se guarda y se comprueba en el canal conectado antes de que el recibo registre la publicación. A través del bot de A1 Lane, cada mensaje lleva un nonce, y Discord descarta una repetición del mismo nonce enviada en un margen de pocos minutos.
+
+### Si se pierde la respuesta
+
+Si se pierde la respuesta después de que Discord devolvió el ID de mensaje, A1 Lane lee el mensaje por ese ID; si Discord indica que no está allí, se permite un reintento normal. Si el ID nunca llegó, no hay forma de buscar el mensaje, así que el recibo permanece en Unconfirmed para que lo compruebe una persona.
+
+### Cómo se confirma
+
+Leemos la publicación de vuelta y registramos lo que muestra.
+
+### Referencias técnicas
+
+Webhook: Execute Webhook con `wait=true`. Bot: Create Message, con un nonce. Confirmación: Get Webhook Message a través del mismo webhook (bot: Get Channel Message). [Conectar Discord](/es/setup/discord).
+
+## Telegram
+
+### Cómo se envía
+
+Texto, una foto, un video MP4, otro formato de video (enviado como archivo) o un álbum de 2 a 10 elementos salen cada uno en una sola llamada a través de tu bot.
+
+### Qué evita una publicación doble
+
+Telegram no ofrece clave de idempotencia ni forma de leer una publicación de vuelta. La respuesta de envío, con el ID del mensaje, se guarda como evidencia del recibo.
+
+### Si se pierde la respuesta
+
+Si se pierde la respuesta de envío, el recibo dice Unconfirmed y permanece así: A1 Lane no tiene forma de buscar la publicación y nunca la vuelve a enviar por sí sola. Un propietario o administrador del espacio de trabajo la reintenta o la marca como resuelta.
+
+### Cómo se confirma
+
+Telegram no tiene lectura de vuelta. El recibo registra la propia respuesta de envío de Telegram y lo indica. El recibo dice **Delivered (limited)**.
+
+### Referencias técnicas
+
+`sendMessage`, `sendPhoto`, `sendVideo`, `sendDocument` para un video que no sea MP4, y una sola llamada `sendMediaGroup` para un álbum. [Conectar Telegram](/es/setup/telegram).
+
+## También en el catálogo
+
+TikTok forma parte del mismo catálogo, se programa desde el mismo lugar y recibe el mismo recibo de entrega en cada publicación. Consulta [Configuración de TikTok](/es/setup/tiktok) y [TikTok en a1lane.ai](https://a1lane.ai/channels/tiktok).
+
+## Relacionado
+
+- Cómo confirma cada plataforma una publicación: [Cómo confirma cada plataforma tu publicación](/es/receipts-by-platform)
+- Cuando se pierde la respuesta: [Por qué una publicación puede decir que se publicó cuando no lo hizo](/es/unconfirmed)
+- Límites de publicación por plataforma: [Límites de publicación por plataforma](/es/rate-limits)
+- Todos los estados de entrega: [Qué significa tu estado de entrega](/es/delivery)
+
+*Escrito según A1 Lane el 2026-12-11.*

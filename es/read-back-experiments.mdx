@@ -1,0 +1,72 @@
+---
+title: "¿Podemos confirmar que tu publicación está en vivo? Resultados de pruebas"
+sidebarTitle: "Resultados de lectura de vuelta"
+description: "Pruebas con fecha de verificación por lectura de vuelta por plataforma: resultados con evidencia pública, qué aprendimos, metodología de prueba y pruebas pendientes."
+keywords: "experimentos verificación lectura de vuelta, prueba youtube privacyStatus, evidencia verificación api social, a1 lane"
+---
+
+## Respuesta corta
+
+Publicamos publicaciones reales a través de la API oficial de cada plataforma, después volvemos a pedir esa publicación a la plataforma y registramos lo que responde. Los resultados muestran qué plataformas permiten a una herramienta de terceros confirmar que una publicación está en vivo y visible, y cuáles solo confirman que se aceptó una solicitud. Esta página enumera el método y el resultado de cada experimento, con la fecha en que se ejecutó. Un resultado aparece solo cuando existe un registro de la ejecución; todo lo demás dice "aún no ejecutado".
+
+- **Verified live:** encontrada en la plataforma con la visibilidad mostrada; no necesariamente Public.
+- **Aún no probado:** no hay ninguna prueba completada registrada; no es un fallo de publicación.
+
+## Resultados
+
+| Plataforma | Resultado | Fecha de prueba | Visibilidad solicitada | Lo que confirmó la plataforma | Evidencia |
+| --- | --- | --- | --- | --- | --- |
+| YouTube | **Verified live** | 10 nov 2026 | Public | Public (confirmado por YouTube). | [Ver evidencia de YouTube: 10 nov 2026](https://a1lane.ai/features/receipts#post_a6c79d9af36f21e0) |
+| YouTube | **Verified live** | 12 nov 2026 | Public | Public (confirmado por YouTube). | [Ver evidencia de YouTube: 12 nov 2026, ejecución 1](https://a1lane.ai/features/receipts#post_bfc22a33b70baa7b) |
+| YouTube | **Verified live** | 12 nov 2026 | Public | Public (confirmado por YouTube). | [Ver evidencia de YouTube: 12 nov 2026, ejecución 2](https://a1lane.ai/features/receipts#post_b9eb5268d27a6ff8) |
+
+## Qué aprendimos
+
+- **Pedir no es lo mismo que obtener.** Una plataforma puede aceptar una publicación y aplicar una visibilidad diferente. Leerla de vuelta es la única manera de saber cuál aplicó.
+- **Algunas plataformas no pueden comprobarse en absoluto.** Telegram es el caso claro: A1 Lane conserva la propia respuesta de envío de Telegram y etiqueta el recibo como Delivered (limited) en lugar de afirmar más.
+- **Una respuesta perdida no es un fallo.** Si la respuesta de publicación nunca llega, la publicación puede existir. La buscamos en lugar de reintentar.
+
+## Cómo probamos
+
+El mismo método para todas las plataformas:
+
+1. Publicar una entrada a través de A1 Lane en una cuenta que controlamos, con una visibilidad declarada.
+2. Registrar la respuesta de la plataforma a la llamada de publicación.
+3. Leer la publicación de vuelta mediante la API de la plataforma, por su ID, y registrar lo que informa la plataforma: existencia, visibilidad y medios.
+4. Comparar la visibilidad que solicitamos con la visibilidad que informa la plataforma.
+5. Donde sea posible, comprobar también la publicación desde un navegador sin sesión iniciada (la comprobación humana).
+
+- **LinkedIn:** LinkedIn acepta la publicación y devuelve su ID. Las publicaciones de LinkedIn se entregan, pero LinkedIn no nos permite leerlas de vuelta, por lo que sus recibos dicen Delivered (limited) y no afirman que se haya comprobado la publicación en vivo. No hay ningún experimento con fecha registrado en esta tabla.
+- **Telegram:** Telegram confirma el envío, pero A1 Lane no puede comprobar la publicación después. No hay ningún experimento con fecha registrado en esta tabla.
+
+Referencias técnicas (la llamada de lectura detrás de cada resultado): YouTube utiliza `videos.list` (`privacyStatus`).
+
+## Pruebas pendientes de ejecutar
+
+Estas son preguntas, no resultados. Un resultado se añade solo cuando su ejecución queda registrada y su evidencia es pública.
+
+- **¿Podemos encontrar una publicación en Instagram después de enviarla?** Sí. Cada recibo de Instagram ya lee la publicación de vuelta; aún no hay ningún experimento público con fecha para Instagram registrado en esta tabla.
+- **¿Podemos encontrar una publicación en Facebook Pages después de enviarla?** Sí. Cada recibo de Facebook Pages ya lee la publicación de vuelta; aún no hay ningún experimento público con fecha para Facebook Pages registrado en esta tabla.
+- **¿Podemos encontrar una publicación en X después de enviarla?** Sí. Cada recibo de X ya lee la publicación de vuelta; aún no hay ningún experimento público con fecha para X registrado en esta tabla.
+- **¿Podemos encontrar una publicación en Pinterest después de enviarla?** Sí. Cada recibo de Pinterest ya lee la publicación de vuelta; aún no hay ningún experimento público con fecha para Pinterest registrado en esta tabla.
+- **¿Podemos encontrar una publicación en Threads después de enviarla?** Sí. Cada recibo de Threads ya lee la publicación de vuelta; aún no hay ningún experimento público con fecha para Threads registrado en esta tabla.
+- **¿Podemos encontrar una publicación en Bluesky después de enviarla?** Sí. Cada recibo de Bluesky ya lee la publicación de vuelta; aún no hay ningún experimento público con fecha para Bluesky registrado en esta tabla.
+- **¿Podemos encontrar una publicación en Mastodon después de enviarla?** Sí. Cada recibo de Mastodon ya lee la publicación de vuelta; aún no hay ningún experimento público con fecha para Mastodon registrado en esta tabla.
+- **¿Podemos encontrar una publicación en Discord después de enviarla?** Sí. Cada recibo de Discord ya lee la publicación de vuelta; aún no hay ningún experimento público con fecha para Discord registrado en esta tabla.
+
+### Qué comprueba cada prueba planificada
+
+| ID | Plataforma | Pregunta | Qué se considera superado |
+| --- | --- | --- | --- |
+| E1 | X | ¿Coincide la publicación que leemos de vuelta desde X con el texto y los medios que enviamos? | Texto igual; cantidad de medios igual |
+| E2 | Bluesky | ¿Muestra Bluesky la publicación en cuanto se crea cuando preguntamos al propio servidor de la cuenta? | Publicación encontrada en la primera comprobación |
+| E3 | Discord | ¿Devuelve Discord el mensaje que enviamos cuando lo leemos de vuelta? | Mismo contenido y archivo adjunto |
+| E4 | Mastodon | Cuando pedimos Public, ¿baja alguna vez el servidor la visibilidad? | Visibilidad confirmada = visibilidad solicitada |
+| E5 | YouTube | Cuando pedimos Unlisted, ¿confirma YouTube Unlisted? | Visibilidad confirmada = visibilidad solicitada |
+
+## Relacionado
+
+- Cómo confirma cada plataforma una publicación: [Cómo confirma cada plataforma tu publicación](/es/receipts-by-platform)
+- Por qué importa comprobarlo: [Cómo probar que una publicación social realmente se publicó](/es/prove-it-published)
+
+*Escrito según A1 Lane el 2026-12-11; cada resultado lleva su propia fecha de prueba.*
