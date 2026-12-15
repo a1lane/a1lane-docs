@@ -1,0 +1,37 @@
+---
+title: "add_media"
+description: "Add a video or image to the media library."
+---
+
+Group: **Prepare**. Bring in media and build drafts. Nothing is queued yet.
+
+## What it does
+
+Use when the user wants to post a video or photo from a link (a public https URL) or from a file on their phone or computer, or to upload one. source url (default when url is given): imports the file from a public https link the user gave into the media library and returns its media id (med_…) for save_draft. source upload_link (default otherwise): for a file on the user's phone or computer, or one attached in this chat, that has no public link: creates a single-use page the user opens in a browser to upload one file; then check list_media with view upload_status for the media id. It only adds what the user supplies; it does not generate, edit, resize or post anything.
+
+Annotations: openWorld.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `source` | string | optional | url (import from a public link) or upload_link (a page for the user to upload a file). |
+| `url` | string | optional | Public https link to the video or image file the user supplied. |
+| `title` | string | optional | Optional library title for the file. |
+| `tags` | array | optional | Optional library tags for finding the file later. |
+| `filename` | string | optional | Optional file name to show the user on the upload page. |
+| `expires_in_minutes` | integer | optional | How long the link stays open, 5 to 1440 minutes. |
+| `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
+
+## What it returns
+
+- source url (default when url is given): imports the file from a public https link the user gave into the media library and returns its media id (med_…) for save_draft.
+- source upload_link (default otherwise): for a file on the user's phone or computer, or one attached in this chat, that has no public link: creates a single-use page the user opens in a browser to upload one file; then check list_media with view upload_status for the media id.
+
+## Example arguments
+
+```json
+{"source": "url"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

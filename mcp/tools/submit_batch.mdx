@@ -1,0 +1,33 @@
+---
+title: "submit_batch"
+description: "Create many posts at once."
+---
+
+Group: **Prepare**. Bring in media and build drafts. Nothing is queued yet.
+
+## What it does
+
+Use when the user wants several different posts set up at once: a week of content, a content calendar or a bulk schedule. For one post going to several accounts, use save_draft with one destinations entry per account instead, not this tool. Each item is checked and created on its own, so one invalid item does not block the others, and the result lists each item's outcome plus a batch id for list_posts view batch. By default every item is saved as a draft and nothing is sent. An item that sets mode now, scheduled or queue is published or scheduled on its platforms, needs the publish scope, and cannot be recalled by this tool: set a mode only after the user has confirmed the whole schedule, and give each scheduled_at as ISO-8601 with an explicit UTC offset (for example 2026-11-09T09:00:00-08:00).
+
+Annotations: destructive, openWorld.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `posts` | array | required | The posts to create, each shaped like save_draft's arguments plus an optional mode. |
+| `labels` | object | optional | Small key/value object stored on every post in the batch. |
+| `same_asset_override` | boolean | optional | true applies same_asset_override to every item. |
+| `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
+
+## What it returns
+
+- Each item is checked and created on its own, so one invalid item does not block the others, and the result lists each item's outcome plus a batch id for list_posts view batch.
+
+## Example arguments
+
+```json
+{"posts": [{"destinations": [{"account_id": "acc_…"}]}]}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

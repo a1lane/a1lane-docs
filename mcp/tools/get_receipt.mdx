@@ -1,0 +1,34 @@
+---
+title: "get_receipt"
+description: "Get a post's delivery receipt."
+---
+
+Group: **Verify and recover**. Read the receipt; resolve what didn't land; hand the last step to a human.
+
+## What it does
+
+Use when the user asks whether a post went out, where it is live, what its link is, what happened to it, or how to finish it in a platform's app. view receipt (default): the full delivery receipt for one post: each destination's status, platform post id and URL, flags and every recorded checkpoint; a destination counts as live only when its status is published. view verification: for one post, or (without post_id) across posts sending now and the most recently finished, which destinations are verified live by read-back from the platform, pending, waiting for the user to finish in the app, or uncertain. view finish_in_app: for one post, the finishing steps for every destination waiting for the user to finish it in the platform's app, with the exact caption and settings. Changes nothing. For views and likes use get_analytics.
+
+Annotations: readOnly, idempotent.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `view` | string | optional | receipt (default), verification (read-back check) or finish_in_app (steps to finish in the platform's app). |
+| `post_id` | string | optional | Post id (post_…) from save_draft, list_posts or a receipt. Required for views receipt and finish_in_app. |
+| `limit` | integer | optional | view verification without post_id: how many posts, 1 to 200. |
+
+## What it returns
+
+- view receipt (default): the full delivery receipt for one post: each destination's status, platform post id and URL, flags and every recorded checkpoint; a destination counts as live only when its status is published.
+- view verification: for one post, or (without post_id) across posts sending now and the most recently finished, which destinations are verified live by read-back from the platform, pending, waiting for the user to finish in the app, or uncertain.
+- view finish_in_app: for one post, the finishing steps for every destination waiting for the user to finish it in the platform's app, with the exact caption and settings.
+
+## Example arguments
+
+```json
+{"view": "receipt"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

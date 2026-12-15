@@ -1,0 +1,32 @@
+---
+title: "list_accounts"
+description: "List connected social accounts."
+---
+
+Group: **Orient**. See what is connected, what each platform accepts, and what is already there.
+
+## What it does
+
+Use when the user asks which social media accounts are connected to A1 Lane for posting, which account to post to, whether one needs reconnecting, or how to connect a new one. view accounts (default) returns each account with its platform, handle, account id (acc_…), health (ok, credential_invalid, action_required_in_app, unknown) and posting-slot schedule, plus the Connect page address and the platforms a new account can connect today. view connect_link returns the Connect page address and, for each platform (or the one named in platform), whether a new account can connect today, a note on its availability and any prerequisite (for example Instagram needs an account linked to a Facebook Page). An assistant cannot connect an account itself: give the user the Connect page address, wait until they say they have finished, then call list_accounts again to confirm the new account and its health. Do not use it for followers, audiences, comments, messages or profile analytics: A1 Lane holds none.
+
+Annotations: readOnly, idempotent.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `view` | string | optional | accounts (default): the connected accounts. connect_link: the Connect page address and each platform's availability. |
+| `platform` | string | optional | view connect_link only: one platform to describe; omit for every platform. |
+
+## What it returns
+
+- view accounts (default) returns each account with its platform, handle, account id (acc_…), health (ok, credential_invalid, action_required_in_app, unknown) and posting-slot schedule, plus the Connect page address and the platforms a new account can connect today.
+- view connect_link returns the Connect page address and, for each platform (or the one named in platform), whether a new account can connect today, a note on its availability and any prerequisite (for example Instagram needs an account linked to a Facebook Page).
+
+## Example arguments
+
+```json
+{"view": "accounts"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

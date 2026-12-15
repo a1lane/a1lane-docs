@@ -1,0 +1,35 @@
+---
+title: "reply_to_comment"
+description: "Reply to a comment on a post."
+---
+
+Group: **Respond**. Read the comments on a published post and answer one, from the account that posted it.
+
+## What it does
+
+Use when the user asks to answer or reply to a comment on their own published post. Posts one public reply from the account that published it; A1 Lane cannot take it back. First show the user the exact text and the comment it answers, get their confirmation, then pass acknowledge true. Requires the publish scope. The state is confirmed, accepted, uncertain or failed; on uncertain do not call again: call list_post_comments, and leave any re-send to the person in the A1 Lane app.
+
+Annotations: destructive, openWorld.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `post_id` | string | required | Post id (post_…) from save_draft, list_posts or a receipt. |
+| `destination_id` | string | required | The copy of the post (dst_…) the comment is on. |
+| `comment_id` | string | required | The commentId to answer. |
+| `text` | string | required | The reply, exactly as the user confirmed it. |
+| `acknowledge` | boolean | required | Must be true: the user confirmed the exact text. |
+| `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
+
+## What it returns
+
+- The state is confirmed, accepted, uncertain or failed; on uncertain do not call again: call list_post_comments, and leave any re-send to the person in the A1 Lane app.
+
+## Example arguments
+
+```json
+{"post_id": "post_…", "destination_id": "dst_…", "comment_id": "comment_…", "text": "…", "acknowledge": true}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

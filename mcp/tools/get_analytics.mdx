@@ -1,0 +1,39 @@
+---
+title: "get_analytics"
+description: "Get engagement, best times and delivery recaps."
+---
+
+Group: **Measure**. Read what each platform reports, with the time it was read, and recap what went out.
+
+## What it does
+
+Use when the user asks how a post or their accounts performed, when to post (the best time or day they should post), or what went out recently. report post_engagement (post_id): per destination, the latest platform-reported views, likes, comments and shares with the time each was read, plus their history. report engagement_rollup (days, default 30, limited by the plan's history): totals per metric, platform and account. report best_times (account_id): the best weekday and hour slots from that account's own past engagement; with too little history it says "Not enough data yet." instead of guessing. report delivery_digest (since, until; default the last 24 hours): what was delivered with platform links, counting only read-back-verified posts as live and listing limited deliveries separately, plus what needs the user. A metric a platform does not report is marked unavailable with the reason, never shown or counted as zero. Changes nothing.
+
+Annotations: readOnly, idempotent.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `report` | string | required | Which report: post_engagement, engagement_rollup, best_times or delivery_digest. |
+| `post_id` | string | optional | report post_engagement only: Post id (post_…) from save_draft, list_posts or a receipt. |
+| `days` | integer | optional | report engagement_rollup only: the last days to total, 1 to 366; default 30. |
+| `account_id` | string | optional | report best_times only: the account id (acc_…) from list_accounts. |
+| `since` | string | optional | report delivery_digest only: start, ISO-8601 with an explicit UTC offset; default 24 hours ago. |
+| `until` | string | optional | report delivery_digest only: end, ISO-8601 with an explicit UTC offset; default now. |
+
+## What it returns
+
+- report post_engagement (post_id): per destination, the latest platform-reported views, likes, comments and shares with the time each was read, plus their history.
+- report engagement_rollup (days, default 30, limited by the plan's history): totals per metric, platform and account.
+- report best_times (account_id): the best weekday and hour slots from that account's own past engagement; with too little history it says "Not enough data yet." instead of guessing.
+- report delivery_digest (since, until; default the last 24 hours): what was delivered with platform links, counting only read-back-verified posts as live and listing limited deliveries separately, plus what needs the user.
+- A metric a platform does not report is marked unavailable with the reason, never shown or counted as zero.
+
+## Example arguments
+
+```json
+{"report": "post_engagement"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

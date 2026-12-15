@@ -1,0 +1,31 @@
+---
+title: "get_workspace"
+description: "Get A1 Lane workspace, plan and limits."
+---
+
+Group: **Orient**. See what is connected, what each platform accepts, and what is already there.
+
+## What it does
+
+Use when the user asks about their A1 Lane workspace: which one this is, its plan, whether they can create another workspace, how many accounts or queued posts it can still hold, whether posts need approval, its timezone, or why publishing is paused; and before writing a caption, for the brand's rules. view settings (default) returns the workspace name and id, timezone, approval rule, this connection's scopes, plan and billing state (with the billing guide address) and each limit beside usage, workspaces on the billing account included (null means unlimited). view brand_instructions returns the brand instructions the workspace's owners saved: approved claims, prohibited phrases, caption style and defaults (hashtags, call to action, links); write from these instead of guessing; A1 Lane does not enforce them. Read-only. It cannot pay or upgrade (give the billing guide address) and covers only this workspace; for accounts use list_accounts.
+
+Annotations: readOnly, idempotent.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `view` | string | optional | settings (default): workspace, plan and limits. brand_instructions: the stored brand rules for captions. |
+
+## What it returns
+
+- view settings (default) returns the workspace name and id, timezone, approval rule, this connection's scopes, plan and billing state (with the billing guide address) and each limit beside usage, workspaces on the billing account included (null means unlimited).
+- view brand_instructions returns the brand instructions the workspace's owners saved: approved claims, prohibited phrases, caption style and defaults (hashtags, call to action, links); write from these instead of guessing; A1 Lane does not enforce them.
+
+## Example arguments
+
+```json
+{"view": "settings"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

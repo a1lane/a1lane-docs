@@ -1,0 +1,34 @@
+---
+title: "manage_accounts"
+description: "Pause, resume or disconnect accounts."
+---
+
+Group: **Schedule and manage**. Publish, schedule, send for approval, repeat, pause, cancel or take down; disconnect an account.
+
+## What it does
+
+Use when the user asks to stop all posting for now, put publishing on hold, start again, or disconnect a social account. action pause holds new deliveries for the whole workspace, or for one account with account_id; queued posts are held, not failed, and posts already sent are unaffected; action resume lifts the pause. Both need the publish scope and return the pause state. action disconnect (account_id, acknowledge=true; only when the user explicitly asks) removes the account's connection and stored credential from A1 Lane; unsent deliveries to it end, published posts stay live, an account with posts queued or in delivery is refused, and reconnecting takes the user back through the Connect page. Confirm the exact account first. Needs the accounts scope.
+
+Annotations: destructive, idempotent.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `action` | string | required | pause or resume publishing (workspace or one account), or disconnect one account. |
+| `account_id` | string | optional | Account id (acc_…) from list_accounts. pause and resume: omit for the whole workspace. disconnect: required. |
+| `reason` | string | optional | pause and resume only: an optional note shown with the pause. |
+| `acknowledge` | boolean | optional | action disconnect: true after the user confirmed the exact account. |
+| `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
+
+## What it returns
+
+- Both need the publish scope and return the pause state.
+
+## Example arguments
+
+```json
+{"action": "pause"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.
