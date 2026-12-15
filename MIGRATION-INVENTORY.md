@@ -53,3 +53,16 @@ Source: `https://a1lane.ai/sitemap.xml` (crawled 2026-12-14). Total live `/docs`
 | `https://a1lane.ai/docs/setup/youtube` | `setup/youtube` | `MIGRATE` | YouTube platform setup guide. |
 | `https://a1lane.ai/docs/unconfirmed` | `unconfirmed` | `MIGRATE` | What Unconfirmed means, why A1 Lane never retries it automatically, and how it probes each platform. |
 | `https://a1lane.ai/docs/workspaces` | `workspaces` | `MIGRATE` | What a workspace holds vs what an account holds: one plan, one trial, pooled limits. |
+
+## Additional live `/docs` pages discovered by full-site crawl (not in `sitemap.xml`)
+
+Crawling all 392 reachable public pages on `a1lane.ai` (see `CUTOVER-LINKS.md`) uncovered 6 additional live `/docs` HTML pages linked from `/login/sso` and the `/docs` sidebar that were omitted from `sitemap.xml`. All 6 were migrated in both English and Spanish and wired into `docs.json`:
+
+| Live URL | Mintlify path | Disposition | Notes |
+| --- | --- | --- | --- |
+| `https://a1lane.ai/docs/sign-in` | `sign-in` | `MIGRATE` | Sign in with Google or Facebook, account linking, unlinking, and availability. |
+| `https://a1lane.ai/docs/sso` | `sso` | `MIGRATE` | Single sign-on (OIDC and SAML 2.0) on Pro and Agency plans, domain TXT claim, SP values, and 2FA rules. |
+| `https://a1lane.ai/docs/sso/okta` | `sso/okta` | `MIGRATE` | Okta SAML 2.0 and OIDC SSO setup guide. |
+| `https://a1lane.ai/docs/sso/entra` | `sso/entra` | `MIGRATE` | Microsoft Entra ID SAML 2.0 SSO setup guide (and why OIDC is refused today). |
+| `https://a1lane.ai/docs/sso/google-workspace` | `sso/google-workspace` | `MIGRATE` | Google Workspace SAML 2.0 and OIDC SSO setup guide. |
+| `https://a1lane.ai/docs/sso/idp-down` | `sso/idp-down` | `MIGRATE` | Owner recovery steps when an identity provider is down. |

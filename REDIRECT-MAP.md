@@ -48,6 +48,17 @@ Every one of the **38** live `/docs` URLs from `https://a1lane.ai/sitemap.xml` (
 | `https://a1lane.ai/docs/unconfirmed` | `https://docs.a1lane.ai/unconfirmed` | Redirect (301) | Maps to `unconfirmed.mdx`. |
 | `https://a1lane.ai/docs/workspaces` | `https://docs.a1lane.ai/workspaces` | Redirect (301) | Maps to `workspaces.mdx`. |
 
+## Additional live `/docs` pages discovered via site crawl (not in `sitemap.xml`)
+
+| Old URL (`a1lane.ai`) | New URL (`docs.a1lane.ai`) | Disposition | Notes |
+| --- | --- | --- | --- |
+| `https://a1lane.ai/docs/sign-in` | `https://docs.a1lane.ai/sign-in` | Redirect (301) | Maps to `sign-in.mdx` (and `es/sign-in.mdx`). |
+| `https://a1lane.ai/docs/sso` | `https://docs.a1lane.ai/sso` | Redirect (301) | Maps to `sso.mdx` (and `es/sso.mdx`). |
+| `https://a1lane.ai/docs/sso/entra` | `https://docs.a1lane.ai/sso/entra` | Redirect (301) | Maps to `sso/entra.mdx` (and `es/sso/entra.mdx`). |
+| `https://a1lane.ai/docs/sso/google-workspace` | `https://docs.a1lane.ai/sso/google-workspace` | Redirect (301) | Maps to `sso/google-workspace.mdx` (and `es/sso/google-workspace.mdx`). |
+| `https://a1lane.ai/docs/sso/idp-down` | `https://docs.a1lane.ai/sso/idp-down` | Redirect (301) | Maps to `sso/idp-down.mdx` (and `es/sso/idp-down.mdx`). |
+| `https://a1lane.ai/docs/sso/okta` | `https://docs.a1lane.ai/sso/okta` | Redirect (301) | Maps to `sso/okta.mdx` (and `es/sso/okta.mdx`). |
+
 ## New pages on `docs.a1lane.ai` (no prior `/docs/*` URL)
 
 These five pages were created from verified content across the live `/docs` sources to improve navigation, user recovery and search discoverability:

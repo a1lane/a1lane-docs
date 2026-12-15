@@ -63,6 +63,17 @@
                   "troubleshooting",
                   "support"
                 ]
+              },
+              {
+                "group": "Sign-in and SSO",
+                "pages": [
+                  "sign-in",
+                  "sso",
+                  "sso/okta",
+                  "sso/entra",
+                  "sso/google-workspace",
+                  "sso/idp-down"
+                ]
               }
             ]
           },
@@ -291,6 +302,17 @@
                   "es/billing",
                   "es/troubleshooting",
                   "es/support"
+                ]
+              },
+              {
+                "group": "Inicio de sesión y SSO",
+                "pages": [
+                  "es/sign-in",
+                  "es/sso",
+                  "es/sso/okta",
+                  "es/sso/entra",
+                  "es/sso/google-workspace",
+                  "es/sso/idp-down"
                 ]
               }
             ]

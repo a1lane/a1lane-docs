@@ -1,0 +1,60 @@
+---
+title: "Configuración SSO con Okta"
+sidebarTitle: "Okta"
+description: "Configura inicio de sesión único SAML 2.0 u OIDC con Okta para un espacio de trabajo de A1 Lane, incluidas firmas de respuesta y aserción y soporte 2FA con amr."
+keywords: "okta sso, okta saml, okta oidc, inicio de sesión único, a1 lane"
+---
+
+Antes de empezar: reclama y verifica tu dominio de correo en **Settings → Single sign-on** (consulta [Inicio de sesión único (SSO)](/es/sso)). Usa SAML u OIDC; se permite uno de cada tipo por espacio de trabajo.
+
+## SAML
+
+<Steps>
+  <Step title="Crea la app SAML">
+    En Okta Admin Console, ve a **Applications → Create App Integration → SAML 2.0**.
+  </Step>
+  <Step title="Configura las URLs">
+    Single sign-on URL: `https://a1lane.ai/sso/saml/{workspace_id}/acs`. Audience URI (SP Entity ID): `https://a1lane.ai/sso/saml/{workspace_id}/metadata`.
+  </Step>
+  <Step title="Configura el Name ID">
+    Name ID format: **EmailAddress**; Application username: **Email**.
+  </Step>
+  <Step title="Añade las declaraciones de atributos">
+    `email` = `user.email`, `firstName` = `user.firstName`, `lastName` = `user.lastName`.
+  </Step>
+  <Step title="Firma la respuesta y la aserción">
+    En **Show Advanced Settings**, configura Response como **Signed** y Assertion Signature como **Signed** (ambas son necesarias para que funcione el acceso desde el panel de Okta).
+  </Step>
+  <Step title="Copia los metadatos y asigna usuarios">
+    Finaliza, abre la pestaña **Sign On** de la app y copia la **Metadata URL** en el formulario SAML del espacio de trabajo. Asigna la app a tu equipo.
+  </Step>
+</Steps>
+
+## OIDC
+
+<Steps>
+  <Step title="Crea la app OIDC">
+    En Okta Admin Console, ve a **Applications → Create App Integration → OIDC - OpenID Connect → Web Application**.
+  </Step>
+  <Step title="Configura el flujo y la redirección">
+    Grant type: Authorization Code. Sign-in redirect URI: `https://a1lane.ai/sso/oidc/callback`. Deja vacío el sign-out redirect.
+  </Step>
+  <Step title="Copia credenciales e issuer">
+    Copia el Client ID y el Client secret. Tu issuer es tu dominio de Okta (por ejemplo `https://your-org.okta.com`) o el issuer de tu servidor de autorización; cópialo exactamente.
+  </Step>
+</Steps>
+
+Okta envía `email`, `email_verified` y `amr`, por lo que la autenticación en dos pasos en Okta cuenta aquí.
+
+## Después, en el espacio de trabajo
+
+1. Pega los valores en **Settings → Single sign-on** y guarda.
+2. Pulsa **Run test sign-in** e inicia sesión con tu cuenta. Cuando funcione, pulsa **Turn on**.
+3. Deja la exigencia en *Optional* hasta que tu equipo haya iniciado sesión una vez; después un propietario puede elegir *Required*.
+
+Aún no compatible: aprovisionamiento SCIM y cierre de sesión único. Elimina a quienes salgan en **Members**.
+
+## Relacionado
+
+- Resumen y valores SP: [Inicio de sesión único (SSO)](/es/sso)
+- Ruta de recuperación para propietarios: [Si tu proveedor de identidad no está disponible](/es/sso/idp-down)
