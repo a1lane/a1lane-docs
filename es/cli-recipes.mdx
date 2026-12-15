@@ -1,0 +1,132 @@
+---
+title: "Recetas de tareas con la CLI"
+sidebarTitle: "Recetas de la CLI"
+description: "Recetas prácticas de extremo a extremo para la CLI postlane: compuerta de publicación en GitHub Actions por códigos de salida (0-3), monitoreo de eventos en vivo con --follow y recuperación de elementos que requieren atención."
+keywords: "recetas cli postlane, códigos de salida github actions, postlane events follow, publicación social ci cd, cli a1 lane"
+---
+
+Recetas prácticas construidas estrictamente con los comandos, opciones y códigos de salida documentados en la [Referencia de la CLI](/es/cli). Cada comando de `postlane` imprime JSON en stdout y termina con un código (`0`, `1`, `2` o `3`) que un script de shell o un pipeline de CI puede usar como compuerta.
+
+## 1. Compuerta de publicación en GitHub Actions (códigos de salida del 0 al 3)
+
+Usa un token de API de espacio de trabajo (`plt_…` con permisos `read`, `write` y `publish`) guardado como secreto del repositorio (`POSTLANE_TOKEN`) junto con `POSTLANE_WORKSPACE`. Pasa `--wait` y `--timeout` en `postlane create` (o `postlane status`) para que el trabajo espere hasta que cada destino se resuelva, y luego ramifica según los códigos de salida documentados:
+
+| Código de salida | Significado | Acción en el pipeline |
+| --- | --- | --- |
+| `0` | Listo: todos los destinos se resolvieron según lo solicitado. | Dar por aprobado el paso del flujo de trabajo. |
+| `1` | Error: la solicitud fue rechazada o falló; el JSON indica el motivo. | Marcar el flujo de trabajo como fallido e inspeccionar la salida JSON. |
+| `2` | Aún no ha terminado: todavía hay destinos activos cuando se agotó `--timeout`. | Volver a comprobar más tarde con `postlane status POST_ID --receipts --wait`. |
+| `3` | Requiere atención: un destino fallido, incierto o bloqueado, o una cuenta con problemas de estado. | Ejecutar `postlane attention` y avisar a una persona; nunca reenviar a ciegas una publicación incierta. |
+
+```yaml
+name: Publish release post
+
+on:
+  workflow_dispatch:
+    inputs:
+      caption:
+        description: "Post caption"
+        required: true
+      account_id:
+        description: "Connected account id (acc_...)"
+        required: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      POSTLANE_URL: https://a1lane.ai
+      POSTLANE_TOKEN: ${{ secrets.POSTLANE_TOKEN }}
+      POSTLANE_WORKSPACE: ${{ vars.POSTLANE_WORKSPACE }}
+    steps:
+      - name: Publish and wait for receipt settlement
+        run: |
+          set +e
+          postlane create \
+            --caption "${{ inputs.caption }}" \
+            --to "${{ inputs.account_id }}" \
+            --wait \
+            --timeout 300 > result.json
+          code=$?
+          cat result.json
+
+          case "$code" in
+            0)
+              echo "Every destination settled as asked."
+              exit 0
+              ;;
+            1)
+              echo "Request refused or failed; see JSON above."
+              exit 1
+              ;;
+            2)
+              echo "Still active after timeout; check later with postlane status --receipts --wait."
+              exit 2
+              ;;
+            3)
+              echo "Attention needed (failed, uncertain, blocked destination, or unhealthy account):"
+              postlane --pretty attention
+              exit 3
+              ;;
+            *)
+              exit "$code"
+              ;;
+          esac
+```
+
+Para crear primero un borrador y programar o publicar en un paso separado, pasa `--draft` en `postlane create`, luego publica el borrador guardado más adelante con `postlane publish --at 2026-11-07T09:00:00-08:00 POST_ID` y controla la compuerta con `postlane status POST_ID --receipts --wait --timeout 300`.
+
+## 2. Monitoreo del flujo de eventos en vivo (`--follow`)
+
+`postlane events` imprime el flujo de eventos del espacio de trabajo en JSON. Usa `--limit` para obtener una instantánea inicial, `--after` para reanudar desde un cursor conocido y `--follow` para seguir escuchando nuevos eventos.
+
+```bash
+export POSTLANE_URL=https://a1lane.ai
+export POSTLANE_TOKEN=plt_…
+export POSTLANE_WORKSPACE=ws-…
+
+# Read recent workspace events (pretty-printed for terminal inspection)
+postlane --pretty events --limit 20
+
+# Keep listening for new workspace events
+postlane events --follow
+
+# Resume listening after a specific cursor
+postlane events --after CURSOR --follow
+```
+
+Para entrega push con firmas HMAC-SHA256, reintentos automáticos y reenvío en lugar de un flujo de CLI de larga duración, consulta [Webhooks y estado de las cuentas](/es/webhooks).
+
+## 3. Sondear el estado de la cuenta y recuperar elementos que requieren atención
+
+Antes de un lanzamiento programado, ejecuta una comprobación en vivo en una cuenta en lugar de confiar en su última lectura con fecha del estado, y luego inspecciona o resuelve cualquier destino que requiera atención:
+
+```bash
+# Run a live connection check on one account
+postlane --pretty accounts probe acc_…
+
+# List posts with failed, uncertain or blocked destinations
+postlane --pretty attention
+
+# Show the full status and delivery receipts for one post
+postlane --pretty status post_… --receipts
+
+# For a failed destination (provably not published): retry safely
+postlane retry --destination dst_… post_…
+
+# For an Unconfirmed destination: probe and settle first instead of forcing a retry
+postlane resolve post_… dst_…
+
+# Only after checking the platform and accepting that a duplicate is possible:
+postlane retry --force --acknowledge --destination dst_… post_…
+```
+
+<Note>
+**Receta de entrada JSON por lotes omitida:** La [Referencia de la CLI](/es/cli) documenta `postlane batch [-h] [--wait] [--timeout TIMEOUT] source` ("Envía muchas publicaciones desde un archivo JSON e imprime el resumen agregado, o consulta un lote anterior por id"), pero la referencia activa no especifica el esquema del archivo JSON para `source`. Ejecuta `postlane batch -h` para ver la estructura de entrada actual en lugar de depender de un ejemplo no verificado.
+</Note>
+
+## Relacionado
+
+- Los 41 comandos, variables de entorno y códigos de salida: [Referencia de la CLI](/es/cli)
+- Entrega de webhooks firmados y reintentos: [Webhooks y estado de las cuentas](/es/webhooks)
+- Estados de entrega y recuperación de Unconfirmed: [Solución de problemas y recuperación](/es/troubleshooting)
