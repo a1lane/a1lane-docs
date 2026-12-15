@@ -240,7 +240,8 @@
               {
                 "group": "CLI",
                 "pages": [
-                  "cli"
+                  "cli",
+                  "cli-recipes"
                 ]
               }
             ]
