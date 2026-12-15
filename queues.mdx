@@ -1,6 +1,8 @@
 ---
 title: "Scheduling posts and using the calendar"
+sidebarTitle: "Schedules and calendar"
 description: "Posting schedules in local time, add-to-queue, slips and swaps, and the calendar: how scheduled posts are placed and when each one goes out."
+keywords: "posting schedule, queue, social media calendar, timezone slots, slips and swaps, a1 lane"
 ---
 
 Give each account its posting times. Queue a post and it takes the next free one.
@@ -16,3 +18,9 @@ Each connected account can carry a **posting schedule**: a timezone and times of
 ## For developers
 
 Add to queue is `mode: queue`. Swaps and manual times: `POST /posts/{id}/reschedule`. The calendar: `GET /calendar`. A schedule's timezone is an IANA name, for example `America/Los_Angeles`.
+
+## Related
+
+- Write posts, threads, first comments and repeats: [Compose](/composer)
+- Verify scheduled deliveries after they go out: [What your delivery status means](/delivery)
+- Queue depth limits per workspace: [How workspaces and billing work](/workspaces)
