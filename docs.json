@@ -10,85 +10,90 @@
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "Get started",
-        "groups": [
+        "language": "en",
+        "tabs": [
           {
-            "group": "Getting Started",
-            "pages": [
-              "index",
-              "quickstart"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "MCP",
-        "groups": [
-          {
-            "group": "MCP server",
-            "pages": [
-              "mcp/overview",
-              "mcp/authentication"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Clients",
-        "groups": [
-          {
-            "group": "Chat assistants",
-            "pages": [
-              "clients/claude",
-              "clients/chatgpt",
-              "clients/grok",
-              "clients/gemini-app",
-              "clients/le-chat",
-              "clients/copilot-studio",
-              "clients/notion"
+            "tab": "Get started",
+            "groups": [
+              {
+                "group": "Getting Started",
+                "pages": [
+                  "index",
+                  "quickstart"
+                ]
+              }
             ]
           },
           {
-            "group": "Editors and terminals",
-            "pages": [
-              "clients/cursor",
-              "clients/vscode",
-              "clients/gemini-cli",
-              "clients/codex-cli",
-              "clients/devin-desktop",
-              "clients/cline",
-              "clients/zed",
-              "clients/goose",
-              "clients/continue"
+            "tab": "MCP",
+            "groups": [
+              {
+                "group": "MCP server",
+                "pages": [
+                  "mcp/overview",
+                  "mcp/authentication"
+                ]
+              }
             ]
           },
           {
-            "group": "Automation and self-hosted",
-            "pages": [
-              "clients/zapier",
-              "clients/make",
-              "clients/n8n",
-              "clients/librechat",
-              "clients/any-client"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "API & CLI",
-        "groups": [
-          {
-            "group": "API",
-            "pages": [
-              "api-reference/introduction"
+            "tab": "Clients",
+            "groups": [
+              {
+                "group": "Chat assistants",
+                "pages": [
+                  "clients/claude",
+                  "clients/chatgpt",
+                  "clients/grok",
+                  "clients/gemini-app",
+                  "clients/le-chat",
+                  "clients/copilot-studio",
+                  "clients/notion"
+                ]
+              },
+              {
+                "group": "Editors and terminals",
+                "pages": [
+                  "clients/cursor",
+                  "clients/vscode",
+                  "clients/gemini-cli",
+                  "clients/codex-cli",
+                  "clients/devin-desktop",
+                  "clients/cline",
+                  "clients/zed",
+                  "clients/goose",
+                  "clients/continue"
+                ]
+              },
+              {
+                "group": "Automation and self-hosted",
+                "pages": [
+                  "clients/zapier",
+                  "clients/make",
+                  "clients/n8n",
+                  "clients/librechat",
+                  "clients/any-client"
+                ]
+              }
             ]
           },
           {
-            "group": "CLI",
-            "pages": [
-              "cli"
+            "tab": "API & CLI",
+            "groups": [
+              {
+                "group": "API",
+                "pages": [
+                  "api-reference/introduction"
+                ]
+              },
+              {
+                "group": "CLI",
+                "pages": [
+                  "cli"
+                ]
+              }
             ]
           }
         ]
@@ -97,13 +102,13 @@
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
+          "anchor": "A1 Lane",
+          "href": "https://a1lane.ai",
+          "icon": "house"
         },
         {
           "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
+          "href": "https://a1lane.ai/blog",
           "icon": "newspaper"
         }
       ]
@@ -117,13 +122,13 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "href": "mailto:support@a1lane.ai"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Open the app",
+      "href": "https://a1lane.ai"
     }
   },
   "contextual": {
@@ -140,9 +145,9 @@
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "x": "https://x.com/a1laneai",
+      "github": "https://github.com/a1lane",
+      "linkedin": "https://www.linkedin.com/company/a1lane"
     }
   }
 }
