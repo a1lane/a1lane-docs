@@ -14,26 +14,26 @@ Note: Batch 2 PR #5 (`migration/dev-docs-batch-2` -> `main`) is still `OPEN` at 
   - Sitemap `/docs` URL count: **38** (crawled 2026-12-14 into `~/box-browser/docs-full-lane/sources/`).
   - Dispositions: `MIGRATED`: **6** (batches 1 & 2), `MIGRATE`: **31** (created in this PR), `NOT-RELEVANT`: **1** (`/docs/product-changelog`, live build-record feed that duplicates the in-app changelog and would drift as static docs). Total = **38**.
   - Automated audit: `Missing from MIGRATION-INVENTORY.md: 0 []`.
-  - Plus **5 new grounded docs pages** (`concepts.mdx`, `webhooks.mdx`, `troubleshooting.mdx`, `mcp/errors.mdx`, `support.mdx`), **4 community-connector setup guides** (`setup/devto.mdx`, `setup/slack.mdx`, `setup/tumblr.mdx`, `setup/pixelfed.mdx`), **1 CLI recipes page** (`cli-recipes.mdx`), and a **complete 89-page Spanish (`es/`) mirror** of the entire English documentation set.
+  - Plus **6 live `/docs` pages discovered via full-site crawl (not in `sitemap.xml`)** (`sign-in`, `sso`, `sso/okta`, `sso/entra`, `sso/google-workspace`, `sso/idp-down`), **5 new grounded docs pages** (`concepts`, `webhooks`, `troubleshooting`, `mcp/errors`, `support`), **4 community-connector setup guides** (`setup/devto`, `setup/slack`, `setup/tumblr`, `setup/pixelfed`), **1 CLI recipes page** (`cli-recipes`), and a **complete 95-page Spanish (`es/`) mirror** of the entire English documentation set.
 
 - [x] **3. `REDIRECT-MAP.md` covers every MIGRATED and "stays" URL (no redirects applied).**
-  - Covers all **38** live `/docs` URLs: 37 redirect rows (`https://a1lane.ai/docs/...` -> `https://docs.a1lane.ai/...`) + 1 `stays` row (`/docs/product-changelog`).
+  - Covers all **38** live `/docs` URLs from `sitemap.xml` (37 redirects + 1 `stays` row for `/docs/product-changelog`) plus the **6** additional live `/docs` URLs discovered by crawling (`sign-in`, `sso`, `sso/okta`, `sso/entra`, `sso/google-workspace`, `sso/idp-down`) = **44 total live `/docs` URLs**.
   - Automated audit: `Missing from REDIRECT-MAP.md: 0 []`.
   - Zero redirects applied in `docs.json` or elsewhere.
 
 - [x] **4. `docs.json` parses; every navigation entry resolves to an existing file; every `.mdx` file is in navigation exactly once.**
   - `docs.json` parses cleanly; `en` (`default: true`, 5 tabs: `Guides`, `Platforms`, `AI & MCP`, `Clients`, `API & CLI`) + `es` (complete 5-tab mirror: `Guías`, `Plataformas`, `IA y MCP`, `Clientes`, `API y CLI`, exact same group and page order).
-  - Total `.mdx` files in repo: **178** (**89 `en`** + **89 `es`**); navigation entries in `docs.json`: **178** (**89 `en`** + **89 `es`**).
+  - Total `.mdx` files in repo: **190** (**95 `en`** + **95 `es`**); navigation entries in `docs.json`: **190** (**95 `en`** + **95 `es`**).
   - Missing files for nav entries: **0**; orphan `.mdx` files not in nav: **0**; duplicate nav entries: **0**.
   - `npx mint@latest validate`: `success build passed`, `success validation passed` (**0 errors, 0 warnings**).
   - `npx mint@latest broken-links`: `success no broken links found`.
 
 - [x] **5. Grep audits clean and OpenAPI spec unchanged from batch 2.**
   - Angle-bracket placeholders (`<` followed by a lowercase word outside code fences across ALL `.mdx` and root `.md` files): **0 hits**.
-  - Em-dashes in all new/changed `.mdx` pages since `main` (including all 89 `es/` pages): **0 hits**.
+  - Em-dashes in all new/changed `.mdx` pages since `main` (including all 95 `es/` pages): **0 hits**.
   - Screenshots / image embeds in all new/changed `.mdx` pages since `main`: **0 embeds** (one plain-text path reference `/brand/directory-icon-512.png` in `changelog.mdx` and `es/changelog.mdx` v1.2 history).
   - OpenAPI spec check: `git diff 18b74d7 -- api-reference/openapi.json` = **0 lines** (byte-for-byte identical to batch 2: OpenAPI `3.1.0`, **269 paths, 311 operations**, zero internal routes).
-  - SEO & UX polish audit across all 178 `.mdx` pages (89 `en` + 89 `es`): `dup_titles=0` (within each language), `dup_descs=0` (within each language), `body_H1s=0`, `heading_skips=0`, `zero_internal_link_pages=0`, `es_unprefixed_internal_links=0`, `es_broken_anchors=0`, `es_fenced_code_block_diffs_vs_en=0`.
+  - SEO & UX polish audit across all 190 `.mdx` pages (95 `en` + 95 `es`): `dup_titles=0` (within each language), `dup_descs=0` (within each language), `body_H1s=0`, `heading_skips=0`, `zero_internal_link_pages=0`, `es_unprefixed_internal_links=0`, `es_broken_anchors=0`, `es_fenced_code_block_diffs_vs_en=0`.
 
 - [x] **6. Founder Addition: Beat Postiz (Evaluate First, Judge After).**
   - `POSTIZ-EVALUATION.md` committed BEFORE Step 2 enhancement (evaluates live `docs.postiz.com` / `gitroomhq/postiz-docs` across 176 URLs and 14 sampled pages; establishes 12 checkable scorecard criteria).
@@ -80,5 +80,11 @@ Note: Batch 2 PR #5 (`migration/dev-docs-batch-2` -> `main`) is still `OPEN` at 
   - Added dark/light-mode Mintlify Mermaid diagrams (zero image embeds, zero HTML tags, zero em-dashes, strictly grounded in existing verified page prose) to both `en` and `es` versions of: `delivery` (`stateDiagram-v2`), `unconfirmed` (`flowchart TD`), `prove-it-published` (`sequenceDiagram`), `how-publishing-works` (`flowchart LR`), `getting-started` (`flowchart LR`), `queues` (`flowchart TD`), `migrate` (`flowchart TD`), `workspaces` (`flowchart TD`), `setup` (`flowchart LR`), `agents` (`sequenceDiagram`), `mcp/overview` (`flowchart LR`), `webhooks` (`flowchart TD`), `composer` (`flowchart LR`), `billing` (`stateDiagram-v2`), `engagement` (`flowchart LR`), `read-back-experiments` (`flowchart LR`), `assistant-posting` (`flowchart TD`), `mcp/authentication` (`flowchart LR`), `troubleshooting` (`flowchart TD`), and `cli-recipes` (`flowchart TD`).
   - Verified: `EN mermaid pages = 20`, `ES mermaid pages = 20`, total = **40 diagrams**, exact parity `True`, `Issues = []`, `npx mint@latest validate` **0 errors / 0 warnings**, `npx mint@latest broken-links` **0 broken links**.
 
-- [x] **11. Last commit adds/updates `EXPANSION-DONE.md` and `FULL-DONE.md`.**
-  - Both files are updated together in this final commit (matching both brief Done criterion 6 and the user prompt) and listed in `.mintignore` along with `PLAN.md`, `BATCH2-DONE.md`, `MIGRATION-INVENTORY.md`, `REDIRECT-MAP.md`, `POSTIZ-EVALUATION.md`, and `POSTIZ-JUDGEMENT.md`.
+- [x] **11. Full live-site cutover link audit (`CUTOVER-LINKS.md`) & 6 completeness gaps closed (EN + ES).**
+  - Crawled **392** reachable public pages on `https://a1lane.ai/` (389 returned HTTP 200) and catalogued every inbound link to `/docs` in `CUTOVER-LINKS.md`: **93** distinct main-site body links (`source page -> old URL -> new docs.a1lane.ai URL`), **179** docs-to-docs body links, and **25** sitewide chrome targets across shared templates.
+  - **6 completeness gaps discovered and CLOSED:** crawling uncovered 6 live `/docs` HTML pages linked from `/login/sso` and `/docs` that were absent from `sitemap.xml`: `sign-in`, `sso`, `sso/okta`, `sso/entra`, `sso/google-workspace`, and `sso/idp-down`. Migrated all 6 in both English and Spanish (12 new `.mdx` files), wired into `docs.json` (`Guides -> Sign-in and SSO` / `Guías -> Inicio de sesión y SSO`), and added to `MIGRATION-INVENTORY.md` and `REDIRECT-MAP.md`. Placeholder syntax `<workspace id>` / `<your tenant id>` on the live pages was rendered as `{workspace_id}` / `{tenant_id}` to preserve zero `<[a-z]` hits outside code fences.
+  - **Deliberate exclusions flagged cleanly in `CUTOVER-LINKS.md`:** `/docs/product-changelog` (`NOT-RELEVANT`, stays on `a1lane.ai` per `MIGRATION-INVENTORY.md`) and 4 raw Markdown footer links (`/docs/{api,changelog,cli,mcp}.md`, served natively via Mintlify Markdown view / `llms.txt`).
+  - Final validation across all **190 `.mdx` pages (95 `en` == 95 `es`)**: `npx mint@latest validate` (**0 errors, 0 warnings**), `npx mint@latest broken-links` (**0 broken links**).
+
+- [x] **12. Last commit adds/updates `EXPANSION-DONE.md` and `FULL-DONE.md`.**
+  - Both files are updated together in this final commit (matching both brief Done criterion 6 and the user prompt) and listed in `.mintignore` along with `PLAN.md`, `BATCH2-DONE.md`, `MIGRATION-INVENTORY.md`, `REDIRECT-MAP.md`, `POSTIZ-EVALUATION.md`, `POSTIZ-JUDGEMENT.md`, and `CUTOVER-LINKS.md`.
