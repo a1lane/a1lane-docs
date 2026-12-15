@@ -17,7 +17,9 @@ Imports run from the workspace's **Import posts** page. The file's type is recog
 - **Rejected**: with the reason and a downloadable CSV of those rows.
 - **Already imported**: re-importing the same file changes nothing.
 
-Every receipt says: "Imported from the source tool on the import date. Content and schedule were copied from your source export. A1 Lane has NOT verified these posts with the platforms; delivery verification happens at publish time, as with any post."
+<Note>
+**Import provenance notice:** Every imported post's receipt records that content and schedule were copied from your source export on the import date, and that A1 Lane has NOT verified these posts with the platforms; delivery verification happens at publish time, as with any post.
+</Note>
 
 For developers: `POST /api/v1/workspaces/{ws}/imports/preview` then `POST /api/v1/workspaces/{ws}/imports/{id}/commit`.
 
@@ -55,12 +57,22 @@ Buffer has **no export of its queue**, so there is no one-click Buffer migration
 
 ## Later
 
-Later offers no export of scheduled posts, so there is no Later importer; this is a manual checklist.
+Later offers no export of scheduled posts, so there is no Later importer; use this manual checklist:
 
-1. In Later, open the Media Library and download the photos and videos your scheduled posts use.
-2. Open Later's Calendar and copy each post's caption and date/time into the A1 Lane CSV template (columns: `caption`, `destinations`, `scheduled_at`, `media_url`). Use your connected `@handle` in `destinations`.
-3. Put each file at a public https link (or upload it to the A1 Lane library and use its `media_id`).
-4. Import the CSV here with source "CSV", declare the timezone your Later calendar uses, preview, and commit. Past times become drafts; nothing publishes until it validates.
+<Steps>
+  <Step title="Download media from Later">
+    In Later, open the Media Library and download the photos and videos your scheduled posts use.
+  </Step>
+  <Step title="Copy posts into the A1 Lane CSV template">
+    Open Later's Calendar and copy each post's caption and date/time into the A1 Lane CSV template (columns: `caption`, `destinations`, `scheduled_at`, `media_url`). Use your connected `@handle` in `destinations`.
+  </Step>
+  <Step title="Reference your media files">
+    Put each file at a public https link, or upload it to the A1 Lane library and use its `media_id`.
+  </Step>
+  <Step title="Preview and commit">
+    Import the CSV in A1 Lane with source "CSV", declare the timezone your Later calendar uses, preview, and commit. Past times become drafts; nothing publishes until it validates.
+  </Step>
+</Steps>
 
 ## Metricool and Postiz
 
