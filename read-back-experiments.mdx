@@ -36,6 +36,15 @@ The same method for every platform:
 4. Compare the visibility we asked for with the visibility the platform reports.
 5. Where possible, also check the post from a signed-out browser (the human check).
 
+```mermaid
+flowchart LR
+    S1["1. Publish to controlled account"] --> S2["2. Record publish response"]
+    S2 --> S3["3. Read back via official API by ID"]
+    S3 --> S4["4. Compare requested vs reported visibility"]
+    S4 --> S5["5. Signed-out browser check"]
+    S5 --> Out["Dated public evidence record"]
+```
+
 - **LinkedIn:** LinkedIn accepts the post and returns its ID. LinkedIn posts are delivered, but LinkedIn doesn't let us read them back, so its receipts say Delivered (limited) and don't claim the live post was checked. No dated experiment is recorded in this table.
 - **Telegram:** Telegram confirms sending, but A1 Lane cannot check the post afterward. No dated experiment is recorded in this table.
 

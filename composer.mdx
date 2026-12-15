@@ -7,6 +7,22 @@ keywords: "compose, threads, first comment, utm tags, link shortening, repeating
 
 What Compose can do beyond a caption and a file.
 
+```mermaid
+flowchart LR
+    Base["Caption and Media"] --> Addons
+
+    subgraph Addons["Optional add-ons"]
+        AI["AI assist (photo/video or link/text)"]
+        TF["Threads and First comment"]
+        UL["UTM tags and Bitly/Dub links"]
+        PM["YouTube thumbnail / IG Reel audio"]
+        RC["Repeat cadence"]
+    end
+
+    Addons --> Val["Per-platform validation"]
+    Val --> Out["Publish and Receipt (add-on failure flags receipt, never resends post)"]
+```
+
 ## First comment
 
 Set a first comment per post or per account. It posts once the post is published there, as its own step. If it fails, the receipt is flagged and the post is never sent again.

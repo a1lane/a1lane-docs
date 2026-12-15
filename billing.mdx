@@ -59,6 +59,28 @@ A1 Lane schedules posts and video to YouTube, Instagram, Facebook Pages, X, Pint
 Tax is calculated at checkout. Checkout asks for your full billing address to calculate it.
 </Note>
 
+```mermaid
+stateDiagram-v2
+    state "Sign up (no card, clock paused)" as signup
+    state "First account connected (30-day trial)" as trial
+    state "Paid plan (Solo, Team, Pro, Agency)" as paid
+    state "Free ($0, 3 accounts)" as free
+    state "7-day grace period (publishing continues)" as grace
+    state "Publishing paused" as paused
+
+    [*] --> signup
+    signup --> trial : Connect first account
+    trial --> paid : Choose a paid plan
+    trial --> free : Trial ends (no card charged)
+    free --> paid : Choose a paid plan anytime
+    paid --> free : Cancel (active until period end)
+    paid --> grace : Payment fails (Stripe retries)
+    grace --> paid : Payment succeeds
+    grace --> paused : Still unpaid after 7 days
+    paused --> paid : Payment succeeds
+    paused --> free : Retries exhausted (3 accounts keep posting)
+```
+
 ## Billing FAQ
 
 ### What happens when the trial ends?

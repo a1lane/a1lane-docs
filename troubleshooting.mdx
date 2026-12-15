@@ -7,6 +7,30 @@ keywords: "troubleshooting, failed post, unconfirmed receipt, reconnect account,
 
 Use this guide to diagnose why a post did not go live, recover an Unconfirmed delivery without creating duplicates, reconnect an expired account, or resolve billing and API errors.
 
+```mermaid
+flowchart TD
+    Root{"What happened?"}
+
+    Root --> B1["Couldn't publish"]
+    B1 --> B1a["Fix rule or limit"]
+    B1a --> B1b["Safe retry"]
+
+    Root --> B2["Unconfirmed"]
+    B2 --> B2a["Never auto-retry (5 probes)"]
+    B2a --> B2b["Probe or check platform"]
+
+    Root --> B3["Needs finishing in platform"]
+    B3 --> B3a["Open handoff pack"]
+    B3a --> B3b["Finish in app"]
+
+    Root --> B4["Account stopped posting"]
+    B4 --> B4a["Run probe"]
+    B4a --> B4b["Reconnect in browser"]
+
+    Root --> B5["Paused"]
+    B5 --> B5a["Check 7-day billing grace, manual pause, or X $10 hard cap"]
+```
+
 ## A post says "Couldn't publish"
 
 **Couldn't publish** (`failed`) means nothing was published to that destination. It is safe to fix the cause and retry.

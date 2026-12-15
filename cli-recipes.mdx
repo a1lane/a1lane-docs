@@ -18,6 +18,19 @@ Use a workspace API token (`plt_…` with `read`, `write` and `publish` scopes) 
 | `2` | Not done yet: destinations are still active when `--timeout` elapsed. | Re-check later with `postlane status POST_ID --receipts --wait`. |
 | `3` | Attention needed: a failed, uncertain or blocked destination, or an unhealthy account. | Run `postlane attention` and alert a person; never blindly re-send an uncertain post. |
 
+```mermaid
+flowchart TD
+    Cmd["postlane create --wait --timeout 300"]
+    Cmd --> E0["Exit 0: Settled"]
+    E0 --> A0["Pass job"]
+    Cmd --> E1["Exit 1: Error"]
+    E1 --> A1["Fail job, inspect JSON"]
+    Cmd --> E2["Exit 2: Still active"]
+    E2 --> A2["Re-check with postlane status --receipts --wait"]
+    Cmd --> E3["Exit 3: Attention needed"]
+    E3 --> A3["Run postlane attention, alert human"]
+```
+
 ```yaml
 name: Publish release post
 

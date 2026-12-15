@@ -43,6 +43,20 @@ It shows as "unavailable from the platform" with the reason. Never as zero. Tota
 
 Read 8 times after you publish: at 6 hours, then days 1, 3, 7, 14, 30, 60 and 90. Every number shows when it was read.
 
+```mermaid
+flowchart LR
+    P["Published"] --> R1["6 hours"]
+    R1 --> R2["Day 1"]
+    R2 --> R3["Day 3"]
+    R3 --> R4["Day 7"]
+    R4 --> R5["Day 14"]
+    R5 --> R6["Day 30"]
+    R6 --> R7["Day 60"]
+    R7 --> R8["Day 90"]
+    P -.->|Priority| N1["Publishing and delivery checks take priority"]
+    P -.->|Missing data| N2["Missing metrics shown as unavailable, never zero"]
+```
+
 ### When each platform is read
 
 - **On the schedule above:** Bluesky, DEV (unofficial), Facebook Pages, Instagram, Mastodon, Pinterest, TikTok, YouTube.

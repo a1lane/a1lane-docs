@@ -26,6 +26,13 @@ Treat the token like a password: anyone holding it can act in that workspace unt
 
 **One workspace per token.** A token is created inside one workspace and works only there. For another workspace, create a token there.
 
+```mermaid
+flowchart LR
+    OAuth["Assistants: OAuth 2.1 + PKCE S256"] -->|"/.well-known/oauth-authorization-server"| Workspace["One workspace per token"]
+    Token["Scripts / non-OAuth clients: Workspace token plt_..."] -->|"Authorization: Bearer"| Workspace
+    Workspace --> Scopes["Scopes: read → write → publish (+ standalone accounts)"]
+```
+
 ### Scopes
 
 Each scope adds to the one before it, except account management, which stands alone.

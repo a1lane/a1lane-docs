@@ -43,6 +43,24 @@ These are the names the sign-in page uses when you grant access:
 
 If your workspace requires approval, a person must approve the post in A1 Lane before it can publish.
 
+```mermaid
+flowchart TD
+    subgraph Browser["Browser-only (human)"]
+        Connect["Connect social accounts"]
+        Approve["Approve posts (when required)"]
+    end
+
+    subgraph Assistant["Assistant via OAuth 2.1"]
+        Read["read (view accounts, posts, receipts)"]
+        Write["write (drafts and media, default)"]
+        Publish["publish (schedule/publish, subject to approvals)"]
+        Accounts["accounts (disconnect accounts only)"]
+        Read --> Write --> Publish
+    end
+
+    Publish -.->|"when approval required"| Approve
+```
+
 ## What the assistant can do
 
 With A1 Lane connected, an assistant can:
