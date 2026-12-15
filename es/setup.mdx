@@ -9,6 +9,20 @@ Elige tu plataforma. La mayoría de las guías tienen tres pasos: pulsa **Connec
 
 Todas las rutas de conexión terminan igual: A1 Lane verifica la credencial contra la plataforma antes de guardar nada y luego la cifra en reposo. Nunca tienes que crear una app de desarrollador ni una clave de API para las plataformas con OAuth.
 
+```mermaid
+flowchart LR
+    OAuth["Consentimiento OAuth (YouTube, Instagram, Facebook Pages, X, LinkedIn, Pinterest, Threads, TikTok, Slack, Tumblr)"]
+    Handle["Aprobación por usuario o sitio (Bluesky, Mastodon, Pixelfed, WordPress)"]
+    Secret["Webhook, token de bot o clave de API (Discord, Telegram, DEV)"]
+    Verify["Verificar contra la plataforma"]
+    Encrypt["Cifrar en reposo"]
+
+    OAuth --> Verify
+    Handle --> Verify
+    Secret --> Verify
+    Verify --> Encrypt
+```
+
 ## Las 12 plataformas
 
 | Plataforma | Estado | Cómo se conecta |

@@ -30,6 +30,16 @@ A1 Lane busca la publicación varias veces, con intervalos cada vez más largos.
 - **Definitivamente no está allí.** El recibo cambia a **Couldn't publish** y un reintento normal es seguro.
 - **Sigue sin poderse determinar.** El recibo permanece en **Unconfirmed**. Comprueba la plataforma antes de enviar de nuevo.
 
+```mermaid
+flowchart TD
+    A["Respuesta de publicación perdida"] --> B["Recibo de entrega en Unconfirmed (nunca se reintenta automáticamente)"]
+    B --> C["Hasta 5 sondeos automáticos (1m, 5m, 30m, 1h, 6h)"]
+    C --> D{"¿Qué encontraron los sondeos?"}
+    D -->|Encontrada| E["Recibo actualizado a Verified live (no se reenvía nada)"]
+    D -->|Definitivamente no está allí| F["Recibo cambiado a Couldn't publish (reintento normal seguro)"]
+    D -->|Sigue sin poderse determinar| G["Permanece en Unconfirmed (una persona comprueba la plataforma)"]
+```
+
 ## Cómo busca A1 Lane la publicación, por plataforma
 
 | Plataforma | Cuando se pierde la respuesta |

@@ -11,6 +11,19 @@ Las importaciones se ejecutan desde la página **Import posts** del espacio de t
 
 ## Qué ocurre con cada fila
 
+```mermaid
+flowchart TD
+  U["Subir CSV (hasta 5 MB, 2,000 filas) o ZIP de Buffer"] --> P["Vista previa y validación (zona horaria, asignación de @handle, multimedia https)"]
+  P --> R1["Programada (hora futura + cuenta asignada)"]
+  P --> R2["Borrador (hora pasada o ausente)"]
+  P --> R3["Aparcada (horario de verano ambiguo)"]
+  P --> R4["Rechazada (CSV descargable)"]
+  P --> R5["Ya importada (sin cambios)"]
+  R1 --> C["Confirmar"]
+  R2 --> C
+  R3 -->|"Tras tu decisión"| C
+```
+
 - **Programada**: solo con una fecha futura legible y una cuenta conectada coincidente.
 - **Borrador**: las horas en el pasado pasan a ser borradores etiquetados como "was due …" y nunca se publican al importar; una hora ausente o ilegible también convierte la fila en borrador indicando el motivo.
 - **Aparcadas para tu decisión**: una hora que un cambio de horario de verano vuelve ambigua queda en espera hasta que elijas.

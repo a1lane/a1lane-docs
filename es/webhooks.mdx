@@ -43,6 +43,19 @@ Cada payload lleva un campo `id` (también enviado en la cabecera `X-A1Lane-Id`)
 - **Después de 7 fallos:** la entrega se marca como `failed` y deja de reintentarse automáticamente. Las entregas resueltas se conservan durante **30 días**.
 - **Receptores deshabilitados o eliminados (suscripciones):** una suscripción que falla de forma continua durante 5 días pasa a `disabled` y se notifica a los propietarios del espacio de trabajo; `POST …/enable` la vuelve a activar sin reenviar eventos pasados. Un `410` desde tu receptor finaliza la suscripción de inmediato sin enviar correo electrónico.
 
+```mermaid
+flowchart TD
+  E["Evento del espacio de trabajo"] --> S["JSON POST + HMAC-SHA256 X-A1Lane-Signature"]
+  S --> Q{"¿2xx en 10 s?"}
+  Q -->|"Sí"| D["delivered (registro de 30 días, reenvío devuelve 409)"]
+  Q -->|"HTTP 410 (suscripción)"| G["Suscripción finalizada de inmediato"]
+  Q -->|"No"| R["6 reintentos: 1 m, 5 m, 30 m, 2 h, 6 h, 12 h (~20,6 h)"]
+  R -->|"2xx"| D
+  R -->|"Sigue fallando (7 intentos)"| F["failed (registro de 30 días, reenvío manual)"]
+  F -->|"Reenvío manual"| S
+  F -->|"5 días de fallos continuos (suscripción)"| X["Suscripción deshabilitada (aviso a propietarios)"]
+```
+
 ### Inspeccionar y reenviar entregas
 
 Los propietarios y administradores pueden ver las entregas en **Settings → API & Webhooks**, o llamar a la REST API:

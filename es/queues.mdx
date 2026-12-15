@@ -15,6 +15,17 @@ Cada cuenta conectada puede tener un **horario de publicación**: una zona horar
 - **Los intercambios** son explícitos: intercambia los horarios de dos publicaciones, mueve una publicación a la siguiente franja libre o establece una hora manual desde la página de la publicación.
 - El **calendario** muestra las publicaciones de cada día y las franjas de cada cuenta, ocupadas o libres; la vista de **cola** de la cuenta muestra las próximas franjas con sus publicaciones.
 
+```mermaid
+flowchart TD
+  A["Añadir a la cola"] --> B["Siguiente franja libre en hora local"]
+  B --> C{"¿Tiene hora manual?"}
+  C -->|"Sí"| D["La hora manual gana (conserva la hora y ocupa la franja si coincide)"]
+  C -->|"No"| E{"¿Lista al llegar su franja?"}
+  E -->|"Sí"| F["Publicar"]
+  E -->|"No: borrador, aprobación o retenida"| G["Se desplaza a la siguiente franja libre (las demás conservan sus franjas)"]
+  G --> E
+```
+
 ## Para desarrolladores
 
 Añadir a la cola es `mode: queue`. Intercambios y horas manuales: `POST /posts/{id}/reschedule`. El calendario: `GET /calendar`. La zona horaria de un horario es un nombre IANA, por ejemplo `America/Los_Angeles`.

@@ -24,6 +24,21 @@ Que un programador diga "enviado" solo prueba que salió una solicitud. Para pro
 | ¿Es la publicación que querías? | Lo que informa la plataforma, comparado con lo que se envió |
 | ¿Cuándo se comprobó esto? | La hora de la lectura, guardada con el registro |
 
+```mermaid
+sequenceDiagram
+    participant Caller as Usuario / Asistente / API
+    participant A1 as A1 Lane
+    participant Platform as API de la plataforma
+
+    Caller->>A1: Programar o enviar publicación
+    A1->>Platform: Enviar solicitud de publicación
+    Platform-->>A1: Aceptada (devuelve ID de publicación)
+    A1->>Platform: Lectura de vuelta por ID
+    Platform-->>A1: Existe la publicación + visibilidad observada + contenido
+    A1-->>Caller: Recibo de entrega Verified live (con hora de lectura)
+    Note over A1,Platform: Sin lectura de vuelta (Telegram, LinkedIn), el recibo dice Delivered (limited) e indica qué tiene en su lugar.
+```
+
 ## Programa una publicación y prueba que llegó
 
 Una tarea, contada de tres maneras. Cada columna termina en el mismo estado: el destino queda **Verified live** solo después de que A1 Lane lee la publicación de vuelta desde la plataforma.

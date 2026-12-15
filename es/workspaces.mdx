@@ -33,6 +33,26 @@ Durante la prueba puedes crear hasta 3 espacios de trabajo. Los planes de pago n
 
 Algunos límites se agrupan en toda la cuenta; uno pertenece a cada espacio de trabajo.
 
+```mermaid
+flowchart TD
+    Account["Cuenta de facturación: 1 plan + prueba de 30 días (empieza con la primera cuenta)"]
+
+    subgraph Shared["Compartido en toda la cuenta"]
+        Connected["Cuentas conectadas"]
+        People["Personas (cuentan una sola vez)"]
+        Media["Almacenamiento multimedia"]
+    end
+
+    subgraph Workspaces["Espacios de trabajo aislados"]
+        BrandA["Marca A: profundidad de cola propia"]
+        BrandB["Marca B: profundidad de cola propia"]
+        ClientC["Cliente C: profundidad de cola propia"]
+    end
+
+    Account --> Shared
+    Shared --> Workspaces
+```
+
 | Límite | Grupo | Cómo se cuenta |
 | --- | --- | --- |
 | **Cuentas conectadas** | Compartido en toda la cuenta | Un total entre todos los espacios de trabajo de tu cuenta, repartido entre ellos como prefieras (por ejemplo, 4 en Marca A + 3 en Marca B + 2 en Cliente C = 9 cuentas conectadas). |

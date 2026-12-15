@@ -29,6 +29,13 @@ Cada herramienta anterior tiene su propia página de referencia con entradas y a
 
 ## La cadena: borrador, programación y recibo
 
+```mermaid
+flowchart LR
+  C["Cliente (OAuth 2.1 o token Bearer)"] -->|"POST /mcp/v1"| D["save_draft (permiso write)"]
+  D --> P["publish_post (permiso publish)"]
+  P --> R["get_receipt (verificado con lectura de vuelta)"]
+```
+
 ```json
 {
   "save_draft": {

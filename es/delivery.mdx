@@ -30,6 +30,29 @@ Ejemplos del motivo concreto que acompaña a un resultado **Delivered (limited)*
 
 **Una respuesta ausente por sí sola no prueba un fallo.** Si el recibo dice Unconfirmed, comprueba la plataforma antes de intentarlo de nuevo. Por plataforma: [Cómo confirma cada plataforma tu publicación](/es/receipts-by-platform). Consulta también [Por qué una publicación puede decir que se publicó cuando no lo hizo](/es/unconfirmed).
 
+```mermaid
+stateDiagram-v2
+    state "pending / deferred" as queued
+    state "Sending or checking (in_progress)" as sending
+    state "Verified live" as verified
+    state "Delivered (limited)" as limited
+    state "Needs finishing in platform" as handoff
+    state "Couldn't publish (reintentable)" as failed
+    state "Unconfirmed" as unconfirmed
+
+    [*] --> queued
+    queued --> sending : Listo para enviar
+    sending --> verified : La lectura de vuelta confirma la publicación
+    sending --> limited : Aceptada sin lectura de vuelta
+    sending --> handoff : Enviada a la bandeja de entrada
+    handoff --> verified : La lectura de vuelta confirma que terminó
+    sending --> failed : Comprobadamente no publicada
+    failed --> queued : Reintento
+    sending --> unconfirmed : Respuesta ausente o perdida
+    unconfirmed --> verified : El sondeo de resolución la encuentra
+    unconfirmed --> failed : El sondeo de resolución confirma ausencia
+```
+
 ## Detalles técnicos
 
 Un destino figura como **publicado** solo cuando la plataforma lo confirma mediante lectura de vuelta, con dos excepciones etiquetadas, cada una mostrada como **Delivered (limited)**: Telegram no tiene lectura de vuelta, por lo que un destino de Telegram figura como publicado con la propia respuesta de envío de Telegram (`evidence_kind = send_response`), y una respuesta perdida de Telegram permanece en `uncertain` hasta que un propietario o administrador del espacio de trabajo fuerza un reintento o la marca como resuelta; y LinkedIn entrega la publicación y devuelve su ID, pero no nos permite leerla de vuelta, por lo que sus recibos registran esa respuesta y no afirman que se haya comprobado la publicación en vivo.

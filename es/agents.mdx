@@ -21,6 +21,29 @@ Una **cuenta conectada** es el perfil social que vinculaste en la página **Conn
 get_analytics → list_accounts → save_draft → publish_post → get_receipt
 ```
 
+```mermaid
+sequenceDiagram
+  participant U as Usuario
+  participant A as Asistente
+  participant M as A1 Lane MCP
+  participant P as API de la plataforma
+
+  U->>A: Pedir un borrador de publicación
+  A->>M: get_analytics y list_accounts
+  M-->>A: Mejores horarios, resúmenes de entrega y cuentas conectadas
+  A->>M: save_draft (no se envía nada)
+  M-->>A: Borrador guardado con post_id
+  A-->>U: Mostrar borrador y esperar confirmación
+  U->>A: Confirmar para programar
+  A->>M: publish_post (requiere permiso publish)
+  M->>P: Enviar publicación y hacer lectura de vuelta
+  P-->>M: Respuesta de la plataforma y resultado de lectura de vuelta
+  M-->>A: Publicación programada o publicada
+  A->>M: get_receipt
+  M-->>A: Recibo verificado o Delivered (limited)
+  A-->>U: Informar recibo de entrega y enlace
+```
+
 ## Una publicación, de principio a fin
 
 Las cinco llamadas siguientes son las que hace tu asistente. Los argumentos siguen los esquemas de la [referencia MCP](/es/mcp/overview); el destino es Mastodon, porque es la primera publicación que un nuevo desarrollador puede reproducir sin pasar por una revisión de aplicación de plataforma.

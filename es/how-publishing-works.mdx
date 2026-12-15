@@ -15,6 +15,16 @@ Cuando programas una publicación, A1 Lane la envía a través de la propia API 
 2. **Anclar.** Los recibos son un registro de puntos de control para cada cuenta a la que va una publicación, así que un reinicio retoma el paso donde se detuvo, no la publicación entera.
 3. **Confirmar.** Donde la plataforma lo permite, A1 Lane lee la publicación de vuelta y registra lo que informa la plataforma; donde no puede, el recibo dice **Delivered (limited)** e indica qué tiene en su lugar.
 
+```mermaid
+flowchart LR
+    S1["1. Enviar / subir medios"] --> S2["2. Guardar ancla (sesión de subida, ID del contenedor, ID del medio, clave de registro, Idempotency-Key)"]
+    S2 --> S3["3. Confirmar por lectura de vuelta"]
+    S3 -->|Lectura de vuelta confirma| V["Verified live"]
+    S3 -->|Sin lectura de vuelta| L["Delivered (limited)"]
+    S3 -->|Respuesta perdida| U["Unconfirmed (nunca se reintenta automáticamente)"]
+    U -.->|Comprueba o retoma desde el ancla| S2
+```
+
 ## YouTube
 
 ### Cómo se envía
