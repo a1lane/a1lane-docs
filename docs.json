@@ -101,7 +101,11 @@
                 "pages": [
                   "setup/discord",
                   "setup/telegram",
-                  "setup/wordpress"
+                  "setup/wordpress",
+                  "setup/devto",
+                  "setup/slack",
+                  "setup/tumblr",
+                  "setup/pixelfed"
                 ]
               }
             ]

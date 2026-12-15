@@ -1,0 +1,100 @@
+---
+title: "How to connect Slack"
+sidebarTitle: "Slack"
+description: "Connect a Slack channel to A1 Lane in three steps, see requested OAuth permissions, and understand Verified live vs Delivered (limited) receipts."
+keywords: "slack, connect slack, slack scheduling, slack channel bot, oauth, a1 lane"
+---
+
+<Note>
+**Available now.**
+
+Pick one Slack channel. A1 Lane posts messages, images, video and files there, and reads back only its own posts to verify delivery. Receipts say **Verified live** when A1 Lane reads the message back from Slack and it matches what was sent, and **Delivered (limited)** when the account cannot read back (an account connected before read-back was added, until you reconnect).
+
+**You need:** Permission to add apps to your Slack workspace.
+</Note>
+
+## How to connect
+
+<Steps>
+  <Step title="Step 1">
+    Press **Connect** on Slack under **More platforms** in **Connections**.
+  </Step>
+  <Step title="Step 2">
+    Approve A1 Lane for your Slack workspace on Slack's consent page.
+  </Step>
+  <Step title="Step 3">
+    Pick the Slack channel to post to. One account is one Slack channel in one workspace.
+  </Step>
+</Steps>
+
+## What we ask for
+
+Permission to post messages, post in public Slack channels without joining them, list your Slack channels (public ones, plus private ones the app has been invited to), upload files, look up the files it uploaded, and read messages in the connected channel.
+
+Connecting Slack grants A1 Lane permission to read messages in the channel you connect. A1 Lane uses it only to re-read its own posts to verify delivery: it never searches, exports or keeps your channel's messages.
+
+## Limits
+
+- **Text:** Slack recommends keeping text to 4,000 characters; longer text may be split into several messages.
+- **Files:** Images, video and other files, up to 10 per post, each up to 1 GB.
+- **Alt text:** Supported and read by screen readers.
+- **Formatting:** Slack's own message formatting applies. Text is sent as you wrote it.
+- **Link previews:** You can turn link and media previews on or off per post.
+- **First comment:** Posted as a threaded reply.
+- **Pace:** Slack allows about one message per second per channel.
+
+## Good to know
+
+- Installing for a whole Slack organization (an Enterprise Grid org-wide install) is not supported. Install it on a single workspace.
+- Disconnecting in A1 Lane removes A1 Lane's stored access for that account. It does not remove the app from your Slack workspace; remove it in Slack's app settings.
+- The same Slack workspace can be connected from more than one A1 Lane workspace. Disconnecting one leaves the other working.
+
+## Frequently asked questions
+
+### Does A1 Lane read Slack messages?
+
+Only its own. Connecting Slack grants A1 Lane permission to read messages in the channel you connect. A1 Lane uses it only to re-read its own posts, to verify delivery: it never searches, exports or keeps your channel's messages.
+
+### Where can A1 Lane post in Slack?
+
+Any public channel in the workspace, and private channels you have invited the app to. Images and video in a public channel need the app to be a member of it: type `/invite @A1 Lane` in the channel.
+
+### What does my receipt show?
+
+A link to the message in Slack. The receipt records Slack's response to the send and, where the account allows, reads the message again to confirm it matches what was sent; the receipt says which. An account connected before this check was added cannot re-read messages until you reconnect Slack.
+
+### What happens on disconnect?
+
+A1 Lane deletes its own copy of the account. The app stays installed in your Slack workspace until a workspace admin removes it there, because other accounts may use the same install.
+
+### Why can't I see my private Slack channel in the list?
+
+Invite the A1 Lane app to that channel in Slack, then connect again. Private channels appear only after the app has been invited.
+
+### Can I post video to Slack?
+
+Yes. Video goes up as a file, so it is not limited to image blocks.
+
+### How do I remove A1 Lane from my Slack workspace?
+
+Disconnect in A1 Lane first, then remove the app in Slack's app settings. A1 Lane cannot remove it for you, because one install can serve more than one account.
+
+## Sources
+
+- [Slack Web API: `chat.postMessage`](https://docs.slack.dev/reference/methods/chat.postMessage) read 2026-11-16
+- [Slack Web API: `chat.getPermalink`](https://docs.slack.dev/reference/methods/chat.getPermalink) read 2026-11-16
+- [Slack Web API: `conversations.history`](https://docs.slack.dev/reference/methods/conversations.history) read 2026-12-05
+- [Slack Web API: `files.getUploadURLExternal`](https://docs.slack.dev/reference/methods/files.getUploadURLExternal) read 2026-11-16
+- [Slack Web API: `files.completeUploadExternal`](https://docs.slack.dev/reference/methods/files.completeUploadExternal) read 2026-11-16
+- [Slack Web API: `files.info`](https://docs.slack.dev/reference/methods/files.info) read 2026-11-16
+- [Slack Web API: `oauth.v2.access`](https://docs.slack.dev/reference/methods/oauth.v2.access) read 2026-11-16
+- [Slack Web API: `conversations.list`](https://docs.slack.dev/reference/methods/conversations.list) read 2026-11-16
+- [Slack Help: Add files to Slack](https://slack.com/help/articles/201330736-Add-files-to-Slack) read 2026-11-16
+- [Slack: Installing with OAuth](https://docs.slack.dev/authentication/installing-with-oauth) read 2026-11-16
+- [Slack: Web API rate limits](https://docs.slack.dev/apis/web-api/rate-limits) read 2026-11-16
+
+Slack is a trademark of Slack Technologies, LLC, a Salesforce company.
+
+## Related
+
+[Slack on A1 Lane](https://a1lane.ai/channels/slack) · [Every setup guide](/setup) · [Platform capability matrix](/platform-matrix) · [What your delivery status means](/delivery)
