@@ -14,7 +14,7 @@ Note: Batch 2 PR #5 (`migration/dev-docs-batch-2` -> `main`) is still `OPEN` at 
   - Sitemap `/docs` URL count: **38** (crawled 2026-12-14 into `~/box-browser/docs-full-lane/sources/`).
   - Dispositions: `MIGRATED`: **6** (batches 1 & 2), `MIGRATE`: **31** (created in this PR), `NOT-RELEVANT`: **1** (`/docs/product-changelog`, live build-record feed that duplicates the in-app changelog and would drift as static docs). Total = **38**.
   - Automated audit: `Missing from MIGRATION-INVENTORY.md: 0 []`.
-  - Plus **5 new grounded docs pages** (`concepts.mdx`, `webhooks.mdx`, `troubleshooting.mdx`, `mcp/errors.mdx`, `support.mdx`), **4 community-connector setup guides** (`setup/devto.mdx`, `setup/slack.mdx`, `setup/tumblr.mdx`, `setup/pixelfed.mdx`), **1 CLI recipes page** (`cli-recipes.mdx`), and **5 first-pass Spanish (`es`) pilot pages** (`es/index.mdx`, `es/quickstart.mdx`, `es/getting-started.mdx`, `es/concepts.mdx`, `es/setup.mdx`).
+  - Plus **5 new grounded docs pages** (`concepts.mdx`, `webhooks.mdx`, `troubleshooting.mdx`, `mcp/errors.mdx`, `support.mdx`), **4 community-connector setup guides** (`setup/devto.mdx`, `setup/slack.mdx`, `setup/tumblr.mdx`, `setup/pixelfed.mdx`), **1 CLI recipes page** (`cli-recipes.mdx`), and a **complete 89-page Spanish (`es/`) mirror** of the entire English documentation set.
 
 - [x] **3. `REDIRECT-MAP.md` covers every MIGRATED and "stays" URL (no redirects applied).**
   - Covers all **38** live `/docs` URLs: 37 redirect rows (`https://a1lane.ai/docs/...` -> `https://docs.a1lane.ai/...`) + 1 `stays` row (`/docs/product-changelog`).
@@ -22,18 +22,18 @@ Note: Batch 2 PR #5 (`migration/dev-docs-batch-2` -> `main`) is still `OPEN` at 
   - Zero redirects applied in `docs.json` or elsewhere.
 
 - [x] **4. `docs.json` parses; every navigation entry resolves to an existing file; every `.mdx` file is in navigation exactly once.**
-  - `docs.json` parses cleanly; `en` (`default: true`, 5 tabs: `Guides`, `Platforms`, `AI & MCP`, `Clients`, `API & CLI`) + `es` pilot (`Guías` tab with `Empezar` and `Plataformas`).
-  - Total `.mdx` files in repo: **94**; navigation entries in `docs.json`: **94** (89 `en` + 5 `es`).
+  - `docs.json` parses cleanly; `en` (`default: true`, 5 tabs: `Guides`, `Platforms`, `AI & MCP`, `Clients`, `API & CLI`) + `es` (complete 5-tab mirror: `Guías`, `Plataformas`, `IA y MCP`, `Clientes`, `API y CLI`, exact same group and page order).
+  - Total `.mdx` files in repo: **178** (**89 `en`** + **89 `es`**); navigation entries in `docs.json`: **178** (**89 `en`** + **89 `es`**).
   - Missing files for nav entries: **0**; orphan `.mdx` files not in nav: **0**; duplicate nav entries: **0**.
   - `npx mint@latest validate`: `success build passed`, `success validation passed` (**0 errors, 0 warnings**).
   - `npx mint@latest broken-links`: `success no broken links found`.
 
 - [x] **5. Grep audits clean and OpenAPI spec unchanged from batch 2.**
-  - Angle-bracket placeholders (`<` followed by a lowercase word outside code fences and code spans across ALL `.mdx` and root `.md` files): **0 hits**.
-  - Em-dashes in all new/changed `.mdx` pages since `main`: **0 hits**.
-  - Screenshots / image embeds in all new/changed `.mdx` pages since `main`: **0 embeds** (one plain-text path reference `/brand/directory-icon-512.png` in `changelog.mdx` v1.2 history).
+  - Angle-bracket placeholders (`<` followed by a lowercase word outside code fences across ALL `.mdx` and root `.md` files): **0 hits**.
+  - Em-dashes in all new/changed `.mdx` pages since `main` (including all 89 `es/` pages): **0 hits**.
+  - Screenshots / image embeds in all new/changed `.mdx` pages since `main`: **0 embeds** (one plain-text path reference `/brand/directory-icon-512.png` in `changelog.mdx` and `es/changelog.mdx` v1.2 history).
   - OpenAPI spec check: `git diff 18b74d7 -- api-reference/openapi.json` = **0 lines** (byte-for-byte identical to batch 2: OpenAPI `3.1.0`, **269 paths, 311 operations**, zero internal routes).
-  - SEO & UX polish audit across all 94 `.mdx` pages: `dup_titles=0`, `dup_descs=0`, `body_H1s=0`, `heading_skips=0`, `zero_internal_link_pages=0`, `smashed_bold_blocks=0`, `redundant_brand_titles=0`, all titles <= 60 chars, all descriptions <= 165 chars; global `description`, `seo.indexing: "navigable"`, and `seo.metatags` configured in `docs.json`; live Mintlify preview HTML verified (`<title>`, `<meta name="description">`, `og:site_name`, single `<h1>`).
+  - SEO & UX polish audit across all 178 `.mdx` pages (89 `en` + 89 `es`): `dup_titles=0` (within each language), `dup_descs=0` (within each language), `body_H1s=0`, `heading_skips=0`, `zero_internal_link_pages=0`, `es_unprefixed_internal_links=0`, `es_broken_anchors=0`, `es_fenced_code_block_diffs_vs_en=0`.
 
 - [x] **6. Founder Addition: Beat Postiz (Evaluate First, Judge After).**
   - `POSTIZ-EVALUATION.md` committed BEFORE Step 2 enhancement (evaluates live `docs.postiz.com` / `gitroomhq/postiz-docs` across 176 URLs and 14 sampled pages; establishes 12 checkable scorecard criteria).
@@ -54,5 +54,27 @@ Note: Batch 2 PR #5 (`migration/dev-docs-batch-2` -> `main`) is still `OPEN` at 
     - **Status:** First pass for HQ/native-speaker review, not a production launch.
   - Re-ran `npx mint@latest validate` (**0 errors, 0 warnings**) and `npx mint@latest broken-links` (**0 broken links**).
 
-- [x] **9. Last commit adds/updates `EXPANSION-DONE.md` and `FULL-DONE.md`.**
+- [x] **9. Full Spanish (`es/`) translation & parity self-check (89 English pages == 89 Spanish pages).**
+  - **Page count parity:** English = **89**, Spanish = **89** (total = **178** `.mdx` files; exact 1:1 path mirror, `missing_in_es = 0`, `extra_in_es = 0`).
+  - **Navigation parity:** `docs.json` carries the full 5-tab Spanish tree (`Guías`, `Plataformas`, `IA y MCP`, `Clientes`, `API y CLI`), mirroring all 22 groups and all 89 pages in exact order (`["es/" + p for p in en_nav] == es_nav`: **True**). All internal links on the 5 earlier pilot pages were updated to `/es/...` (`es_unprefixed_internal_links = 0`, `es_broken_anchors = 0`).
+  - **Shared glossary applied consistently across all 89 Spanish pages:** `receipt`/`delivery receipt` -> `recibo`/`recibo de entrega`; `read-back` -> `lectura de vuelta`; `workspace` -> `espacio de trabajo`; `billing account` -> `cuenta de facturación`; `connected account` -> `cuenta conectada`; `destination` -> `destino`; `draft` -> `borrador`/`redactar`; `schedule` -> `programar`/`horario de publicación`; `publish` -> `publicar`; `queue` -> `cola`; `scope`/`scopes` -> `permiso`/`permisos` (keeping `` `read` ``, `` `write` ``, `` `publish` ``, `` `accounts` `` untranslated); `idempotency key` -> `clave de idempotencia`; canonical product status strings (`Verified live`, `Delivered (limited)`, `Couldn't publish`, `Unconfirmed`, `Reported published`, `Needs finishing in [platform]`, `Sending or checking`) kept verbatim alongside Spanish explanations.
+  - **Per-section fidelity confirmation:**
+    - **Guías (18 pages: 4 pilot + 14 translated):** Every number, plan price (`$0`, `$12`, `$24`, `$44`, `$89`, annual 21% off), limit, 30-day no-card trial rule, 7-day failed-payment grace period, 5-probe Unconfirmed backoff (`1 min, 5 min, 30 min, 1 hr, 6 hr`), dated YouTube verification evidence, CSV 5 MB / 2,000-row limits, and platform caveat matches English exactly.
+    - **Plataformas (20 pages: 1 pilot `setup` + `platform-matrix` + `rate-limits` + 17 `setup/*.mdx` including `devto`, `slack`, `tumblr`, `pixelfed`):** Every platform limit, permission, availability note, and caveat matches English verbatim in substance. `es/setup/pixelfed.mdx` matches `setup/pixelfed.mdx` strictly with nothing about approval status either way. Headings harmonized (`## Si algo sale mal` and `## Conviene saber`) so all anchor links from `es/troubleshooting.mdx` resolve cleanly.
+    - **IA y MCP (24 pages: `assistant-posting`, `agents`, `mcp/overview`, `mcp/authentication`, `mcp/errors`, + all 19 `mcp/tools/*.mdx`):** Exact tool names preserved in frontmatter `title` and body; all parameter names, types, enum values, `Annotations:` tags, JSON example blocks, and `{code, reason, fix_hint}` contract match English verbatim; both receipts in `es/agents.mdx` remain clearly labelled `Muestra` (`Sample`); all 7 taxonomy groups harmonized (`Orientarse`, `Preparar`, `Programar y gestionar`, `Verificar y recuperar`, `Medir`, `Responder`, `Informar de un problema`).
+    - **Clientes (22 pages: all `es/clients/*.mdx`):** All CLI commands, JSON/TOML/YAML configs, and prompt code blocks verified byte-for-byte identical to English (`0` fenced code diffs); all `<Note>` honesty disclaimers ("Aún no probado de principio a fin con ...") preserved verbatim in meaning.
+    - **API y CLI (5 pages: `api-reference/introduction`, `webhooks`, `changelog`, `cli`, `cli-recipes`):** All routes, HTTP headers (`X-A1Lane-*`), HMAC-SHA256 signing details, 7-attempt retry schedule, 50-subscription cap, 41 CLI command rows, exit codes `0` to `3`, 12-month/90-day deprecation policy, and the `postlane batch` omission note match English verbatim.
+  - **Ambiguous or notable English source passages and choices made (zero untranslatable blockers):**
+    1. `composer.mdx` (`"Workspace defaults sit under the post's and each account's own values."`): translated `"sit under"` as `"tienen menor prioridad que"` to make override precedence unambiguous.
+    2. `setup/pinterest.mdx` (`"read the first item under Trouble below"` while heading is `## If something goes wrong`): translated as `lee el primer punto de "Si algo sale mal" más abajo` so the reference matches the actual page heading.
+    3. `setup/x.mdx` (lines 16 & 60 say `"your account's X spending cap"`, while the accordion on line 49 says `"your workspace's X spending cap"`): translated faithfully sentence by sentence (`de tu cuenta` vs `de tu espacio de trabajo`) without rewriting the English source.
+    4. `setup/threads.mdx` (`"The receipt says which."`): kept concise literal Spanish (`"El recibo indica cuál."`) without adding unsourced explanation.
+    5. `mcp/tools/publish_post.mdx` (`"read back the time the result echoes in the user's timezone"`): translated as `"repite al usuario la hora..."` (distinguishing assistant read-back to the user from platform read-back verification `lectura de vuelta`).
+    6. `clients/claude-code.mdx` & `clients/gemini-cli.mdx` (`"the default scope is the current project"`): translated `scope` as `ámbito` (CLI config scope, distinct from A1 Lane OAuth `permisos`).
+    7. `clients/librechat.mdx` (`` `<your DOMAIN_SERVER>/api/mcp/a1lane/oauth/callback` ``): rendered as `` `{DOMAIN_SERVER}/api/mcp/a1lane/oauth/callback` `` to preserve the exact variable name while keeping `0` `<[a-z]` hits outside fenced code blocks.
+    8. `changelog.mdx` (`leg 7`, `leg 6`, `leg 3`): translated literally as `tramo 7`, `tramo 6`, `tramo 3`; kept server-returned strings (`"Import media from a link"`, `"Not enough data yet."`, and `es/mcp/errors.mdx` example reasons) verbatim in English.
+    9. `es/mcp/errors.mdx` (`Server fix_hint` column): translated prose hints into Spanish while keeping inline API/tool tokens verbatim.
+  - **Validation after full 178-page build:** `npx mint@latest validate` passed with **0 errors and 0 warnings**; `npx mint@latest broken-links` found **0 broken links**.
+
+- [x] **10. Last commit adds/updates `EXPANSION-DONE.md` and `FULL-DONE.md`.**
   - Both files are updated together in this final commit (matching both brief Done criterion 6 and the user prompt) and listed in `.mintignore` along with `PLAN.md`, `BATCH2-DONE.md`, `MIGRATION-INVENTORY.md`, `REDIRECT-MAP.md`, `POSTIZ-EVALUATION.md`, and `POSTIZ-JUDGEMENT.md`.
