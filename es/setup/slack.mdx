@@ -1,0 +1,100 @@
+---
+title: "Cómo conectar Slack"
+sidebarTitle: "Slack"
+description: "Conecta un canal de Slack a A1 Lane en tres pasos, consulta los permisos OAuth solicitados y entiende los recibos Verified live frente a Delivered (limited)."
+keywords: "slack, conectar slack, programar en slack, bot canal slack, oauth, a1 lane"
+---
+
+<Note>
+**Disponible ahora.**
+
+Elige un canal de Slack. A1 Lane publica mensajes, imágenes, video y archivos allí, y lee de vuelta únicamente sus propias publicaciones para verificar la entrega. Los recibos muestran **Verified live** cuando A1 Lane lee el mensaje de vuelta desde Slack y coincide con lo enviado, y **Delivered (limited)** cuando la cuenta no puede leer de vuelta (una cuenta conectada antes de que se añadiera la lectura de vuelta, hasta que vuelvas a conectar).
+
+**Necesitas:** permiso para añadir apps a tu espacio de trabajo de Slack.
+</Note>
+
+## Cómo conectar
+
+<Steps>
+  <Step title="Paso 1">
+    Pulsa **Connect** en Slack dentro de **More platforms** en **Connections**.
+  </Step>
+  <Step title="Paso 2">
+    Aprueba a A1 Lane para tu espacio de trabajo de Slack en la página de consentimiento de Slack.
+  </Step>
+  <Step title="Paso 3">
+    Elige el canal de Slack en el que publicar. Una cuenta es un canal de Slack en un espacio de trabajo.
+  </Step>
+</Steps>
+
+## Qué pedimos
+
+Permiso para publicar mensajes, publicar en canales públicos de Slack sin unirse a ellos, listar tus canales de Slack (los públicos, además de los privados a los que se haya invitado a la app), subir archivos, consultar los archivos que subió y leer mensajes en el canal conectado.
+
+Conectar Slack concede a A1 Lane permiso para leer mensajes en el canal que conectas. A1 Lane lo usa únicamente para volver a leer sus propias publicaciones y verificar la entrega: nunca busca, exporta ni guarda los mensajes de tu canal.
+
+## Límites
+
+- **Texto:** Slack recomienda mantener el texto en un máximo de 4000 caracteres; un texto más largo puede dividirse en varios mensajes.
+- **Archivos:** imágenes, video y otros archivos, hasta 10 por publicación, cada uno de hasta 1 GB.
+- **Texto alternativo:** compatible y leído por lectores de pantalla.
+- **Formato:** se aplica el formato de mensajes propio de Slack. El texto se envía tal como lo escribiste.
+- **Vistas previas de enlaces:** puedes activar o desactivar las vistas previas de enlaces y archivos multimedia por publicación.
+- **Primer comentario:** se publica como respuesta en hilo.
+- **Ritmo:** Slack permite alrededor de un mensaje por segundo por canal.
+
+## Conviene saber
+
+- No se admite la instalación para toda una organización de Slack (una instalación a nivel de organización en Enterprise Grid). Instálala en un solo espacio de trabajo.
+- Desconectar en A1 Lane elimina el acceso almacenado de A1 Lane para esa cuenta. No elimina la app de tu espacio de trabajo de Slack; elimínala en la configuración de apps de Slack.
+- El mismo espacio de trabajo de Slack se puede conectar desde más de un espacio de trabajo de A1 Lane. Desconectar uno deja el otro funcionando.
+
+## Preguntas frecuentes
+
+### ¿A1 Lane lee mensajes de Slack?
+
+Solo los suyos. Conectar Slack concede a A1 Lane permiso para leer mensajes en el canal que conectas. A1 Lane lo usa únicamente para volver a leer sus propias publicaciones, para verificar la entrega: nunca busca, exporta ni guarda los mensajes de tu canal.
+
+### ¿Dónde puede publicar A1 Lane en Slack?
+
+Cualquier canal público del espacio de trabajo, y los canales privados a los que hayas invitado a la app. Las imágenes y el video en un canal público necesitan que la app sea miembro del canal: escribe `/invite @A1 Lane` en el canal.
+
+### ¿Qué muestra mi recibo?
+
+Un enlace al mensaje en Slack. El recibo registra la respuesta de Slack al envío y, cuando la cuenta lo permite, vuelve a leer el mensaje para confirmar que coincide con lo enviado; el recibo indica cuál aplica. Una cuenta conectada antes de añadirse esta comprobación no puede volver a leer mensajes hasta que reconectes Slack.
+
+### ¿Qué ocurre al desconectar?
+
+A1 Lane elimina su propia copia de la cuenta. La app permanece instalada en tu espacio de trabajo de Slack hasta que un administrador del espacio de trabajo la elimine allí, porque otras cuentas pueden usar la misma instalación.
+
+### ¿Por qué no veo mi canal privado de Slack en la lista?
+
+Invita a la app de A1 Lane a ese canal en Slack y vuelve a conectar. Los canales privados aparecen solo después de invitar a la app.
+
+### ¿Puedo publicar video en Slack?
+
+Sí. El video se sube como archivo, así que no está limitado a bloques de imagen.
+
+### ¿Cómo elimino A1 Lane de mi espacio de trabajo de Slack?
+
+Desconecta primero en A1 Lane y luego elimina la app en la configuración de apps de Slack. A1 Lane no puede eliminarla por ti, porque una sola instalación puede dar servicio a más de una cuenta.
+
+## Fuentes
+
+- [Slack Web API: `chat.postMessage`](https://docs.slack.dev/reference/methods/chat.postMessage) consultado el 2026-11-16
+- [Slack Web API: `chat.getPermalink`](https://docs.slack.dev/reference/methods/chat.getPermalink) consultado el 2026-11-16
+- [Slack Web API: `conversations.history`](https://docs.slack.dev/reference/methods/conversations.history) consultado el 2026-12-05
+- [Slack Web API: `files.getUploadURLExternal`](https://docs.slack.dev/reference/methods/files.getUploadURLExternal) consultado el 2026-11-16
+- [Slack Web API: `files.completeUploadExternal`](https://docs.slack.dev/reference/methods/files.completeUploadExternal) consultado el 2026-11-16
+- [Slack Web API: `files.info`](https://docs.slack.dev/reference/methods/files.info) consultado el 2026-11-16
+- [Slack Web API: `oauth.v2.access`](https://docs.slack.dev/reference/methods/oauth.v2.access) consultado el 2026-11-16
+- [Slack Web API: `conversations.list`](https://docs.slack.dev/reference/methods/conversations.list) consultado el 2026-11-16
+- [Ayuda de Slack: añadir archivos a Slack](https://slack.com/help/articles/201330736-Add-files-to-Slack) consultado el 2026-11-16
+- [Slack: instalación con OAuth](https://docs.slack.dev/authentication/installing-with-oauth) consultado el 2026-11-16
+- [Slack: límites de frecuencia de la Web API](https://docs.slack.dev/apis/web-api/rate-limits) consultado el 2026-11-16
+
+Slack es una marca comercial de Slack Technologies, LLC, una empresa de Salesforce.
+
+## Relacionado
+
+[Slack en A1 Lane](https://a1lane.ai/channels/slack) · [Todas las guías de configuración](/es/setup) · [Matriz de capacidades por plataforma](/es/platform-matrix) · [Qué significa tu estado de entrega](/es/delivery)

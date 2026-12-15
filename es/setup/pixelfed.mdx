@@ -1,0 +1,79 @@
+---
+title: "Cómo conectar Pixelfed"
+sidebarTitle: "Pixelfed"
+description: "Conecta tu servidor de Pixelfed a A1 Lane con la dirección del servidor o tu handle, publica fotos o video, y consulta los límites del servidor y los recibos Delivered (limited)."
+keywords: "pixelfed, conectar pixelfed, fotos fediverso, pixelfed oauth, token personal de acceso, a1 lane"
+---
+
+<Note>
+Indica tu servidor de Pixelfed y luego aprueba a A1 Lane allí. Las publicaciones llevan fotos o video. Los recibos de Pixelfed muestran **Delivered (limited)**.
+
+**Necesitas:** un servidor de Pixelfed que permita el inicio de sesión de apps.
+</Note>
+
+## Cómo conectar
+
+<Steps>
+  <Step title="Paso 1">
+    Pulsa **Connect** en Pixelfed dentro de **More platforms** en **Connections**.
+  </Step>
+  <Step title="Paso 2">
+    Introduce la dirección de tu servidor, o tu handle como `@you@your.server`.
+  </Step>
+  <Step title="Paso 3">
+    Tu servidor te pide aprobar a A1 Lane. Apruébalo y quedarás conectado.
+  </Step>
+</Steps>
+
+## Qué pedimos
+
+Permiso de `read` y `write`: ver tu cuenta y publicar por ti. Pixelfed solo tiene estos permisos amplios, así que A1 Lane no puede pedir menos.
+
+## Límites
+
+Cada servidor de Pixelfed fija sus propios límites; A1 Lane los lee desde tu servidor cuando publicas. Valores predeterminados en la página del canal en vivo:
+
+- **Archivos multimedia:** se requiere una foto o un video. Pixelfed rechaza una publicación sin archivos multimedia, y A1 Lane la rechaza antes de enviar.
+- **Texto, archivos y tamaño de archivo:** los propios límites de tu servidor (valores predeterminados: hasta 500 caracteres, hasta 4 archivos por publicación, hasta 15 MiB por imagen o video).
+- **Visibilidad:** pública, sin listar o solo seguidores. Pixelfed no acepta publicaciones directas.
+- **Aviso de contenido:** hasta 140 caracteres.
+- **Texto alternativo:** compatible por imagen.
+
+## Conviene saber
+
+- Un servidor solo funciona con inicio de sesión de apps si su administrador ha activado el ajuste `OAUTH_ENABLED`. Si el tuyo no lo ha hecho, pregúntale a tu administrador; **Connect** también ofrece pegar un token, usando un token personal de acceso con `read` y `write` desde la configuración de tu servidor.
+- Si la dirección que introduces es un servidor de Mastodon, A1 Lane te indica que lo conectes como [Mastodon](/es/setup/mastodon) en su lugar.
+- Los inicios de sesión de Pixelfed caducan. De forma predeterminada, el inicio de sesión de un servidor dura alrededor de un año, por lo que puede que se te pida volver a conectar.
+
+## Preguntas frecuentes
+
+### Mi servidor no permite que las apps inicien sesión. ¿Puedo conectarme de todas formas?
+
+Sí. Crea un token personal de acceso con `read` y `write` en la configuración de tu servidor y pégalo junto con la dirección de tu servidor.
+
+### ¿Por qué no puedo publicar solo texto?
+
+Pixelfed solo acepta publicaciones con una foto o un video, así que A1 Lane comprueba que haya uno antes de enviar nada.
+
+### ¿Puedo conectar una cuenta de Mastodon aquí?
+
+No. Conecta las cuentas de Mastodon como [Mastodon](/es/setup/mastodon); A1 Lane comprueba qué software ejecuta tu servidor.
+
+### ¿Qué servidores de Pixelfed funcionan?
+
+Cualquier servidor de Pixelfed cuyo administrador permita el inicio de sesión de apps.
+
+### ¿Puedo enviar un mensaje directo?
+
+No. El servidor de Pixelfed rechaza la visibilidad directa en las publicaciones.
+
+## Fuentes
+
+- [Guía de instalación de Pixelfed (ajuste de inicio de sesión de apps)](https://docs.pixelfed.org/running-pixelfed/installation.html) consultado el 2026-11-16
+- [Rutas de la API de Pixelfed](https://github.com/pixelfed/pixelfed/blob/dev/routes/api.php) consultado el 2026-11-16
+- [API de estados de Mastodon, que Pixelfed sigue](https://docs.joinmastodon.org/methods/statuses/) consultado el 2026-11-16
+- [Código fuente de Pixelfed (rama dev): rutas de la API y ApiV1Controller, para permisos, visibilidad y longitud del aviso de contenido](https://github.com/pixelfed/pixelfed) consultado el 2026-11-16
+
+## Relacionado
+
+[Pixelfed en A1 Lane](https://a1lane.ai/channels/pixelfed) · [Todas las guías de configuración](/es/setup) · [Matriz de capacidades por plataforma](/es/platform-matrix) · [Qué significa tu estado de entrega](/es/delivery)

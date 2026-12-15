@@ -1,0 +1,82 @@
+---
+title: "Cómo conectar WordPress"
+sidebarTitle: "WordPress"
+description: "Conecta un sitio de WordPress 5.6+ autohospedado sobre HTTPS usando Application Passwords, y configura estado, imagen destacada, categorías y etiquetas."
+keywords: "wordpress, conectar wordpress, contraseñas de aplicación, application passwords, wordpress autohospedado, a1 lane"
+---
+
+<Note>
+A1 Lane no está afiliado ni respaldado por la WordPress Foundation.
+
+**Disponible ahora.**
+
+Introduces la dirección de tu sitio y apruebas a A1 Lane en tu propio sitio de WordPress. Puedes revocar ese acceso en tu sitio en cualquier momento. Esto es para sitios autohospedados en WordPress 5.6 o posterior, servidos sobre HTTPS.
+
+**Necesitas:** un sitio autohospedado de WordPress 5.6 o posterior sobre HTTPS, y un usuario en él que pueda publicar entradas. Los sitios alojados en WordPress.com no son compatibles.
+</Note>
+
+## Cómo conectar
+
+<Steps>
+  <Step title="Paso 1">
+    Pulsa **Connect** en WordPress dentro de **More platforms** en **Connections**, e introduce la dirección de tu sitio.
+  </Step>
+  <Step title="Paso 2">
+    Tu propio sitio te pide aprobar a A1 Lane. Apruébalo.
+  </Step>
+  <Step title="Paso 3">
+    Vuelves a A1 Lane, ya conectado. Nunca copias una contraseña.
+  </Step>
+</Steps>
+
+## Qué pedimos
+
+Una contraseña de aplicación para un usuario de tu sitio. Permite que A1 Lane haga lo que ese usuario puede hacer, y no es tu contraseña de inicio de sesión. A1 Lane la guarda cifrada, y puedes revocarla en la página Editar usuario de tu sitio.
+
+## Límites
+
+- **Artículo:** se requiere un título. El cuerpo proviene de tu texto, hasta 10 000 caracteres.
+
+- **Estado:** publicar, borrador, privado o pendiente.
+
+- **Formato del cuerpo:** el texto sin formato se convierte en párrafos. El HTML se envía tal como está escrito y WordPress lo filtra para ese usuario.
+
+- **Imágenes y video:** se suben a tu biblioteca multimedia. La primera imagen pasa a ser la imagen destacada; el resto se incrusta al final del artículo.
+
+- **Tamaño de archivo:** el límite de tu alojamiento. A1 Lane no puede leerlo por adelantado, por lo que un archivo demasiado grande se rechaza al enviarse.
+
+- **Categorías y etiquetas:** las categorías ya deben existir en tu sitio. Las etiquetas se crean cuando faltan.
+
+## Conviene saber
+
+- Si tu sitio no ofrece el paso de aprobación, o un plugin de seguridad lo bloquea, **Connect** recurre a pegarla manualmente: crea una contraseña de aplicación en Usuarios, luego Perfil en tu sitio, y pega la dirección de tu sitio, el nombre de usuario y esa contraseña.
+- WordPress y sus plugins pueden reescribir el contenido del artículo al guardarlo, por lo que lo que aparece en tu sitio puede diferir de lo que enviaste.
+- A1 Lane rechaza direcciones de sitios que apunten a una red privada.
+
+## Preguntas frecuentes
+
+### ¿A1 Lane ve mi contraseña de inicio de sesión de WordPress?
+
+No. Apruebas en tu propio sitio y este le entrega a A1 Lane una contraseña de aplicación, una credencial independiente que puedes revocar.
+
+### ¿Funciona con sitios de WordPress.com?
+
+No. Este canal es para sitios de WordPress autohospedados.
+
+### ¿Por qué mi sitio dice que las contraseñas de aplicación no están disponibles?
+
+Las contraseñas de aplicación requieren WordPress 5.6 o posterior y HTTPS. Un plugin de seguridad o tu alojamiento también pueden desactivarlas.
+
+### ¿Puedo guardar en borradores en lugar de publicar?
+
+Sí. Establece el estado del artículo en borrador, pendiente o privado.
+
+## Fuentes
+
+- [Documentación para desarrolladores de WordPress: autenticación de la REST API (Application Passwords)](https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/) consultado el 2026-11-16
+- [Blog de WordPress Core: guía de integración de Application Passwords](https://make.wordpress.org/core/2020/11/05/application-passwords-integration-guide/) consultado el 2026-11-16
+- [Manual de la REST API de WordPress: endpoints de entradas y medios](https://developer.wordpress.org/rest-api/reference/posts/) consultado el 2026-11-16
+
+## Relacionado
+
+[Todas las guías de configuración](/es/setup) · [Matriz de capacidades por plataforma](/es/platform-matrix) · [Qué significa tu estado de entrega](/es/delivery)
