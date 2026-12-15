@@ -1,0 +1,40 @@
+---
+title: "Authentication"
+description: "Sign in with OAuth 2.1, or use a workspace token: scopes, registration, and token management."
+---
+
+## Sign in with OAuth (the normal route)
+
+Every assistant signs in through the A1 Lane sign-in page: you sign in (or sign up), pick one workspace, and choose what the assistant may do. Drafts stay the default; nothing publishes without the `publish` scope and a schedule.
+
+- **Flow**: OAuth 2.1, authorization code with PKCE (S256).
+- **Discovery**: an unauthenticated request gets a 401 that points to `/.well-known/oauth-protected-resource`; the authorization server's metadata is at `/.well-known/oauth-authorization-server`.
+- **Registration**: no pre-registration. Clients register with a Client ID Metadata Document or Dynamic Client Registration.
+- **Scopes**: `read`, `write`, `publish`, `accounts`.
+
+## Use a workspace token (for clients that can't do OAuth, and for your own code)
+
+Open the workspace the assistant should work in and create a token in **Settings → API & Webhooks → Create a token**. Send it as a header on every request; no key ever goes in a URL:
+
+```http
+Authorization: Bearer <redacted>
+```
+
+Treat the token like a password: anyone holding it can act in that workspace until you revoke it.
+
+**One workspace per token.** A token is created inside one workspace and works only there. For another workspace, create a token there.
+
+### Scopes
+
+Each scope adds to the one before it, except account management, which stands alone.
+
+- **Can read (`read`)**: look only: accounts, posts, receipts, media and the plan. Nothing is changed.
+- **Can draft (`write`)**: adds drafting: create, edit and copy draft posts, delete post records, ask for approval, add media. Nothing is queued or published.
+- **Can publish (`publish`)**: adds publishing: queue, schedule and publish posts, retry deliveries, cancel or take down posts, and pause the workspace.
+- **Can manage accounts (`accounts`)**: adds account management: disconnecting the workspace's social accounts. Publishing does not include it.
+
+An assistant or agent runtime that posts for you needs **Can publish**, which includes reading and drafting. Leave account management off unless it should disconnect accounts.
+
+### Manage tokens
+
+**Settings → API & Webhooks** lists the workspace's tokens with their scopes and when each was last used. **Revoke** stops a token at once; **Rotate** issues a replacement with the same scopes. Assistants you connected by signing in are listed there too, as `assistant: …`.

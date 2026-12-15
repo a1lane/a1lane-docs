@@ -1,47 +1,72 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Quickstart: connect your assistant"
+description: "Add A1 Lane to the AI assistant you already use, run a read-only check, send one post you approve, and read its receipt."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+The journey is the same in every assistant: add A1 Lane, sign in, run one read-only check, send one post you approve, and read its receipt.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+## Before you start
 
-## Prerequisites
+1. **An A1 Lane account.** Sign up at [a1lane.ai](https://a1lane.ai), or sign in during setup: the sign-in page offers both.
+2. **At least one channel connected, in your browser.** Connecting a social account happens in the A1 Lane web app, never in the chat. You can connect Bluesky, Mastodon, Discord, Telegram, X, LinkedIn, YouTube, Facebook Pages, Instagram, Threads and Pinterest today. TikTok is part of the same lineup, scheduled from the same place, with the same delivery receipt on every post. Posts to LinkedIn are delivered, and their receipts say Delivered (limited).
+3. **The server URL.** Every client uses this one address:
 
-Before you begin, you must have:
+```
+https://a1lane.ai/mcp/v1
+```
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+4. **Permission to add it.** Some workspaces limit custom servers: in ChatGPT your workspace settings decide; in Claude on a Team or Enterprise plan an owner adds it once; in Copilot Studio you need to be able to edit the agent.
 
-## Get started
+## Add A1 Lane in your assistant
 
-<Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+Pick your assistant from the client guides in the sidebar. Each guide has the exact steps, the configuration to paste where one is needed, and the prompts to try first.
 
-    ```bash inline
-    npm install your-package
-    ```
-  </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+## Run the read-only check
 
-    ```bash inline
-    your-cli init
-    ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+Paste this into your assistant:
 
-    ```bash inline
-    your-cli start
-    ```
-  </Step>
-</Steps>
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
 
-<Check>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+It only reads: nothing is posted or changed. Behind the scenes it calls `get_workspace` for your workspace (its name, plan and limits), then `list_posts` for what is next. If it names the wrong workspace, disconnect, reconnect, and pick the right one on the sign-in page.
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Check>
+## Send one post you approve
+
+Ask for a draft first. The assistant saves it with `save_draft`; nothing reaches a platform yet.
+
+```
+Draft a Bluesky post that says "Hello from A1 Lane." Show me the draft and don't schedule anything until I say so.
+```
+
+When it reads right, say so. The assistant asks you to confirm, then `publish_post` sends it now, at a time you name, or in the account's next free slot. Sending needs the `publish` scope you chose at sign-in. If your workspace requires approval, the assistant sends the draft for sign-off instead, and nothing goes out until it is approved.
+
+## See the receipt
+
+```
+Did that post go out? Show me the receipt and the link.
+```
+
+The assistant answers from `get_receipt`: what you asked for, beside what the platform shows. It never calls a post live without that.
+
+- **Verified live**: read back from the platform. The post is there, with its link.
+- **Delivered (limited)**: sent, but the platform offers no read-back, so it can't be confirmed from our side.
+- **Unconfirmed, being checked**: the platform's answer was unclear. It is checked again and never resent on its own, so it can't post twice.
+
+The same receipt is in the web app, on the post's page.
+
+## Make it part of your week
+
+```
+Does anything need me today?
+```
+
+```
+Write three posts from this article, one per day this week, in each account's next free slot. Show me the drafts first.
+```
+
+```
+What went out this week, and did anything fail?
+```
+
+Anything that sends or removes a post still asks you first.

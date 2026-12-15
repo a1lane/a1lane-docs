@@ -1,0 +1,24 @@
+---
+title: "Gemini app"
+description: "Add A1 Lane to the Gemini app as a custom connector."
+---
+
+The Gemini app adds a remote MCP server as a custom connector. It registers itself with A1 Lane and signs in with OAuth; you don't need a client ID or secret.
+
+1. In Gemini, open **Settings → Connectors** (gemini.google.com/customize/connectors) and choose **+ Custom**.
+2. Enter `https://a1lane.ai/mcp/v1` as the MCP Server URL and choose **Next**. Read Google's notice about custom connected apps, then choose **Connect**.
+3. Sign in to A1 Lane when asked and pick the workspace. Start with **read**; add **write** and **publish** when you want Gemini to draft and schedule.
+
+If Gemini says automatic registration failed and asks for a client ID and secret, don't paste a token there. Tell us at [support@a1lane.ai](mailto:support@a1lane.ai).
+
+**Try asking:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a Bluesky post that says "Trying A1 Lane from Gemini." Show me the draft and don't schedule anything until I say so.
+```
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow the Gemini app's Connectors page.

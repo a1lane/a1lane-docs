@@ -1,0 +1,42 @@
+---
+title: "Goose"
+description: "Add A1 Lane to Goose as a Streamable HTTP extension."
+---
+
+Goose is an open-source agent for your desktop and terminal. One click adds A1 Lane as an extension; Goose registers itself with our server, so there is nothing to enter. The link opens Goose Desktop and asks you to confirm the extension. Goose then opens the A1 Lane sign-in page: pick the workspace and the scopes.
+
+Or add it by hand: in Goose Desktop, **Extensions → Add custom extension**, type Streamable HTTP, and paste the server URL. In the CLI, `goose configure` → **Add Extension** → **Remote Extension (Streamable HTTP)**. Or edit `~/.config/goose/config.yaml` (the key is `uri`):
+
+```yaml
+extensions:
+  a1lane:
+    name: "A1 Lane"
+    type: streamable_http
+    uri: https://a1lane.ai/mcp/v1
+    enabled: true
+    timeout: 300
+```
+
+For one session only:
+
+```bash
+goose session --with-streamable-http-extension https://a1lane.ai/mcp/v1
+```
+
+<Check>
+**Tested end to end with Goose 1.59 on 11 Nov 2026.** Goose signed itself up with its published client metadata, so there was no client id to enter. A1 Lane's consent page opened, and on **Allow** Goose completed the sign-in and stored the token. A later Goose run reused that token and connected without signing in again.
+</Check>
+
+Fallback: if the sign-in doesn't complete, add the workspace token as an `Authorization` header under `headers` in the extension (see [Authentication](/mcp/authentication)).
+
+**Try asking:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a Bluesky post that says "Trying A1 Lane from Goose." Show me the draft and don't schedule anything until I say so.
+```
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow Goose's Using Extensions guide.

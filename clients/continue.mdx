@@ -1,0 +1,36 @@
+---
+title: "Continue"
+description: "Connect A1 Lane to Continue with a workspace token, or through the mcp-remote bridge for OAuth."
+---
+
+Continue can't sign in with OAuth to a remote server, so it uses a workspace token. MCP tools work in Continue's Agent mode only.
+
+Create a workspace token (see [Authentication](/mcp/authentication)) and add this to `~/.continue/config.yaml`, or save it as `.continue/mcpServers/a1lane.yaml` in your workspace. Replace the placeholder with your token:
+
+```yaml
+mcpServers:
+  - name: a1lane
+    type: streamable-http
+    url: https://a1lane.ai/mcp/v1
+    requestOptions:
+      headers:
+        Authorization: Bearer <redacted>
+```
+
+To sign in with OAuth instead of a token, run the server through the `mcp-remote` bridge, which handles the sign-in for Continue:
+
+```yaml
+mcpServers:
+  - name: a1lane
+    command: npx
+    args:
+      - -y
+      - mcp-remote
+      - https://a1lane.ai/mcp/v1
+```
+
+<Note>
+Not yet tested end to end with Continue. These steps follow Continue's own documentation; we haven't run this connect ourselves yet.
+</Note>
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow Continue's MCP docs.

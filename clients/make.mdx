@@ -1,0 +1,18 @@
+---
+title: "Make"
+description: "Call A1 Lane's tools from a Make scenario with the MCP Client app."
+---
+
+Make's MCP Client app (open beta) lets a scenario call A1 Lane's tools: a new row, a form answer or a schedule becomes a draft waiting for you in A1 Lane.
+
+1. In a scenario, add the **MCP Client** app and choose **Create a connection**, then add a new MCP server.
+2. Enter `https://a1lane.ai/mcp/v1` as the server URL and save. Sign in to A1 Lane when asked and pick the workspace. Choose read and write only: an automation that saves drafts never needs to publish.
+3. Add the **Call a tool** module, pick `save_draft` and map your trigger's fields to the caption and media. Test it with **Run once**.
+
+The shape of the scenario: **your trigger → MCP Client: Call a tool (`save_draft`) → you review and schedule in A1 Lane or from your assistant.**
+
+<Note>
+Not yet tested end to end with Make. These steps follow Make's documentation, but we haven't completed this connection ourselves. Start with the normal sign-in. If it fails, don't share passwords or access tokens in a chat. If sign-in fails, this connection may not be supported yet.
+</Note>
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow Make's MCP Client app page.

@@ -1,0 +1,32 @@
+---
+title: "Grok and Grok Bot"
+description: "Add A1 Lane to Grok on grok.com or in the Grok Bot desktop app as a custom connector."
+---
+
+Grok adds a remote MCP server as a custom connector, on grok.com and in the Grok Bot desktop app. Both sign in with OAuth, the same sign-in as Claude and ChatGPT.
+
+**On grok.com:**
+
+1. Open **Connectors**, choose **New Connector**, then **Custom**.
+2. Enter `https://a1lane.ai/mcp/v1` as the server address and connect.
+3. Sign in to A1 Lane when asked and pick the workspace. Start with **read**; add **write** and **publish** when you want Grok to draft and schedule.
+
+**In Grok Bot:** there is no address field. Ask in a chat, and say "custom MCP server" so it doesn't pick a catalog plugin with a similar name:
+
+```
+Add a custom MCP server named A1 Lane at https://a1lane.ai/mcp/v1
+```
+
+Approve the card it shows, choose **Connect** on the sign-in card and sign in to A1 Lane. Then type **@** and pick A1 Lane to use it. A connector you add is available to every Bot on your account.
+
+**Try asking:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a Bluesky post that says "Trying A1 Lane from Grok." Show me the draft and don't schedule anything until I say so.
+```
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow Grok's Connectors page.

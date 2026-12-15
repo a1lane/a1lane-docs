@@ -1,0 +1,49 @@
+---
+title: "Windsurf / Devin Desktop"
+description: "Add A1 Lane to Devin Desktop (Devin Local or Cascade) with OAuth sign-in."
+---
+
+Windsurf is now Devin Desktop, with two agents that each read their own MCP config. Both sign in with OAuth, so leave `headers` out.
+
+**Devin Local** (the default agent in a new tab): add it from a terminal, then sign in.
+
+```bash
+devin mcp add a1lane https://a1lane.ai/mcp/v1
+devin mcp login a1lane
+```
+
+That writes this entry to `~/.config/devin/mcp_config.json` (`%APPDATA%\devin\mcp_config.json` on Windows); add `-s project` to share it with one project instead. You can also paste it yourself:
+
+```json
+{
+  "mcpServers": {
+    "a1lane": {
+      "url": "https://a1lane.ai/mcp/v1"
+    }
+  }
+}
+```
+
+**Cascade** (the Windsurf agent): open Cascade's MCP menu, choose **Open MCP config file** so you edit the file your build reads, and add a remote entry with `serverUrl`. Then choose **Refresh** and follow the sign-in prompt.
+
+```json
+{
+  "mcpServers": {
+    "a1lane": {
+      "serverUrl": "https://a1lane.ai/mcp/v1"
+    }
+  }
+}
+```
+
+<Note>
+Not yet tested end to end with Devin. These steps follow Devin's own documentation; we haven't run this connect ourselves yet. If the sign-in fails, add the workspace token as an `Authorization` header under `headers` (see [Authentication](/mcp/authentication)).
+</Note>
+
+**Try asking:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow Devin's MCP configuration docs.

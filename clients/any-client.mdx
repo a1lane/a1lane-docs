@@ -1,0 +1,24 @@
+---
+title: "Any other MCP client"
+description: "The connection facts any remote MCP client needs: URL, transport, sign-in, registration, scopes."
+---
+
+Anything that speaks remote MCP can connect. What it needs to know:
+
+| | |
+| --- | --- |
+| **Server URL** | `https://a1lane.ai/mcp/v1` |
+| **Transport** | Streamable HTTP (JSON-RPC over POST) |
+| **Sign-in** | OAuth 2.1 with PKCE (S256). An unauthenticated request gets a 401 that points to `/.well-known/oauth-protected-resource`; the authorization server's metadata is at `/.well-known/oauth-authorization-server`. |
+| **Client registration** | Client ID Metadata Documents or Dynamic Client Registration: no pre-registration needed. |
+| **Scopes** | `read`, `write`, `publish`, `accounts` |
+| **Registry name** | `ai.a1lane/a1lane` |
+| **Server card** | `server-card.json` under `/.well-known/mcp/`: the name, endpoint and tool list as JSON, generated from the running server. |
+
+**The same first check works in any client:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow the MCP authorization spec.
