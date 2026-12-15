@@ -20,7 +20,7 @@ Not yet tested end to end with n8n. These steps follow n8n's documentation, but 
 
 The normal sign-in uses automatic app registration (Dynamic Client Registration): n8n introduces itself to A1 Lane, and you approve it on A1 Lane's sign-in page. It also uses PKCE, a one-time check that the sign-in finished where it started. A1 Lane accepts apps without a client secret, so there is no secret to create or paste.
 
-If the sign-in still fails, n8n can send a workspace token instead. Create a token with write access (see [Authentication](/mcp/authentication)), then in the **MCP Client Tool** set **Authentication** to **Bearer <redacted>** and save the token in that n8n credential. n8n sends it as an `Authorization: Bearer` header.
+If the sign-in still fails, n8n can send a workspace token instead. Create a token with write access (see [Authentication](/mcp/authentication)), then in the **MCP Client Tool** set **Authentication** to **Bearer Token** and save the token in that n8n credential. n8n sends it as an `Authorization: Bearer` header.
 
 The token goes into n8n's credential only. Never paste it into a chat, an email or a support request, and never share your A1 Lane password. If a token was ever exposed, revoke it in A1 Lane and create a new one.
 
