@@ -5,3 +5,7 @@
 # Draft content
 drafts/
 *.draft.mdx
+
+# Lane working files (not docs pages)
+PLAN.md
+BATCH2-DONE.md
