@@ -1,0 +1,36 @@
+---
+title: "API introduction"
+description: "The A1 Lane REST API: base URL, workspace tokens, and how the API, the MCP server and the CLI relate."
+---
+
+The REST API is the same A1 Lane your assistant talks to. The MCP server, the CLI and the web app run the same checks: the same preflight, the same delivery guards, the same receipt.
+
+## Base URL
+
+```
+https://a1lane.ai
+```
+
+The routes carry the `/api/v1` prefix (for example, `GET /api/v1/workspaces`).
+
+## Authenticate
+
+Send a workspace token as a bearer header on every request. Create one in **Settings → API & Webhooks → Create a token**, inside the workspace the calls should act in. No key ever goes in a URL.
+
+```http
+Authorization: Bearer <redacted>
+```
+
+Scopes decide what a token can do: `read` looks only; `write` adds drafting; `publish` adds queueing, scheduling and publishing; `accounts` adds disconnecting accounts, and stands alone. An automation that posts for you needs `publish`. Full detail: [Authentication](/mcp/authentication).
+
+## The reference
+
+The worked flow most integrations need:
+
+1. `GET /api/v1/workspaces` to find the workspace your token belongs to.
+2. Create a post as a draft, then publish it now or at a time.
+3. Read the post back: its status settles only when every destination has, and the receipt shows each destination's platform status and link.
+
+## Errors and idempotency
+
+Errors come back as JSON in the shape `{error, detail}`. A request refused by a plan limit answers **402**, with `detail.code = plan_limit`. Mutating calls accept an `idempotency_key`: replaying a key returns the original result and executes nothing again.

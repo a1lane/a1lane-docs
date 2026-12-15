@@ -1,0 +1,25 @@
+---
+title: "LibreChat (self-hosted)"
+description: "Add A1 Lane to a self-hosted LibreChat server once; each of your users then signs in to their own account."
+---
+
+**For operators.** This route is for whoever runs a LibreChat server. You add A1 Lane once, and each of your users then signs in to their own A1 Lane account.
+
+1. Add the entry to `librechat.yaml` on your server:
+
+```yaml
+mcpServers:
+  a1lane:
+    type: streamable-http
+    url: https://a1lane.ai/mcp/v1
+    requiresOAuth: true
+```
+
+2. Keep the key `a1lane`, exactly as written: LibreChat puts it in its sign-in return address, `<your DOMAIN_SERVER>/api/mcp/a1lane/oauth/callback`. Leave out any `oauth` block: LibreChat finds our sign-in metadata and registers itself.
+3. Restart LibreChat. The first time each user picks A1 Lane, LibreChat asks them to sign in; their access is stored per user, never shared.
+
+<Note>
+Not yet tested end to end with LibreChat. These steps follow LibreChat's own documentation; we haven't run this connect ourselves yet. If the sign-in fails, set `requiresOAuth: false` and send a workspace token as an `Authorization` header; that token then acts for every user of your server in one workspace (see [Authentication](/mcp/authentication)).
+</Note>
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow LibreChat's MCP servers reference.

@@ -1,0 +1,21 @@
+---
+title: "Zapier"
+description: "Call A1 Lane's tools from a Zap with Zapier's MCP Client, no chat involved."
+---
+
+Zapier's MCP Client (beta) lets a Zap call A1 Lane's tools without a chat: a new row in a sheet, a published video or a form answer becomes a draft, waiting for you in A1 Lane.
+
+1. On Zapier's **Apps** page choose **+ Add connection**, search for **MCP Client** and choose **Add connection**.
+2. Enter `https://a1lane.ai/mcp/v1` as the **Server URL**, set **Transport** to **Streamable HTTP** and **OAuth** to **Yes**.
+3. Choose **Yes, Continue to MCP Client**, sign in to A1 Lane and pick the workspace. Choose read and write only: an automation that saves drafts never needs to publish.
+4. In a Zap, add the MCP Client action **Run Tool** and pick `save_draft`. Map your trigger's fields to the caption and media.
+
+The shape of the template: **your trigger → MCP Client: Run Tool (`save_draft`) → you review and schedule in A1 Lane or from your assistant.** For reads, the **Run Read-Only Tool** search runs tools such as `list_posts`.
+
+Make and n8n ship MCP clients too: see [Make](/clients/make) and [n8n](/clients/n8n).
+
+<Note>
+Not yet tested end to end with Zapier. These steps follow Zapier's documentation, but we haven't completed this connection ourselves. Start with the normal sign-in. If it fails, don't share passwords or access tokens in a chat. If sign-in fails, this connection may not be supported yet.
+</Note>
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow Zapier's MCP Client guide.

@@ -1,0 +1,26 @@
+---
+title: "Claude"
+description: "Add A1 Lane to Claude as a custom connector and post from the chat."
+---
+
+Claude calls a remote MCP server a custom connector. A1 Lane is also published in the Claude directory: you can add it there, or add it by hand with the steps below.
+
+1. Open **Customize → Connectors** and choose **Add custom connector**.
+2. Name it **A1 Lane** and paste `https://a1lane.ai/mcp/v1` as the server URL.
+3. Leave the sign-in settings as Claude detects them: **Sign in now**, with **Use Claude's published identity** (our server supports it; **Register automatically** works too). Choose **Add**.
+4. Choose **Connect**, sign in to A1 Lane, pick the workspace and the scopes.
+5. In a chat, open **+** → **Connectors** and switch A1 Lane on.
+
+On a Team or Enterprise plan an owner adds it once under **Organization settings → Connectors → Add → Custom** (type: Web); members then find it under **Customize → Connectors** and choose **Connect**.
+
+**Try asking:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Turn my notes from today into a draft for each of my accounts. Don't schedule them yet.
+```
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow Claude's custom connector guide.

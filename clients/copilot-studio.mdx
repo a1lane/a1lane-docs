@@ -1,0 +1,28 @@
+---
+title: "Copilot Studio"
+description: "Add A1 Lane to a Copilot Studio agent as an MCP tool."
+---
+
+Copilot Studio adds a remote MCP server to an agent as a tool, through its MCP onboarding wizard. It needs the Streamable transport, which is what A1 Lane serves.
+
+1. Open your agent's **Tools** page, select **Add a tool**, then **New tool**.
+2. Under **Create new**, select **Model Context Protocol**.
+3. Enter **A1 Lane** as the **Server name** and `https://a1lane.ai/mcp/v1` as the **Server URL**. For **Server description**, say what it is for, for example: "Drafts, schedules and publishes social posts to my connected accounts, and reports what went out." The agent reads it to decide when to call the tools.
+4. Set authentication to **OAuth 2.0**, type **Dynamic discovery**: A1 Lane publishes its sign-in metadata and accepts dynamic registration, so there are no endpoints or credentials to enter. Select **Create**, then **Next**.
+5. In **Add tool**, choose **Create a new connection**, sign in to A1 Lane and pick the workspace and the scopes. Then select **Add to agent**.
+
+<Note>
+Not yet tested end to end with Copilot Studio. These steps follow Copilot Studio's documentation, but we haven't completed this connection ourselves. Start with the normal sign-in. If it fails, don't share passwords or access tokens in a chat. If sign-in fails, this connection may not be supported yet.
+</Note>
+
+**Try asking:**
+
+```
+What's scheduled for next week across my accounts?
+```
+
+```
+Draft a post announcing our webinar and send it to my manager for approval.
+```
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow Microsoft's Copilot Studio MCP guide.

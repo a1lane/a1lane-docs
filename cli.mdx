@@ -1,0 +1,50 @@
+---
+title: "CLI reference"
+description: "The postlane command: configure it with a workspace token, schedule from a pipeline, and gate on its exit codes."
+---
+
+The command is called `postlane`, the name of the A1 Lane package. It wraps the [REST API](/api-reference/introduction): every command prints JSON and exits with a code a pipeline can gate on. It runs the same checks as the web app and the assistant tools: the same preflight, the same delivery guards, the same receipt. It is the console script of the A1 Lane Python package (also runnable as `python -m postlane`) and uses the Python standard library only.
+
+## Configure
+
+- `POSTLANE_URL`: the server to talk to (or `--url`).
+- `POSTLANE_TOKEN`: a workspace API token (`plt_…`, scopes `read ⊂ write ⊂ publish`) for pipelines, or a session token (`ses_…`, printed by `postlane auth login`) for your own account actions (or `--token`).
+- `POSTLANE_WORKSPACE`: the default workspace id (or `--workspace` / `-w`). `--pretty` indents the JSON.
+
+```bash
+export POSTLANE_URL=https://a1lane.ai
+postlane auth login --email you@example.com      # prints a session token
+export POSTLANE_TOKEN=<redacted>
+postlane workspaces list
+export POSTLANE_WORKSPACE=ws-…
+postlane tokens create pipeline --scope read --scope write --scope publish   # shown once
+export POSTLANE_TOKEN=<redacted>
+postlane create --caption "Today's clip" --to acc_… --at 2026-11-07T09:00:00-08:00
+postlane status post_… --wait                     # exit 0 only when every destination settled as asked
+```
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Done: every destination settled as asked. |
+| `1` | Error: the request was refused or failed; the JSON says why. |
+| `2` | Not done yet: destinations are still active. |
+| `3` | Attention needed: a failed, uncertain or blocked destination, or an unhealthy account. |
+
+## Commands
+
+41 commands. The groups you will use most:
+
+| Area | Commands |
+| --- | --- |
+| Sign-in and account | `auth signup`, `auth login`, `auth logout`, `auth me` |
+| Workspaces and members | `workspaces list/create/delete/settings`, `members list/invite` |
+| Tokens | `tokens list/create/revoke` (create needs a session token; the token is shown once) |
+| Accounts | `accounts list/connect/probe/disconnect/show/settings` |
+| Media | `media add/list/delete` |
+| Posts | `create`, `publish`, `status` (`--receipts`, `--wait`), `list`, `duplicate`, `cancel`, `delete`, `batch`, `approval`, `release`, `handoff`, `retry`, `resolve`, `attention` |
+| Stream and export | `events` (`--follow` keeps listening), `export` |
+| Platforms | `platforms`: the platforms you can connect and the credential fields each one asks for |
+
+Run any command with `-h` for its full usage. The complete generated table is on the [CLI reference page](https://a1lane.ai/docs/cli).

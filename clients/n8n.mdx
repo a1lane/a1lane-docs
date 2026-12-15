@@ -1,0 +1,27 @@
+---
+title: "n8n"
+description: "Give an n8n AI Agent node A1 Lane's tools with the MCP Client Tool."
+---
+
+n8n's MCP Client Tool lets an AI Agent node in your workflow call A1 Lane's tools: a webhook, a new row or a schedule becomes a draft waiting for you in A1 Lane.
+
+1. In n8n, set up a connection to A1 Lane: add a new **MCP** credential (n8n's name for a saved connection). Leave automatic app registration enabled, so the **Dynamic Client Registration** switch stays on and there is nothing else to enter.
+2. Start the sign-in from that connection, sign in to A1 Lane and pick the workspace. Choose read and write only: an automation that saves drafts never needs to publish.
+3. Add an **AI Agent** node, give it an **MCP Client Tool**, choose that connection and enter `https://a1lane.ai/mcp/v1` as the endpoint.
+4. Ask the agent to save a draft. It calls `save_draft`; you review and schedule it in A1 Lane or from your assistant.
+
+Self-hosting n8n on plain http? A1 Lane accepts http sign-in return addresses on `localhost` only, so serve n8n over https or run the connection's sign-in from localhost.
+
+<Note>
+Not yet tested end to end with n8n. These steps follow n8n's documentation, but we haven't completed this connection ourselves. Start with the normal sign-in. If it fails, don't share passwords or access tokens in a chat. If sign-in fails, see the manual route below.
+</Note>
+
+## Advanced troubleshooting: connecting manually
+
+The normal sign-in uses automatic app registration (Dynamic Client Registration): n8n introduces itself to A1 Lane, and you approve it on A1 Lane's sign-in page. It also uses PKCE, a one-time check that the sign-in finished where it started. A1 Lane accepts apps without a client secret, so there is no secret to create or paste.
+
+If the sign-in still fails, n8n can send a workspace token instead. Create a token with write access (see [Authentication](/mcp/authentication)), then in the **MCP Client Tool** set **Authentication** to **Bearer <redacted>** and save the token in that n8n credential. n8n sends it as an `Authorization: Bearer` header.
+
+The token goes into n8n's credential only. Never paste it into a chat, an email or a support request, and never share your A1 Lane password. If a token was ever exposed, revoke it in A1 Lane and create a new one.
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow n8n's MCP credentials page.

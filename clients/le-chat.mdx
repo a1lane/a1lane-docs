@@ -1,0 +1,28 @@
+---
+title: "Le Chat (Mistral)"
+description: "Add A1 Lane to Mistral's Le Chat as a custom MCP connector."
+---
+
+Le Chat, Mistral's assistant, adds a remote MCP server as a custom connector. It detects how the server signs in from its address, and A1 Lane uses the same sign-in as Claude and ChatGPT.
+
+1. In Le Chat, open the side panel, then **Intelligence → Connectors**. Choose **+ Add Connector**, then **Custom MCP Connector**.
+2. Name it `a1lane` (no spaces) and enter `https://a1lane.ai/mcp/v1` as the server URL. Choose **Connect**.
+3. Sign in to A1 Lane when asked and pick the workspace. Start with **read** if you only want answers about your posts; add **write** and **publish** when you want Le Chat to draft and schedule.
+
+Adding a custom connector needs admin rights in Le Chat. On a Free, Pro or Student account, the account owner is the admin.
+
+<Note>
+Not yet tested end to end with Mistral. These steps follow Mistral's documentation, but we haven't completed this connection ourselves. Start with the normal sign-in. If it fails, don't share passwords or access tokens in a chat. If sign-in fails, this connection may not be supported yet.
+</Note>
+
+**Try asking:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a Bluesky post that says "Trying A1 Lane from Le Chat." Show me the draft and don't schedule anything until I say so.
+```
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow Mistral's custom connector guide.

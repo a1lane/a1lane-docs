@@ -1,0 +1,52 @@
+---
+title: "MCP server overview"
+description: "The A1 Lane MCP server: endpoint, transport, the 19 tools, idempotency, and rate limits."
+---
+
+## Endpoint
+
+```
+https://a1lane.ai/mcp/v1
+```
+
+Streamable HTTP, JSON-RPC over POST, protocol revision 2025-11-25. The server is listed in the MCP Registry as `ai.a1lane/a1lane`. Its machine-readable server card is at `/.well-known/mcp/server-card.json`, generated from the running server.
+
+## What the assistant can do
+
+The server exposes **19 tools**. They cover the whole job, grouped the way the reference groups them:
+
+- **Orient**: `list_accounts`, `get_workspace`, `get_platform_schema`, `search_instagram_audio`, `list_posts`.
+- **Prepare**: `add_media`, `list_media`, `save_draft`, `submit_batch`.
+- **Schedule and manage**: `publish_post`, `repeat_post`, `remove_post`, `manage_accounts`.
+- **Verify and recover**: `get_receipt`, `resolve_attention`.
+- **Measure**: `get_analytics`.
+- **Respond**: `list_post_comments`, `reply_to_comment`.
+- **Report a problem**: `report_problem`.
+
+The full generated reference for every tool, its inputs and examples, is the [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp); the same list is what `tools/list` returns (contract `v1.15`).
+
+## The chain: draft, schedule, receipt
+
+```json
+{
+  "save_draft": {
+    "destinations": [{ "account_id": "acc_…" }],
+    "caption": "A weekend outside"
+  },
+  "publish_post": {
+    "post_id": "post_…",
+    "mode": "scheduled",
+    "scheduled_at": "2026-09-19T09:00:00-07:00"
+  },
+  "get_receipt": { "post_id": "post_…" }
+}
+```
+
+`get_receipt` returns the post id, its status, and its destinations: each with platform, status (published only after read-back), URL, stage and message, plus the receipt checkpoints.
+
+## Rules of the road
+
+- **Idempotency.** Every mutating tool accepts an optional `idempotency_key`. Replaying a key returns the original result and executes nothing again; a key never forces past an uncertain outcome.
+- **Strict inputs.** Inputs are strict (`additionalProperties: false`): unknown fields are errors, never dropped.
+- **Rate limit.** 120 calls a minute per token.
+- **Start measuring** with `get_analytics` and `report: delivery_digest`: what went out, what settled, and what needs you.

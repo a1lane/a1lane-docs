@@ -1,0 +1,25 @@
+---
+title: "Notion Custom Agents"
+description: "Connect A1 Lane to a Notion Custom Agent so a page or a note becomes a draft."
+---
+
+A Notion Custom Agent can turn a page, a database row or a meeting note into an A1 Lane draft. **Custom MCP connections need a Notion Business or Enterprise plan.**
+
+1. A Notion workspace admin turns on custom MCP servers, in Notion's settings under **Notion AI → AI connectors**.
+2. In your Custom Agent, open **Settings → Tools & Access**, choose **Add connection**, then **Custom MCP server**, and enter `https://a1lane.ai/mcp/v1`.
+3. Sign in to A1 Lane when asked and pick the workspace. Choose **read** and **write**: the agent saves drafts, and you schedule them.
+4. Keep A1 Lane's write tools on **Always ask**, so the agent checks with you before it saves anything.
+
+Each connection belongs to one agent and uses the credentials of the person who connected it.
+
+<Note>
+Not yet tested end to end with Notion. These steps follow Notion's documentation, but we haven't completed this connection ourselves. Start with the normal sign-in. If it fails, don't share passwords or access tokens in a chat. If sign-in fails, this connection may not be supported yet.
+</Note>
+
+**Try asking:**
+
+```
+Turn this page into a draft post for each of my accounts. Don't schedule anything.
+```
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow Notion's MCP connections for Custom Agents.

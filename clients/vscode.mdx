@@ -1,0 +1,45 @@
+---
+title: "VS Code"
+description: "Add A1 Lane to VS Code for Copilot Chat: one click, a config entry, or one terminal command."
+---
+
+VS Code runs MCP servers for its agent in Copilot Chat. One click installs A1 Lane; VS Code signs in with OAuth and registers itself, so there is no client id or header to enter. When the server first starts, VS Code opens the A1 Lane sign-in page in your browser: pick the workspace and the scopes.
+
+Or add it by hand. For a new setup VS Code points to `~/.copilot/mcp-config.json` (every workspace) or `.mcp.json` at the workspace root (shared with your team). Both take a top-level `mcpServers` object, and the entry names its type:
+
+```json
+{
+  "mcpServers": {
+    "a1lane": {
+      "type": "http",
+      "url": "https://a1lane.ai/mcp/v1"
+    }
+  }
+}
+```
+
+An older `.vscode/mcp.json` keeps working: it uses the key `servers` instead, and VS Code now calls that format deprecated for new setups.
+
+From a terminal, the same entry in one line. It adds the server to your VS Code user profile:
+
+```bash
+code --add-mcp '{"name":"a1lane","type":"http","url":"https://a1lane.ai/mcp/v1"}'
+```
+
+You can also run **MCP: Add Server**, choose **HTTP**, paste the server URL and pick **Global**. On a Copilot Business or Enterprise plan, your organisation's settings decide whether MCP servers are allowed.
+
+<Note>
+Not yet tested end to end with VS Code. These steps follow VS Code's own documentation; we haven't run this connect ourselves yet. If the sign-in fails, add the workspace token as an `Authorization` header under `headers` in the entry (see [Authentication](/mcp/authentication)).
+</Note>
+
+**Try asking:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a release-notes post from the changes in this workspace. Don't schedule it yet.
+```
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow VS Code's MCP configuration reference.

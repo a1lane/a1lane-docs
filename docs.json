@@ -10,12 +10,87 @@
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "Get started",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "index",
+              "quickstart"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "MCP",
+        "groups": [
+          {
+            "group": "MCP server",
+            "pages": [
+              "mcp/overview",
+              "mcp/authentication"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Clients",
+        "groups": [
+          {
+            "group": "Chat assistants",
+            "pages": [
+              "clients/claude",
+              "clients/chatgpt",
+              "clients/grok",
+              "clients/gemini-app",
+              "clients/le-chat",
+              "clients/copilot-studio",
+              "clients/notion"
+            ]
+          },
+          {
+            "group": "Editors and terminals",
+            "pages": [
+              "clients/cursor",
+              "clients/vscode",
+              "clients/gemini-cli",
+              "clients/codex-cli",
+              "clients/devin-desktop",
+              "clients/cline",
+              "clients/zed",
+              "clients/goose",
+              "clients/continue"
+            ]
+          },
+          {
+            "group": "Automation and self-hosted",
+            "pages": [
+              "clients/zapier",
+              "clients/make",
+              "clients/n8n",
+              "clients/librechat",
+              "clients/any-client"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API & CLI",
+        "groups": [
+          {
+            "group": "API",
+            "pages": [
+              "api-reference/introduction"
+            ]
+          },
+          {
+            "group": "CLI",
+            "pages": [
+              "cli"
+            ]
+          }
         ]
       }
     ],
