@@ -1,0 +1,80 @@
+---
+title: "Inicio rápido: conecta tu asistente de IA"
+sidebarTitle: "Inicio rápido de IA"
+description: "Añade A1 Lane a Claude, ChatGPT, Cursor u otro cliente MCP con OAuth 2.1, ejecuta una consulta de solo lectura, crea un borrador y lee su recibo verificado."
+keywords: "inicio rápido a1 lane, conectar asistente ia, configuración mcp, claude, chatgpt, cursor, oauth 2.1"
+---
+
+El recorrido es el mismo en cualquier asistente: añade A1 Lane, inicia sesión, ejecuta una comprobación de solo lectura, envía una publicación que tú apruebes y lee su recibo. ¿Prefieres la aplicación web? Empieza por [Primeros pasos](/es/getting-started).
+
+## Antes de empezar
+
+1. **Una cuenta de A1 Lane.** Regístrate en [a1lane.ai](https://a1lane.ai) o inicia sesión durante la configuración: la página de inicio de sesión ofrece ambas opciones.
+2. **Al menos un canal conectado en tu navegador.** Conectar una cuenta social siempre ocurre en la aplicación web de A1 Lane, nunca desde el chat (consulta [Guías de configuración de plataformas](/es/setup)). Hoy puedes conectar Bluesky, Mastodon, Discord, Telegram, X, LinkedIn, YouTube, Facebook Pages, Instagram, Threads y Pinterest. TikTok forma parte de esa misma oferta, programado desde el mismo lugar y con el mismo recibo de entrega en cada publicación. Las publicaciones en LinkedIn se entregan y sus recibos muestran `Delivered (limited)`.
+3. **La dirección del servidor.** Todos los clientes usan esta única URL:
+
+```
+https://a1lane.ai/mcp/v1
+```
+
+4. **Permiso para añadirlo.** Algunos espacios de trabajo limitan los servidores personalizados: en ChatGPT lo decide la configuración de tu espacio de trabajo; en Claude en un plan Team o Enterprise un propietario lo añade una sola vez; en Copilot Studio necesitas permiso para editar el agente.
+
+## Añade A1 Lane en tu asistente
+
+Elige tu asistente en las guías de clientes de la pestaña **Clients**. Cada guía tiene los pasos exactos, la configuración que debes pegar cuando hace falta y las primeras instrucciones para probar.
+
+## Ejecuta la comprobación de solo lectura
+
+Pega esto en tu asistente:
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+Solo lee: no publica ni cambia nada. En segundo plano llama a `get_workspace` para consultar tu espacio de trabajo (nombre, plan y límites) y luego a `list_posts` para ver lo próximo. Si muestra el espacio de trabajo equivocado, desconecta, vuelve a conectar y elige el correcto en la página de inicio de sesión.
+
+## Envía una publicación que tú apruebes
+
+Pide primero un borrador. El asistente lo guarda con `save_draft`; todavía no llega nada a ninguna plataforma.
+
+```
+Draft a Bluesky post that says "Hello from A1 Lane." Show me the draft and don't schedule anything until I say so.
+```
+
+Cuando te parezca bien, díselo. El asistente te pide confirmación y después `publish_post` la envía ahora, en la fecha y hora que indiques o en el siguiente espacio libre de la cuenta. Enviar requiere el permiso `publish` que elegiste al iniciar sesión. Si tu espacio de trabajo exige aprobación, el asistente envía el borrador para revisión y no sale nada hasta que se apruebe.
+
+## Consulta el recibo
+
+```
+Did that post go out? Show me the receipt and the link.
+```
+
+El asistente responde a partir de `get_receipt`: lo que pediste, junto a lo que muestra la plataforma. Nunca afirma que una publicación está en vivo sin esa comprobación.
+
+- **Verified live**: leída de vuelta desde la plataforma. La publicación está ahí, con su enlace.
+- **Delivered (limited)**: enviada, pero la plataforma no ofrece lectura de vuelta, así que no se puede confirmar desde nuestro lado.
+- **Unconfirmed, being checked**: la respuesta de la plataforma no fue clara. Se vuelve a comprobar y nunca se reenvía por sí sola, para evitar publicar dos veces.
+
+El mismo recibo está disponible en la aplicación web, en la página de la publicación. Consulta los siete estados en [Qué significa tu estado de entrega](/delivery) y cómo confirma cada plataforma en [Cómo confirma cada plataforma tu publicación](/receipts-by-platform).
+
+## Hazlo parte de tu semana
+
+```
+Does anything need me today?
+```
+
+```
+Write three posts from this article, one per day this week, in each account's next free slot. Show me the drafts first.
+```
+
+```
+What went out this week, and did anything fail?
+```
+
+Cualquier acción que envíe o elimine una publicación sigue pidiéndote confirmación antes.
+
+## Próximos pasos
+
+- Conoce los límites de seguridad y permisos del asistente: [¿Puede un asistente de IA publicar por ti?](/assistant-posting) y [Autenticación](/mcp/authentication)
+- Sigue un ejemplo completo en Mastodon: [Configuración de asistentes](/agents)
+- Explora las 19 herramientas del servidor: [Resumen del servidor MCP](/mcp/overview) y [Errores y pistas de recuperación MCP](/mcp/errors)

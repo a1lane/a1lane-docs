@@ -21,6 +21,7 @@
     "languages": [
       {
         "language": "en",
+        "default": true,
         "tabs": [
           {
             "tab": "Guides",
@@ -242,6 +243,31 @@
                 "pages": [
                   "cli",
                   "cli-recipes"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "es",
+        "tabs": [
+          {
+            "tab": "Guías",
+            "groups": [
+              {
+                "group": "Empezar",
+                "pages": [
+                  "es/index",
+                  "es/getting-started",
+                  "es/quickstart",
+                  "es/concepts"
+                ]
+              },
+              {
+                "group": "Plataformas",
+                "pages": [
+                  "es/setup"
                 ]
               }
             ]
