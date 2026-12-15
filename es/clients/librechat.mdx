@@ -1,0 +1,25 @@
+---
+title: "LibreChat (autoalojado)"
+description: "Añade A1 Lane una sola vez a un servidor LibreChat autoalojado; después, cada usuario inicia sesión con su propia cuenta."
+---
+
+**Para operadores.** Esta ruta es para quien administra un servidor de LibreChat. Añades A1 Lane una sola vez y después cada usuario inicia sesión con su propia cuenta de A1 Lane.
+
+1. Añade la entrada a `librechat.yaml` en tu servidor:
+
+```yaml
+mcpServers:
+  a1lane:
+    type: streamable-http
+    url: https://a1lane.ai/mcp/v1
+    requiresOAuth: true
+```
+
+2. Conserva la clave `a1lane`, exactamente tal como está escrita: LibreChat la incluye en su dirección de retorno de inicio de sesión, `{DOMAIN_SERVER}/api/mcp/a1lane/oauth/callback`. Omite cualquier bloque `oauth`: LibreChat detecta nuestros metadatos de inicio de sesión y se registra por sí mismo.
+3. Reinicia LibreChat. La primera vez que cada usuario elija A1 Lane, LibreChat le pedirá iniciar sesión; su acceso se guarda por usuario y nunca se comparte.
+
+<Note>
+Aún no se ha probado de principio a fin con LibreChat. Estos pasos siguen la propia documentación de LibreChat; todavía no hemos ejecutado esta conexión nosotros mismos. Si el inicio de sesión falla, establece `requiresOAuth: false` y envía un token de espacio de trabajo como cabecera `Authorization`; ese token actuará entonces para todos los usuarios de tu servidor en un solo espacio de trabajo (consulta [Autenticación](/es/mcp/authentication)).
+</Note>
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y luego vuelve a este paso. Los pasos siguen la referencia de servidores MCP de LibreChat.

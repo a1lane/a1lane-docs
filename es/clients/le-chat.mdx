@@ -1,0 +1,30 @@
+---
+title: "Le Chat (Mistral)"
+description: "Añade A1 Lane a Le Chat de Mistral como conector MCP personalizado."
+---
+
+Le Chat, el asistente de Mistral, añade un servidor MCP remoto como un conector personalizado. Detecta cómo inicia sesión el servidor a partir de su dirección, y A1 Lane usa el mismo inicio de sesión que Claude y ChatGPT.
+
+1. En Le Chat, abre el panel lateral y luego **Intelligence → Connectors**. Elige **+ Add Connector** y después **Custom MCP Connector**.
+2. Ponle el nombre `a1lane` (sin espacios) e introduce `https://a1lane.ai/mcp/v1` como URL del servidor. Elige **Connect**.
+3. Inicia sesión en A1 Lane cuando se te pida y elige el espacio de trabajo. Empieza con **read** si solo quieres respuestas sobre tus publicaciones; añade **write** y **publish** cuando quieras que Le Chat redacte borradores y programe.
+
+Añadir un conector personalizado requiere permisos de administrador en Le Chat. En una cuenta Free, Pro o Student, el propietario de la cuenta es el administrador.
+
+<Note>
+Aún no probado de principio a fin con Mistral. Estos pasos siguen la documentación de Mistral, pero todavía no hemos completado esta conexión nosotros mismos. Empieza con el inicio de sesión normal. Si falla, no compartas contraseñas ni tokens de acceso en un chat. Si el inicio de sesión falla, es posible que esta conexión todavía no sea compatible.
+</Note>
+
+**Prueba a pedir:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a Bluesky post that says "Trying A1 Lane from Le Chat." Show me the draft and don't schedule anything until I say so.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y después vuelve a este paso. Los pasos siguen la guía de conectores personalizados de Mistral.
+
+Siguiente: [Resumen del servidor MCP](/es/mcp/overview) · [Autenticación y permisos](/es/mcp/authentication) · [Errores y pistas de recuperación MCP](/es/mcp/errors)

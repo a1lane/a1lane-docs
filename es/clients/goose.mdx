@@ -1,0 +1,42 @@
+---
+title: "Goose"
+description: "Añade A1 Lane a Goose como extensión Streamable HTTP."
+---
+
+Goose es un agente de código abierto para escritorio y terminal. Un clic añade A1 Lane como extensión; Goose se registra automáticamente en nuestro servidor, así que no hay nada que introducir. El enlace abre Goose Desktop y te pide confirmar la extensión. Después, Goose abre la página de inicio de sesión de A1 Lane: elige el espacio de trabajo y los permisos.
+
+O añádelo manualmente: en Goose Desktop, ve a **Extensions → Add custom extension**, elige el tipo Streamable HTTP y pega la URL del servidor. En la CLI, ejecuta `goose configure` → **Add Extension** → **Remote Extension (Streamable HTTP)**. O edita `~/.config/goose/config.yaml` (la clave es `uri`):
+
+```yaml
+extensions:
+  a1lane:
+    name: "A1 Lane"
+    type: streamable_http
+    uri: https://a1lane.ai/mcp/v1
+    enabled: true
+    timeout: 300
+```
+
+Solo para una sesión:
+
+```bash
+goose session --with-streamable-http-extension https://a1lane.ai/mcp/v1
+```
+
+<Check>
+**Probado de principio a fin con Goose 1.59 el 11 de noviembre de 2026.** Goose se registró por sí mismo con sus metadatos de cliente publicados, por lo que no hubo que introducir ningún ID de cliente. Se abrió la página de consentimiento de A1 Lane y, al elegir **Allow**, Goose completó el inicio de sesión y guardó el token. Una ejecución posterior de Goose reutilizó ese token y se conectó sin volver a iniciar sesión.
+</Check>
+
+Alternativa: si el inicio de sesión no se completa, añade el token de espacio de trabajo como cabecera `Authorization` dentro de `headers` en la extensión (consulta [Autenticación](/es/mcp/authentication)).
+
+**Prueba a pedir:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a Bluesky post that says "Trying A1 Lane from Goose." Show me the draft and don't schedule anything until I say so.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y luego vuelve a este paso. Los pasos siguen la guía Using Extensions de Goose.

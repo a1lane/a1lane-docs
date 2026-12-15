@@ -1,0 +1,36 @@
+---
+title: "Continue"
+description: "Conecta A1 Lane a Continue con un token de espacio de trabajo o mediante el puente mcp-remote para usar OAuth."
+---
+
+Continue no puede iniciar sesión con OAuth en un servidor remoto, así que utiliza un token de espacio de trabajo. Las herramientas MCP solo funcionan en el modo Agent de Continue.
+
+Crea un token de espacio de trabajo (consulta [Autenticación](/es/mcp/authentication)) y añade esto a `~/.continue/config.yaml`, o guárdalo como `.continue/mcpServers/a1lane.yaml` en tu espacio de trabajo. Sustituye el marcador de posición por tu token:
+
+```yaml
+mcpServers:
+  - name: a1lane
+    type: streamable-http
+    url: https://a1lane.ai/mcp/v1
+    requestOptions:
+      headers:
+        Authorization: Bearer <redacted>
+```
+
+Para iniciar sesión con OAuth en lugar de un token, ejecuta el servidor a través del puente `mcp-remote`, que gestiona el inicio de sesión para Continue:
+
+```yaml
+mcpServers:
+  - name: a1lane
+    command: npx
+    args:
+      - -y
+      - mcp-remote
+      - https://a1lane.ai/mcp/v1
+```
+
+<Note>
+Aún no se ha probado de principio a fin con Continue. Estos pasos siguen la propia documentación de Continue; todavía no hemos ejecutado esta conexión nosotros mismos.
+</Note>
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y luego vuelve a este paso. Los pasos siguen la documentación MCP de Continue.

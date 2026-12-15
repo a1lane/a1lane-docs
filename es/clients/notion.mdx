@@ -1,0 +1,27 @@
+---
+title: "Notion Custom Agents"
+description: "Conecta A1 Lane a un Notion Custom Agent para que una página o una nota se convierta en un borrador."
+---
+
+Un Notion Custom Agent puede convertir una página, una fila de base de datos o una nota de reunión en un borrador de A1 Lane. **Las conexiones MCP personalizadas requieren un plan Notion Business o Enterprise.**
+
+1. Un administrador del espacio de trabajo de Notion activa los servidores MCP personalizados en la configuración de Notion, en **Notion AI → AI connectors**.
+2. En tu Custom Agent, abre **Settings → Tools & Access**, elige **Add connection**, luego **Custom MCP server** e introduce `https://a1lane.ai/mcp/v1`.
+3. Inicia sesión en A1 Lane cuando se te pida y elige el espacio de trabajo. Elige **read** y **write**: el agente guarda borradores y tú los programas.
+4. Mantén las herramientas de escritura de A1 Lane en **Always ask**, para que el agente te consulte antes de guardar nada.
+
+Cada conexión pertenece a un agente y utiliza las credenciales de la persona que la conectó.
+
+<Note>
+Aún no probado de principio a fin con Notion. Estos pasos siguen la documentación de Notion, pero todavía no hemos completado esta conexión nosotros mismos. Empieza con el inicio de sesión normal. Si falla, no compartas contraseñas ni tokens de acceso en un chat. Si el inicio de sesión falla, es posible que esta conexión todavía no sea compatible.
+</Note>
+
+**Prueba a pedir:**
+
+```
+Turn this page into a draft post for each of my accounts. Don't schedule anything.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y después vuelve a este paso. Los pasos siguen la guía de conexiones MCP de Notion para Custom Agents.
+
+Siguiente: [Resumen del servidor MCP](/es/mcp/overview) · [Autenticación y permisos](/es/mcp/authentication) · [Errores y pistas de recuperación MCP](/es/mcp/errors)

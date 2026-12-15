@@ -1,0 +1,27 @@
+---
+title: "n8n"
+description: "Dale a un nodo AI Agent de n8n las herramientas de A1 Lane con MCP Client Tool."
+---
+
+MCP Client Tool de n8n permite que un nodo AI Agent de tu flujo de trabajo llame a las herramientas de A1 Lane: un webhook, una nueva fila o una programación se convierte en un borrador que te espera en A1 Lane.
+
+1. En n8n, configura una conexión con A1 Lane: añade una nueva credencial **MCP** (el nombre que usa n8n para una conexión guardada). Deja activado el registro automático de aplicaciones, de modo que el interruptor **Dynamic Client Registration** permanezca activado y no haya nada más que introducir.
+2. Empieza el inicio de sesión desde esa conexión, accede a A1 Lane y elige el espacio de trabajo. Elige solo `read` y `write`: una automatización que guarda borradores nunca necesita publicar.
+3. Añade un nodo **AI Agent**, asígnale un **MCP Client Tool**, elige esa conexión e introduce `https://a1lane.ai/mcp/v1` como endpoint.
+4. Pide al agente que guarde un borrador. Llamará a `save_draft`; tú lo revisas y lo programas en A1 Lane o desde tu asistente.
+
+¿Alojas n8n por tu cuenta en http sin cifrar? A1 Lane solo acepta direcciones de retorno de inicio de sesión http en `localhost`, así que sirve n8n sobre https o ejecuta el inicio de sesión de la conexión desde localhost.
+
+<Note>
+Aún no se ha probado de principio a fin con n8n. Estos pasos siguen la documentación de n8n, pero todavía no hemos completado esta conexión nosotros mismos. Empieza con el inicio de sesión normal. Si falla, no compartas contraseñas ni tokens de acceso en un chat. Si el inicio de sesión falla, consulta la ruta manual a continuación.
+</Note>
+
+## Solución de problemas avanzada: conexión manual
+
+El inicio de sesión normal utiliza registro automático de aplicaciones (Dynamic Client Registration): n8n se presenta ante A1 Lane y tú lo apruebas en la página de inicio de sesión de A1 Lane. También usa PKCE, una comprobación única de que el inicio de sesión terminó donde comenzó. A1 Lane acepta aplicaciones sin secreto de cliente, así que no hay ningún secreto que crear ni pegar.
+
+Si el inicio de sesión sigue fallando, n8n puede enviar un token de espacio de trabajo en su lugar. Crea un token con permiso `write` (consulta [Autenticación](/es/mcp/authentication)), luego en **MCP Client Tool** establece **Authentication** en **Bearer Token** y guarda el token en esa credencial de n8n. n8n lo envía como una cabecera `Authorization: Bearer`.
+
+El token va únicamente en la credencial de n8n. Nunca lo pegues en un chat, un correo electrónico o una solicitud de soporte, y nunca compartas tu contraseña de A1 Lane. Si un token quedara expuesto alguna vez, revócalo en A1 Lane y crea uno nuevo.
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y luego vuelve a este paso. Los pasos siguen la página de credenciales MCP de n8n.

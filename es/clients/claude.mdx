@@ -1,0 +1,28 @@
+---
+title: "Claude"
+description: "Añade A1 Lane a Claude como conector personalizado y publica desde el chat."
+---
+
+Claude llama conector personalizado a un servidor MCP remoto. A1 Lane también está publicado en el directorio de Claude: puedes añadirlo desde ahí o añadirlo manualmente con los pasos siguientes.
+
+1. Abre **Customize → Connectors** y elige **Add custom connector**.
+2. Ponle el nombre **A1 Lane** y pega `https://a1lane.ai/mcp/v1` como URL del servidor.
+3. Deja la configuración de inicio de sesión tal como la detecta Claude: **Sign in now**, con **Use Claude's published identity** (nuestro servidor la admite; **Register automatically** también funciona). Elige **Add**.
+4. Elige **Connect**, inicia sesión en A1 Lane y elige el espacio de trabajo y los permisos.
+5. En un chat, abre **+** → **Connectors** y activa A1 Lane.
+
+En un plan Team o Enterprise, un propietario lo añade una sola vez en **Organization settings → Connectors → Add → Custom** (tipo: Web); después, los miembros lo encuentran en **Customize → Connectors** y eligen **Connect**.
+
+**Prueba a pedir:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Turn my notes from today into a draft for each of my accounts. Don't schedule them yet.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y después vuelve a este paso. Los pasos siguen la guía de conectores personalizados de Claude.
+
+Siguiente: [Resumen del servidor MCP](/es/mcp/overview) · [Autenticación y permisos](/es/mcp/authentication) · [Errores y pistas de recuperación MCP](/es/mcp/errors)

@@ -1,0 +1,41 @@
+---
+title: "ChatGPT"
+description: "Añade A1 Lane a ChatGPT como plugin personalizado (modo desarrollador) y publica desde el chat."
+---
+
+Te quedas en el chat; A1 Lane redacta borradores, programa y te dice qué se publicó realmente. En ChatGPT en la web, A1 Lane se añade como un plugin. Si usas ChatGPT en el trabajo, la configuración de tu espacio de trabajo decide si puedes añadir uno.
+
+**Cómo funciona, en cuatro pasos:**
+
+1. **Inicia sesión** en A1 Lane, o regístrate: la página de inicio de sesión ofrece ambas opciones.
+2. **Conecta una cuenta social** en tu navegador, en la aplicación web de A1 Lane. El chat nunca te pide tus contraseñas de redes sociales.
+3. **Permite A1 Lane en ChatGPT**: añádelo con los pasos siguientes y después elige tu espacio de trabajo y lo que puede hacer.
+4. **Pide algo útil.** Empieza con una solicitud solo de borrador, como un borrador para esta semana. No se publicará nada como parte de esa solicitud.
+
+## Conecta A1 Lane a ChatGPT
+
+Esta es la vía actual: A1 Lane se añade como un plugin personalizado, con tu propio inicio de sesión.
+
+1. Abre **Plugins** (chatgpt.com/plugins), elige **+** y luego **Add custom MCP server**.
+2. Ponle el nombre **A1 Lane**. En **Connection**, introduce `https://a1lane.ai/mcp/v1` como **Server URL**.
+3. Establece la autenticación en **OAuth**. Lee el aviso de riesgo, elige **I understand and want to continue** y después **Create as a plugin**.
+4. Instala el plugin e inicia sesión en A1 Lane cuando se te pida: elige el espacio de trabajo y los permisos.
+5. En un chat nuevo, escribe **@** y elige A1 Lane.
+
+**Prueba a pedir:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a Bluesky post that says "Trying A1 Lane from ChatGPT." Show me the draft and don't schedule anything until I say so.
+```
+
+```
+What went out this week, and does anything need me?
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y después vuelve a este paso. Los pasos siguen la guía de servidores MCP personalizados de OpenAI.
+
+Siguiente: [Resumen del servidor MCP](/es/mcp/overview) · [Autenticación y permisos](/es/mcp/authentication) · [Errores y pistas de recuperación MCP](/es/mcp/errors)

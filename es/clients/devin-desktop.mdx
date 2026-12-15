@@ -1,0 +1,49 @@
+---
+title: "Windsurf / Devin Desktop"
+description: "Añade A1 Lane a Devin Desktop (Devin Local o Cascade) con inicio de sesión OAuth."
+---
+
+Windsurf es ahora Devin Desktop, con dos agentes que leen cada uno su propia configuración MCP. Ambos inician sesión con OAuth, así que omite `headers`.
+
+**Devin Local** (el agente predeterminado en una pestaña nueva): añádelo desde una terminal y luego inicia sesión.
+
+```bash
+devin mcp add a1lane https://a1lane.ai/mcp/v1
+devin mcp login a1lane
+```
+
+Eso escribe esta entrada en `~/.config/devin/mcp_config.json` (`%APPDATA%\devin\mcp_config.json` en Windows); añade `-s project` si prefieres compartirla solo con un proyecto. También puedes pegarla tú mismo:
+
+```json
+{
+  "mcpServers": {
+    "a1lane": {
+      "url": "https://a1lane.ai/mcp/v1"
+    }
+  }
+}
+```
+
+**Cascade** (el agente de Windsurf): abre el menú MCP de Cascade, elige **Open MCP config file** para editar el archivo que lee tu versión y añade una entrada remota con `serverUrl`. Después elige **Refresh** y sigue el aviso de inicio de sesión.
+
+```json
+{
+  "mcpServers": {
+    "a1lane": {
+      "serverUrl": "https://a1lane.ai/mcp/v1"
+    }
+  }
+}
+```
+
+<Note>
+Aún no se ha probado de principio a fin con Devin. Estos pasos siguen la propia documentación de Devin; todavía no hemos ejecutado esta conexión nosotros mismos. Si el inicio de sesión falla, añade el token de espacio de trabajo como cabecera `Authorization` dentro de `headers` (consulta [Autenticación](/es/mcp/authentication)).
+</Note>
+
+**Prueba a pedir:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+¿Nuevo en A1 Lane? [Regístrate](https://a1lane.ai/signup) primero y luego vuelve a este paso. Los pasos siguen la documentación de configuración MCP de Devin.
