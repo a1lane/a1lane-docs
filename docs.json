@@ -35,6 +35,66 @@
                   "mcp/overview",
                   "mcp/authentication"
                 ]
+              },
+              {
+                "group": "Working with agents",
+                "pages": [
+                  "agents"
+                ]
+              },
+              {
+                "group": "Orient",
+                "pages": [
+                  "mcp/tools/list_accounts",
+                  "mcp/tools/get_workspace",
+                  "mcp/tools/get_platform_schema",
+                  "mcp/tools/search_instagram_audio",
+                  "mcp/tools/list_posts"
+                ]
+              },
+              {
+                "group": "Prepare",
+                "pages": [
+                  "mcp/tools/add_media",
+                  "mcp/tools/list_media",
+                  "mcp/tools/save_draft",
+                  "mcp/tools/submit_batch"
+                ]
+              },
+              {
+                "group": "Schedule and manage",
+                "pages": [
+                  "mcp/tools/publish_post",
+                  "mcp/tools/repeat_post",
+                  "mcp/tools/remove_post",
+                  "mcp/tools/manage_accounts"
+                ]
+              },
+              {
+                "group": "Verify and recover",
+                "pages": [
+                  "mcp/tools/get_receipt",
+                  "mcp/tools/resolve_attention"
+                ]
+              },
+              {
+                "group": "Measure",
+                "pages": [
+                  "mcp/tools/get_analytics"
+                ]
+              },
+              {
+                "group": "Respond",
+                "pages": [
+                  "mcp/tools/list_post_comments",
+                  "mcp/tools/reply_to_comment"
+                ]
+              },
+              {
+                "group": "Report a problem",
+                "pages": [
+                  "mcp/tools/report_problem"
+                ]
               }
             ]
           },
@@ -56,6 +116,7 @@
               {
                 "group": "Editors and terminals",
                 "pages": [
+                  "clients/claude-code",
                   "clients/cursor",
                   "clients/vscode",
                   "clients/gemini-cli",
