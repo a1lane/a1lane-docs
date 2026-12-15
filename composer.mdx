@@ -29,7 +29,15 @@ Uses your own Bitly or Dub key, stored encrypted. Without a key, links pass thro
 
 ## Repeating a post
 
-A post can repeat on a cadence: every N days, ending after a number of posts, on a date, or never. Each repeat is a fresh post with its own receipt, placed in the account's queue or at the cadence time. Each repeat is checked for duplicates like any post.
+A post can repeat on a cadence: every N days, ending after a number of posts, on a date, or never. Each repeat is a fresh post with its own receipt, placed in the account's queue or at the cadence time. Each repeat is checked for duplicates like any post. For platform-specific repeat rules and MCP arguments, see [`repeat_post`](/mcp/tools/repeat_post).
+
+## YouTube custom thumbnails
+
+In Compose, a YouTube video has a thumbnail control: pick a picture from your Library or upload one (JPG or PNG, 16:9) and A1 Lane sets it as the video's custom thumbnail when the video is published. YouTube allows custom thumbnails only on verified channels. If YouTube refuses the thumbnail, the video stays published and the delivery receipt names the refusal.
+
+## Instagram Reel audio
+
+An Instagram Reel can carry a track from Instagram's audio library: search for a track or pick from trending audio, preview it against your video, and set the music and video levels separately (from 1 to 100; audio starts at 0:00). Needs an Instagram account connected through Facebook Login. If the track is gone by publishing time, that delivery fails with `audio_unavailable` and the Reel is never posted without it; when attached, the receipt confirms it. From an assistant, search tracks with [`search_instagram_audio`](/mcp/tools/search_instagram_audio).
 
 ## AI assist: title, description and alt text
 

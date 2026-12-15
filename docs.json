@@ -3,43 +3,125 @@
   "theme": "maple",
   "version": 2,
   "name": "A1 Lane",
+  "description": "Official documentation for A1 Lane: schedule and publish posts and videos to 12 platforms plus 5 community connectors with read-back delivery receipts, OAuth 2.1 MCP server, REST API and CLI.",
   "colors": {
     "primary": "#16A34A",
     "light": "#07C983",
     "dark": "#15803D"
   },
   "favicon": "/favicon.svg",
+  "seo": {
+    "indexing": "navigable",
+    "metatags": {
+      "og:site_name": "A1 Lane Docs",
+      "twitter:card": "summary"
+    }
+  },
   "navigation": {
     "languages": [
       {
         "language": "en",
         "tabs": [
           {
-            "tab": "Get started",
+            "tab": "Guides",
             "groups": [
               {
-                "group": "Getting Started",
+                "group": "Start here",
                 "pages": [
                   "index",
-                  "quickstart"
+                  "getting-started",
+                  "quickstart",
+                  "concepts"
+                ]
+              },
+              {
+                "group": "Compose and schedule",
+                "pages": [
+                  "composer",
+                  "queues",
+                  "migrate",
+                  "engagement"
+                ]
+              },
+              {
+                "group": "Delivery and receipts",
+                "pages": [
+                  "delivery",
+                  "prove-it-published",
+                  "receipts-by-platform",
+                  "how-publishing-works",
+                  "unconfirmed",
+                  "read-back-experiments"
+                ]
+              },
+              {
+                "group": "Workspaces, plans and help",
+                "pages": [
+                  "workspaces",
+                  "billing",
+                  "troubleshooting",
+                  "support"
                 ]
               }
             ]
           },
           {
-            "tab": "MCP",
+            "tab": "Platforms",
             "groups": [
+              {
+                "group": "Overview and limits",
+                "pages": [
+                  "setup",
+                  "platform-matrix",
+                  "rate-limits"
+                ]
+              },
+              {
+                "group": "Video and visual",
+                "pages": [
+                  "setup/youtube",
+                  "setup/instagram",
+                  "setup/tiktok",
+                  "setup/pinterest"
+                ]
+              },
+              {
+                "group": "Social and text",
+                "pages": [
+                  "setup/facebook",
+                  "setup/x",
+                  "setup/linkedin",
+                  "setup/threads",
+                  "setup/bluesky",
+                  "setup/mastodon"
+                ]
+              },
+              {
+                "group": "Community and blogs",
+                "pages": [
+                  "setup/discord",
+                  "setup/telegram",
+                  "setup/wordpress"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "AI & MCP",
+            "groups": [
+              {
+                "group": "Working with agents",
+                "pages": [
+                  "assistant-posting",
+                  "agents"
+                ]
+              },
               {
                 "group": "MCP server",
                 "pages": [
                   "mcp/overview",
-                  "mcp/authentication"
-                ]
-              },
-              {
-                "group": "Working with agents",
-                "pages": [
-                  "agents"
+                  "mcp/authentication",
+                  "mcp/errors"
                 ]
               },
               {
@@ -144,9 +226,11 @@
             "tab": "API & CLI",
             "groups": [
               {
-                "group": "API",
+                "group": "REST API",
                 "pages": [
-                  "api-reference/introduction"
+                  "api-reference/introduction",
+                  "webhooks",
+                  "changelog"
                 ]
               },
               {
