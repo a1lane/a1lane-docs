@@ -1,0 +1,42 @@
+---
+title: "MCP errors and fix hints"
+sidebarTitle: "Errors and fix hints"
+description: "Every error code returned by the A1 Lane MCP server ({code, reason, fix_hint}), what causes it, and the server's exact recovery hint."
+keywords: "mcp errors, fix_hint, plan_limit, rate_limited, conflict, unauthorized, a1 lane mcp"
+---
+
+Every error returned by the A1 Lane MCP server (`https://a1lane.ai/mcp/v1`) has the shape `{code, reason, fix_hint}`.
+
+The table below lists every error code from the live server's error translator (tool contract `v1.15`).
+
+## Error codes and server fix hints
+
+| Code | Example reason | Server `fix_hint` |
+| --- | --- | --- |
+| `invalid_input` | `caption is required.` | Fix the field named in the reason. |
+| `unauthorized` | `The token is invalid, expired or revoked.` | The sign-in behind this connection has expired or was revoked. Tell the user to reconnect A1 Lane in their assistant's connector settings; with a pasted workspace token, they create a new one in A1 Lane's settings. |
+| `plan_limit` | `Plan limit reached on this workspace's plan. The call was not performed.` | Tell the user which plan limit was reached; nothing was changed, and the same call will be refused again. |
+| `forbidden` | `Forbidden.` | This connection was not given the permission this call needs. Tell the user to reconnect A1 Lane in their assistant's connector settings and allow it; with a pasted workspace token, they create one that has it in A1 Lane's settings. Approving posts and managing the workspace are done in A1 Lane itself, never through an assistant. |
+| `not_found` | `Post not found.` | No post with this id in this workspace: it may have been deleted, or made in another workspace (this token sees one workspace). Call `list_posts` with status `all` for the post ids here; never build or guess an id. |
+| `conflict` | `Destination is uncertain.` | Run `resolve_attention` `action=probe` first; if the probe reports absent, retry normally. Forcing needs `acknowledge_force_retry` with `acknowledge=true`. |
+| `too_large` | `File too large.` | Use a smaller file or free space in the library. |
+| `rate_limited` | `Too many requests.` | Wait and retry with backoff (a few seconds, doubling on each refusal); limits are per token and per account plan. |
+| `provider_unavailable` | `The platform or an upstream provider did not answer correctly.` | Retry later; nothing was published. |
+| `server_error` | `The request could not be completed; no changes were confirmed.` | Nothing was confirmed as sent. Retry once; if it fails again, tell the user to contact `support@a1lane.ai` with the time of the call. |
+
+## Rules that prevent errors
+
+- **Strict inputs (`additionalProperties: false`):** unknown fields are returned as `invalid_input`, never silently dropped. Check each tool's inputs table or call [`get_platform_schema`](/mcp/tools/get_platform_schema) before drafting.
+- **Idempotency (`idempotency_key`):** every mutating tool accepts an optional key (8 to 200 characters of `A-Z`, `a-z`, `0-9`, `.`, `_`, `:`, `-`). Replaying a key returns the original result and executes nothing again; a key never forces past an uncertain outcome.
+- **Rate limit:** 120 calls per minute per token.
+- **One workspace per token:** a token sees only the workspace it was created or authorized for. If `list_posts` or `get_workspace` names the wrong workspace, disconnect and reconnect, then pick the right workspace on the sign-in page.
+
+## Reporting a tool problem
+
+If a tool still fails, returns an unexpected result, has unclear instructions, or lacks a capability after following its `fix_hint`, an assistant can call [`report_problem`](/mcp/tools/report_problem). A person reads every report; never include the user's post text, conversation, personal details or credentials.
+
+## Related
+
+- [MCP server overview](/mcp/overview)
+- [Authentication and scopes](/mcp/authentication)
+- [Troubleshooting and recovery](/troubleshooting)

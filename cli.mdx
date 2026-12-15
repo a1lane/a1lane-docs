@@ -1,6 +1,8 @@
 ---
 title: "CLI reference"
-description: "The postlane command: configure it with a workspace token, schedule from a pipeline, and gate on its exit codes."
+sidebarTitle: "CLI reference"
+description: "Configure the postlane CLI with a workspace token, schedule posts from CI/CD pipelines, gate on exit codes 0-3, and browse all 41 commands."
+keywords: "postlane cli, social media cli, ci cd publishing, exit codes, automation, a1 lane cli"
 ---
 
 The command is called `postlane`, the name of the A1 Lane package. It wraps the [REST API](/api-reference/introduction): every command prints JSON and exits with a code a pipeline can gate on. It runs the same checks as the web app and the assistant tools: the same preflight, the same delivery guards, the same receipt. It is the console script of the A1 Lane Python package (also runnable as `python -m postlane`) and uses the Python standard library only.
@@ -14,11 +16,11 @@ The command is called `postlane`, the name of the A1 Lane package. It wraps the 
 ```bash
 export POSTLANE_URL=https://a1lane.ai
 postlane auth login --email you@example.com      # prints a session token
-export POSTLANE_TOKEN=<redacted>
+export POSTLANE_TOKEN=ses_…
 postlane workspaces list
 export POSTLANE_WORKSPACE=ws-…
 postlane tokens create pipeline --scope read --scope write --scope publish   # shown once
-export POSTLANE_TOKEN=<redacted>
+export POSTLANE_TOKEN=plt_…                      # pipelines use the workspace token
 postlane create --caption "Today's clip" --to acc_… --at 2026-11-07T09:00:00-08:00
 postlane status post_… --wait                     # exit 0 only when every destination settled as asked
 ```
@@ -32,19 +34,56 @@ postlane status post_… --wait                     # exit 0 only when every des
 | `2` | Not done yet: destinations are still active. |
 | `3` | Attention needed: a failed, uncertain or blocked destination, or an unhealthy account. |
 
-## Commands
+## All 41 commands
 
-41 commands. The groups you will use most:
+Run any command with `-h` for its full usage.
 
-| Area | Commands |
-| --- | --- |
-| Sign-in and account | `auth signup`, `auth login`, `auth logout`, `auth me` |
-| Workspaces and members | `workspaces list/create/delete/settings`, `members list/invite` |
-| Tokens | `tokens list/create/revoke` (create needs a session token; the token is shown once) |
-| Accounts | `accounts list/connect/probe/disconnect/show/settings` |
-| Media | `media add/list/delete` |
-| Posts | `create`, `publish`, `status` (`--receipts`, `--wait`), `list`, `duplicate`, `cancel`, `delete`, `batch`, `approval`, `release`, `handoff`, `retry`, `resolve`, `attention` |
-| Stream and export | `events` (`--follow` keeps listening), `export` |
-| Platforms | `platforms`: the platforms you can connect and the credential fields each one asks for |
+| Command | What it does | Usage |
+| --- | --- | --- |
+| `platforms` | List the platforms you can connect and the credential fields each one asks for. | `postlane platforms [-h]` |
+| `auth` | Create an account or sign in; prints a session token. | `postlane auth` |
+| `auth signup` | Create an account and print a session token. You must agree to the Terms and Privacy Policy. | `postlane auth signup [-h] --email EMAIL [--name NAME] [--password PASSWORD] [--code CODE] --agree` |
+| `auth login` | Sign in and print a session token. Add `--code` if two-factor sign-in is on. | `postlane auth login [-h] --email EMAIL [--name NAME] [--password PASSWORD] [--code CODE]` |
+| `auth logout` | End the current session. | `postlane auth logout [-h]` |
+| `auth me` | Show the account the current token belongs to. | `postlane auth me [-h]` |
+| `workspaces list` | List the workspaces you belong to. | `postlane workspaces list [-h]` |
+| `workspaces create` | Create a workspace. | `postlane workspaces create [-h] name` |
+| `workspaces delete` | Delete a workspace by id. | `postlane workspaces delete [-h] id` |
+| `workspaces settings` | Change workspace settings, written as `name=value`, such as `require_approval=true` or `late_policy=hold`. | `postlane workspaces settings [-h] [fields ...]` |
+| `tokens` | Manage workspace API tokens. Needs a session token. | `postlane tokens` |
+| `tokens list` | List the workspace's API tokens. | `postlane tokens list [-h]` |
+| `tokens create` | Create a workspace API token with `read`, `write` or `publish` scopes. The token is shown once. | `postlane tokens create [-h] [--scope SCOPE] name` |
+| `tokens revoke` | Revoke a workspace API token. | `postlane tokens revoke [-h] id` |
+| `members list` | List the workspace's members and their roles. | `postlane members list [-h]` |
+| `members invite` | Invite someone to the workspace by email, with a role. | `postlane members invite [-h] [--role ROLE] email` |
+| `batch` | Submit many posts from a JSON file and print the roll-up, or query an earlier batch by id. | `postlane batch [-h] [--wait] [--timeout TIMEOUT] source` |
+| `approval` | Request, approve or reject approval for a post. | `postlane approval [-h] [--note NOTE] id {request,approve,reject}` |
+| `release` | Send a post that was held because the same file was posted recently. | `postlane release [-h] id` |
+| `handoff` | Show what you finish by hand in the platform app for a post. | `postlane handoff [-h] id` |
+| `accounts list` | List the workspace's connected accounts. | `postlane accounts list [-h]` |
+| `accounts connect` | Connect an account from `key=value` credential fields or a JSON file; `--reconnect` repairs an existing one. | `postlane accounts connect [-h] [--reconnect RECONNECT] [--from-file FROM_FILE] platform [fields ...]` |
+| `accounts probe` | Run a connection check on an account now and print the result. | `postlane accounts probe [-h] id` |
+| `accounts disconnect` | Disconnect an account from the workspace. | `postlane accounts disconnect [-h] id` |
+| `accounts show` | Show one account and its health. | `postlane accounts show [-h] id` |
+| `accounts settings` | Change an account's settings, such as its daily post cap. | `postlane accounts settings [-h] id [fields ...]` |
+| `media add` | Upload a local file or an https URL to the media library. | `postlane media add [-h] source` |
+| `media list` | List the workspace's media. | `postlane media list [-h]` |
+| `media delete` | Delete a media item. | `postlane media delete [-h] id` |
+| `create` | Create a post: a draft, or scheduled with `--at`, to one or more accounts. `--wait` blocks until delivery settles. | `postlane create [-h] [--caption CAPTION] [--media MEDIA] [--to TO] [--at AT] [--draft] [--label LABEL] [--json JSON] [--wait] [--timeout TIMEOUT]` |
+| `status` | Show a post's status; `--receipts` adds the delivery receipts and `--wait` blocks until it settles. | `postlane status [-h] [--receipts] [--wait] [--timeout TIMEOUT] id` |
+| `list` | List posts, optionally by status. | `postlane list [-h] [--status STATUS] [--limit LIMIT] [--offset OFFSET]` |
+| `attention` | List the posts that need you: a delivery to an account that failed, is uncertain or is blocked. | `postlane attention [-h]` |
+| `retry` | Retry a post's failed deliveries. An uncertain one is retried only with `--force`, after a check, and you accept it can duplicate. | `postlane retry [-h] [--force] [--acknowledge] [--destination DESTINATION] id` |
+| `cancel` | Cancel a post before it goes out. | `postlane cancel [-h] id` |
+| `delete` | Delete a post. | `postlane delete [-h] id` |
+| `duplicate` | Copy a post into a new one. | `postlane duplicate [-h] id` |
+| `publish` | Queue a draft, now or at `--at`. | `postlane publish [-h] [--at AT] id` |
+| `resolve` | Check whether an Unconfirmed post went out, and settle it. | `postlane resolve [-h] post destination` |
+| `events` | Print the workspace's event stream; `--follow` keeps listening. | `postlane events [-h] [--after AFTER] [--limit LIMIT] [--follow]` |
+| `export` | Export the workspace's data as JSON. | `postlane export [-h]` |
 
-Run any command with `-h` for its full usage. The complete generated table is on the [CLI reference page](https://a1lane.ai/docs/cli).
+## Related
+
+- REST API overview and scoped OpenAPI spec: [API introduction](/api-reference/introduction)
+- Webhook events and signing: [Webhooks and account health](/webhooks)
+- API and tool version history: [API changelog and deprecation policy](/changelog)

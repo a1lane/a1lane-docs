@@ -1,0 +1,99 @@
+---
+title: "Webhooks and account health"
+sidebarTitle: "Webhooks"
+description: "Verify HMAC-SHA256 webhook signatures, handle retries and replay, manage up to 50 API webhook subscriptions, and probe dated account health."
+keywords: "a1 lane webhooks, hmac sha256 signature, webhook retries, webhook subscriptions, replay delivery, account health probe"
+---
+
+A1 Lane sends signed JSON `POST` webhooks when deliveries settle, fail, turn uncertain, or need attention, so a closed browser tab or assistant chat never hides a failed post.
+
+There are two webhook surfaces:
+
+- **Settings webhook:** one workspace alert address configured in **Settings → API & Webhooks**.
+- **Webhook subscriptions:** up to 50 independent receivers per workspace, created and managed over the REST API, each with its own URL, event filter, signing secret and delivery log. Zapier, Make, n8n and your own services use subscriptions.
+
+## Webhook signing
+
+Every notification webhook is a JSON `POST` carrying `X-A1Lane-Event` (the event or alert kind) and `X-A1Lane-Signature` (the signature).
+
+The signature header has the form `t=UNIX_SECONDS,v1=HEX_DIGEST`, where `v1` is `HMAC-SHA256(secret, "t.RAW_REQUEST_BODY")` (the same scheme Stripe documents for its receivers).
+
+To verify a webhook request:
+
+1. Parse `t` and `v1` from the `X-A1Lane-Signature` header.
+2. Compute `HMAC-SHA256` over the string `t` + `"."` + the exact raw bytes of the request body using your saved signing secret.
+3. Compare the result to `v1` in constant time.
+4. Reject any request whose `t` timestamp is more than five minutes old.
+
+Payloads carry codes, IDs, A1 Lane's own words and a link, never third-party platform text. Use **Send test event** on the webhook card in **Settings → API & Webhooks** to send a `test` event and verify your receiver end to end.
+
+### Secret rotation
+
+When you rotate a subscription secret with `POST /api/v1/workspaces/{ws}/webhooks/subscriptions/{id}/rotate-secret`, the new secret is shown once and the old secret keeps signing alongside it for 24 hours. During that window `X-A1Lane-Signature` carries two `v1` entries: accept the request when any one matches.
+
+The wire header names above are in force today; any future rename will be announced on the [API changelog](/changelog) with a dual-accept window and a dated cutover.
+
+## Event delivery, retries and replay
+
+Every payload carries an `id` field (also sent as the `X-A1Lane-Id` header) that identifies the event. The same `id` is sent on every attempt, retry and replay, so your receiver can deduplicate safely.
+
+- **Success:** any `2xx` response counts as delivered.
+- **Retry schedule:** any non-2xx response, or no response within 10 seconds, counts as a failed attempt. A1 Lane retries after **1 minute, 5 minutes, 30 minutes, 2 hours, 6 hours and 12 hours** (measured from the failed attempt): 7 attempts across about 20.6 hours. Subscription deliveries add up to 20 percent jitter and honour `Retry-After` on `429` or `503` within limits.
+- **Durability:** retry schedules survive service restarts; each attempt is signed afresh with the current secret and timestamp and sent to the URL saved at that moment.
+- **After 7 failures:** the delivery is marked `failed` and stops retrying automatically. Settled deliveries are kept for **30 days**.
+- **Disabled or removed receivers (subscriptions):** a subscription that fails continuously for 5 days is set to `disabled` and workspace owners are notified; `POST …/enable` turns it back on without replaying past events. A `410` from your receiver ends the subscription immediately with no email.
+
+### Inspecting and replaying deliveries
+
+Owners and admins can view deliveries under **Settings → API & Webhooks**, or call the REST API:
+
+- `GET /api/v1/workspaces/{ws}/webhooks/deliveries`: newest first; filter with `?state=pending|retrying|delivered|failed` and `?kind=`; page with `limit` and `offset`.
+- `GET /api/v1/workspaces/{ws}/webhooks/deliveries/{id}`: one delivery with every attempt (time, trigger, HTTP status, latency, error code) and stored payload.
+- `POST /api/v1/workspaces/{ws}/webhooks/deliveries/{id}/replay`: re-sends a failed or retrying delivery immediately with the same body and `id`. Replaying a delivery that already succeeded returns `409` (`already_delivered`).
+
+Test events from **Send test event** show on the webhook card and are not recorded in the delivery list.
+
+## Webhook subscriptions API
+
+Create a subscription with `POST /api/v1/workspaces/{ws}/webhooks/subscriptions`:
+
+```json
+{
+  "url": "https://example.com/a1lane-webhook",
+  "events": ["post.delivered"],
+  "description": "Production post logger"
+}
+```
+
+- Answers `201` with the subscription and its `secret` (shown once; no read returns it again).
+- The URL must be `https`, at most 2,048 characters, with no username or password, and must resolve to a public address that is not A1 Lane (`400` with `invalid_endpoint` or `private_address`).
+- Pass `["*"]` to subscribe to every event type, including types added later. An unknown event returns `400` (`unknown_event_type`) with the valid list.
+- Re-subscribing to a URL your credential already holds replaces that subscription in place with a new secret (`200`). A URL held by another credential returns `409` (`url_in_use`). The 51st subscription returns `409` (`subscription_limit`).
+- A token with `read` scope can subscribe and manage its own subscriptions; owners and admins see and manage all subscriptions. Subscription writes are limited to 60 per 10 minutes per workspace (`429` with `Retry-After`).
+
+### Event types
+
+| Event type | Sent when |
+| --- | --- |
+| `post.delivered` | A post finishes and every account it went to is delivered. |
+| `destination.verified` | One account's post was checked on the platform. |
+| `destination.failed` | One account failed; the post did not go out there. |
+| `destination.uncertain` | One send may have landed. It is never retried on its own. |
+| `attention.raised` | Something now needs a person. A failure sends this as well as its own failed event, as two events. |
+
+### Envelope and headers
+
+- **Envelope fields:** `id`, `type`, `version`, `createdAt`, `sequence`, `workspaceId`, `subscriptionId`, `data`. Order by `sequence` when order matters (deliveries can arrive out of order) and ignore unknown event types or fields.
+- **Request headers:** `X-A1Lane-Event`, `X-A1Lane-Id`, `X-A1Lane-Subscription`, `X-A1Lane-Delivery`, `X-A1Lane-Attempt`, `X-A1Lane-Webhook-Version`, `X-A1Lane-Signature`.
+- **Discovery and samples:** `GET …/webhooks/event-types` lists event types with samples; `GET …/webhooks/samples?type=…` returns up to three recent real events of that type.
+- **Management endpoints:** `GET`, `PATCH` (events, description, or state `active`/`paused`), `DELETE` (`204` even if already removed) on `…/webhooks/subscriptions/{id}`; `POST …/{id}/test` sends one `webhook.ping` (10 per 10 minutes per subscription); `GET …/{id}/deliveries`, `GET …/{id}/deliveries/{did}` and `POST …/{id}/deliveries/{did}/replay` mirror the workspace delivery endpoints. A subscription you cannot see returns `404`.
+
+## Account health is a dated reading
+
+`GET /api/v1/workspaces/{ws}/accounts` returns the result of the last check, not a live call to the social platform. Its `health` object records when the check ran (`checkedAt`) and what it exercised (`basis`: `grant`, `credential`, or `session`). `credentialCheckedAt` is set only when the credential itself was exercised.
+
+Because a platform can revoke access after `checkedAt`, run a live check before critical work with `POST /api/v1/workspaces/{ws}/accounts/{id}/probe` (requires account access). Whether a post actually went out is always answered by its delivery receipt, never by account health.
+
+## Counting token usage
+
+**Settings → API & Webhooks** shows each token's call count for the current calendar month (UTC), counted durably on every authenticated call and reset on the first of the next month. Owners and admins can read the same count with per-tool MCP breakdowns at `GET /api/v1/workspaces/{ws}/tokens/{id}/usage`.
