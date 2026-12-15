@@ -1,0 +1,84 @@
+---
+title: "How to prove a social post actually published"
+description: "Why 'sent', an API success response and a post ID are not proof, and what each platform's A1 Lane delivery receipt proves today."
+---
+
+## Short answer
+
+A scheduler saying "sent" only proves that a request left. To prove a post is live, you have to ask the platform afterwards whether the post exists and who can see it, and keep that answer. A1 Lane does this for every destination: after publishing, it reads the post back from the platform and records what the platform said on a delivery receipt. Where a platform offers no way to read a post back, the receipt says **Delivered (limited)** and names what it has instead.
+
+## Three things that look like proof but aren't
+
+1. **"Scheduled" or "sent" in a scheduler.** That records an intention, or that a request left. The platform can still reject the post, hold it for processing, or publish it with a different visibility.
+2. **A success response from the platform's API.** For many platforms a successful create call means "accepted", not "visible". Video uploads in particular go through processing after the call returns.
+3. **A post ID.** An ID proves the platform created a record. It doesn't prove the record is public: a video can exist and be private.
+
+## What real proof looks like
+
+| Question | Where the answer comes from |
+| --- | --- |
+| Does the post exist? | A read of the post by its ID, after publishing |
+| Who can see it? | The visibility the platform reports on that read |
+| Is it the post you meant? | What the platform reports, compared with what was sent |
+| When was this checked? | The time of the read, kept with the record |
+
+## Schedule a post and prove it landed
+
+One task, told three ways. Every column ends at the same state: the destination is **verified live** only after A1 Lane reads the post back from the platform.
+
+| Step | Web app | Assistant | API |
+| --- | --- | --- | --- |
+| 1. Connect an account | Connections page → pick a platform marked "Available now" and follow its steps. | "Which accounts are connected?" → `list_accounts` | `POST /api/v1/workspaces/{ws}/accounts` |
+| 2. Draft the post | Compose → caption, pick the destination → Save draft. | "Draft a post: A weekend outside." → `save_draft` | `POST /api/v1/workspaces/{ws}/posts` with `mode: draft` |
+| 3. Schedule it | On the draft → Schedule → Sat 09:00. | "Schedule it for Saturday 9am." → `publish_post` | `PUT /api/v1/workspaces/{ws}/posts/{id}` with `scheduled_at` |
+| 4. Prove it landed | Post page → the receipt for each destination. | "Did it go out?" → `get_receipt` with `view: verification` | `GET /api/v1/workspaces/{ws}/posts/{id}` → each destination's status |
+
+### All three end here
+
+<Note>
+**Sample.** The receipt every column above arrives at: a stored specimen, not a checked post.
+</Note>
+
+**Delivery receipt (Sample):** A weekend outside (Mastodon · @northcoast@mastodon.example)
+
+| Field | Asked for | What came back | |
+| --- | --- | --- | --- |
+| Scheduled | Sat 09:00 PT | Sat 09:01 PT | ✓ |
+| Visibility | Public | Public | ✓ |
+| Title | A weekend outside | Matches | ✓ |
+
+The full call sequence with its arguments is in [Assistant setup](/agents#one-post-all-the-way-through); every route and tool links back here from the [MCP server overview](/mcp/overview).
+
+## When the answer is "we can't tell"
+
+Sometimes the publish request goes out and the answer never comes back. The post may or may not exist. A1 Lane marks this **Unconfirmed** and never retries it automatically, because a retry could publish the post twice. A resolution probe looks for the post instead; if it can't decide, a person does.
+
+## Per platform: what the receipt can prove today
+
+| Platform | Connectable today | What the receipt proves |
+| --- | --- | --- |
+| YouTube | Yes | **Checks the live post:** We read the post back and record what it shows. Read-back via `videos.list`. |
+| Instagram | Yes | **Checks the live post:** We read the post back and record what it shows. Each post's publish status is read back. |
+| Facebook Pages | Yes | **Checks the live post:** We read the post back and record what it shows. Each post is read back before it is called published. |
+| X | Yes | **Checks the live post:** We read the post back and record what it shows. |
+| LinkedIn | Yes, limited | **Delivered (limited):** LinkedIn posts are delivered. LinkedIn accepts the post and returns its ID; the receipt records that response and doesn't claim the live post was checked. |
+| Pinterest | Yes | **Checks the live post:** We read the post back and record what it shows. Read back by Pin id. |
+| Threads | Yes | **Checks the live post:** We read the post back and record what it shows. Read back by media id and permalink. |
+| Bluesky | Yes | **Checks the live post:** We read the post back and record what it shows. Read back from the account's own PDS. |
+| Mastodon | Yes | **Checks the live post:** We read the post back and record what it shows. Read back by status id. |
+| Discord | Yes | **Checks the live post:** We read the post back and record what it shows. Verified by reading the message back through the same webhook (Get Webhook Message). |
+| Telegram | Yes | **Delivered (limited):** Telegram has no read-back. The receipt records Telegram's own send response, and says so. |
+| TikTok | In the lineup | TikTok is part of the same lineup, scheduled from the same place, with the same delivery receipt on every post. |
+
+## Related
+
+- Every platform's capabilities side by side: [Platform capability matrix](/platform-matrix)
+- How each receipt is confirmed: [How each platform confirms your post](/receipts-by-platform)
+- All delivery states: [What your delivery status means](/delivery)
+- Connect one account and read your first receipt: [Getting started](/getting-started)
+- Real receipts: [Real posts, real receipts](https://a1lane.ai/features/receipts#real)
+- Plans and limits: [Plans and billing](/billing)
+- How a post gets published: [How a post gets published, platform by platform](/how-publishing-works)
+- When the answer is lost: [Why a post can say it published when it didn't](/unconfirmed)
+
+*Written against A1 Lane on 2026-12-11.*

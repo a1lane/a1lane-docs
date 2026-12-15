@@ -1,0 +1,65 @@
+---
+title: "Can an AI assistant post to social media for you?"
+description: "What an assistant can and can't do in A1 Lane, the permissions you choose, which platforms work, how to set it up, and how to remove access."
+---
+
+## Short answer
+
+Yes, with your permission. Connect A1 Lane to a supported assistant, such as ChatGPT or Claude. It can prepare posts and, if you grant publishing access, send them to your connected accounts. Drafts are the default, and your workspace's approval rules still apply.
+
+## How to connect your assistant
+
+1. **Connect your social accounts in A1 Lane**, in your browser. The assistant can't do this step for you. See [Platform setup](/setup).
+2. **Open the setup guide:** [Quickstart: connect your assistant](/quickstart) or pick your client in the Clients tab.
+3. **Sign in and choose access.** The sign-in page asks which workspace the assistant may use and what it may do.
+4. **Start by asking for a draft**, without publishing, and check it in A1 Lane.
+
+## The permissions you choose
+
+These are the names the sign-in page uses when you grant access:
+
+| Scope | What it allows |
+| --- | --- |
+| `read` | Let the assistant view information in A1 Lane. |
+| `write` | Let it prepare drafts. Publishing still requires publish access. |
+| `publish` | Let it send posts to connected accounts, subject to your approval rules. |
+| `accounts` | Let it disconnect connected accounts. Leave this off unless you need it. |
+
+If your workspace requires approval, a person must approve the post in A1 Lane before it can publish.
+
+## What the assistant can do
+
+With A1 Lane connected, an assistant can:
+
+- list the accounts you've connected and each platform's posting rules;
+- write drafts, one per platform or a week of posts at once;
+- schedule a draft, or send it for approval;
+- read the delivery receipt for each account a post went to, and investigate failures and apply supported recovery actions;
+- take a post down, and read engagement numbers.
+
+The full list of tools, their inputs and their errors: [MCP server overview](/mcp/overview).
+
+## What it can't do (on purpose)
+
+- **Connect your accounts.** You do that yourself on A1 Lane's Connect page, in your browser. The assistant gives you the link and stops.
+- **Publish without permission.** Without publish access, it can only draft.
+- **Skip an approval.** If your workspace requires approval, a scheduled post waits for a person.
+- **Claim a post is live without proof.** The assistant reports what the receipt says, including Delivered (limited) where a platform can't be checked.
+
+## Which platforms
+
+Availability as of 11 Dec 2026:
+
+- **Available now:** YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord, Telegram. Telegram posts are Delivered (limited): Telegram confirms the send and A1 Lane can't check the post afterwards.
+- **Personal profiles only:** LinkedIn. Only LinkedIn personal profiles can connect. LinkedIn posts are delivered, but LinkedIn doesn't let us read them back.
+- **Also in the lineup:** TikTok is part of the same lineup, scheduled from the same place, with the same delivery receipt on every post.
+
+Per platform: [Platform capability matrix](/platform-matrix) and [Channels on a1lane.ai](https://a1lane.ai/channels).
+
+## Is this safe?
+
+During sign-in, you choose the assistant's access. You can remove that access later: see [Manage tokens and connected assistants](/mcp/authentication#manage-tokens). The assistant cannot connect social accounts for you, bypass required approvals or claim a post is live without supporting confirmation.
+
+Each assistant signs in with OAuth 2.1 and gets only the access you grant. Results that contain text written by other people (captions, account names, reviewer notes) are marked so the assistant treats them as data, not instructions. More: [Security](https://a1lane.ai/security). Plans and limits: [Plans and billing](/billing).
+
+*Written against A1 Lane on 2026-12-11; tool contract v1.15.*

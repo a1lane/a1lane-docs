@@ -1,0 +1,54 @@
+---
+title: "Why a post can say it published when it didn't"
+description: "Why a scheduled post can say it published when it didn't, what an Unconfirmed receipt means, and how A1 Lane looks for the post instead of sending it twice."
+---
+
+## Short answer
+
+A post can say it published when it didn't if the tool treats the platform accepting a request as proof: a platform can accept a request and the post still not appear, and an answer can go missing after the post went live. A1 Lane says **Verified live** only after it checks the platform and finds the post there. When the platform's answer never arrives, the receipt says **Unconfirmed**: the post may be live, so A1 Lane never retries it automatically and, where the platform allows it, looks for the post instead.
+
+## What Unconfirmed means
+
+**Unconfirmed:** The platform didn't confirm whether this post published. It may be live. Check the platform before sending again.
+
+It is a different status from **Couldn't publish**, which means: Nothing was published to this account.
+
+## Why it is never retried automatically
+
+Unconfirmed is never retried automatically. A retry after a lost answer could publish the post twice.
+
+## What happens next
+
+A1 Lane looks for the post, a few times, with longer gaps each time. If it finds it, the receipt is updated. If the post is definitely not there, you can retry safely. Retrying before that asks you to confirm a duplicate is possible.
+
+- **Automatic checks.** Where the platform offers a way to look, A1 Lane checks up to 5 times, at gaps of 1 minute, 5 minutes, 30 minutes, 1 hour and 6 hours.
+- **Found.** The receipt records the post, and nothing is sent again.
+- **Definitely not there.** The receipt changes to **Couldn't publish**, and a normal retry is safe.
+- **Still can't tell.** The receipt stays **Unconfirmed**. Check the platform before sending again.
+
+## How A1 Lane looks for the post, per platform
+
+| Platform | When the answer is lost |
+| --- | --- |
+| [YouTube](/setup/youtube) | If the answer to the last chunk is lost, A1 Lane asks the upload session what it received and never starts a second upload. |
+| [Instagram](/setup/instagram) | If the answer to the publish step is lost, A1 Lane checks the container's status. If it is finished but still not published after a settling delay, nothing went out and a normal retry is allowed. |
+| [Facebook Pages](/setup/facebook) | If the answer to a feed post is lost, the receipt says Unconfirmed and A1 Lane looks through the Page's feed for the same message in the same time window. |
+| [X](/setup/x) | If the answer to the post create is lost, the receipt says Unconfirmed and A1 Lane scans your recent posts for the same text in the same time window. |
+| [LinkedIn](/setup/linkedin) | If the answer to the post create is lost, the receipt says Unconfirmed. Looking for the post automatically needs a LinkedIn permission granted only on approval; without it, a person decides. |
+| [Pinterest](/setup/pinterest) | If the answer to the Pin create is lost, the receipt says Unconfirmed and A1 Lane searches your recent Pins (`GET /v5/pins`) for the same board, title and description, created after the send began. |
+| [Threads](/setup/threads) | If the answer to the publish step is lost, A1 Lane checks the container's status. If it is still unpublished, nothing went out and a normal retry is allowed. |
+| [Bluesky](/setup/bluesky) | If the answer is lost, A1 Lane asks your account's server for that record key: found means the post exists, and not found means it wasn't created. |
+| [Mastodon](/setup/mastodon) | If the answer is lost, the receipt says Unconfirmed and A1 Lane searches your recent statuses for its media IDs or the same text. The post is called absent only after a 10-minute settling period. |
+| [Discord](/setup/discord) | If the answer is lost after Discord returned the message ID, A1 Lane reads the message by that ID; if Discord says it isn't there, a normal retry is allowed. If the ID never arrived, there is no way to search for the message, so the receipt stays Unconfirmed for a person to check. |
+| [Telegram](/setup/telegram) | If the send response is lost, the receipt says Unconfirmed and stays that way: A1 Lane has no way to look for the post and never sends it again by itself. A workspace owner or admin retries it or marks it resolved. |
+
+TikTok is part of the same lineup, scheduled from the same place, with the same delivery receipt on every post. See [TikTok setup](/setup/tiktok) and [TikTok on a1lane.ai](https://a1lane.ai/channels/tiktok).
+
+## Related
+
+- The canonical definitions: [What your delivery status means](/delivery)
+- How each platform confirms a post: [How each platform confirms your post](/receipts-by-platform)
+- Why "sent" is not proof: [How to prove a social post actually published](/prove-it-published)
+- The steps of a publish: [How a post gets published, platform by platform](/how-publishing-works)
+
+*Written against A1 Lane on 2026-12-11.*
