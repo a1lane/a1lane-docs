@@ -1,0 +1,32 @@
+---
+title: "get_platform_schema"
+description: "Get a platform's posting rules."
+---
+
+Group: **Orient**. See what is connected, what each platform accepts, and what is already there.
+
+## What it does
+
+Use before writing or scheduling a post, or when the user asks what a platform allows: caption length, video and image limits, carousel size, whether threads and first comments work, disclosure flags, and every per-post option with its type and allowed values. Options include, for example, YouTube title, privacy, tags and made-for-kids, Pinterest board and Mastodon content warning. Also says whether a new account can connect the platform here today, and which engagement metrics the platform reports back and how often. Pass platform for one platform or omit it for all. Checking first avoids a refused draft and a promise about a platform that is not open yet. Do not use it for requests outside posting through A1 Lane, such as making, editing or resizing media.
+
+Annotations: readOnly, idempotent.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `platform` | string | optional | One platform to describe; omit to get every platform. |
+| `detail` | string | optional | full adds typed optionSpecs, engagement metrics, media rules, the full video and image tables and full option text; summary leaves them out. Default: full for one platform, summary for all. |
+
+## What it returns
+
+- what a platform allows: caption length, video and image limits, carousel size, whether threads and first comments work, disclosure flags, and every per-post option with its type and allowed values.
+- Also says whether a new account can connect the platform here today, and which engagement metrics the platform reports back and how often.
+
+## Example arguments
+
+```json
+{"platform": "…"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

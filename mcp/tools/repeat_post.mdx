@@ -1,0 +1,43 @@
+---
+title: "repeat_post"
+description: "Repeat a post on a schedule."
+---
+
+Group: **Schedule and manage**. Publish, schedule, send for approval, repeat, pause, cancel or take down; disconnect an account.
+
+## What it does
+
+Use when the user asks to repeat, recycle or re-share a post on a schedule (for example every 7 days or 5 times), or to pause, resume or stop a repeating post. action create (default): starts a repeat series on an existing post; each occurrence creates a NEW post copied from it with its own receipt, the original is never re-sent. X, TikTok, LinkedIn and Pinterest posts cannot be repeated and Bluesky and Discord cap the count; the refusal says which. Read the spacing and first repeat date back to the user, get their confirmation, then pass acknowledge true. actions pause, resume and stop (repeat_id): pause stops new occurrences until resumed; resume restarts at the next occurrence still ahead, skipping ones that fell due while paused; stop ends the series for good. None touches posts already created. Confirm stop first. Requires the publish scope. To see series use list_posts with view repeats.
+
+Annotations: destructive, openWorld.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `action` | string | optional | create (default) starts a series on post_id; pause, resume or stop change the series repeat_id. |
+| `repeat_id` | string | optional | actions pause, resume and stop: the series (rcy_…) from repeat_post or list_posts view repeats. |
+| `post_id` | string | optional | The post to repeat (post_…), usually one already published or scheduled. |
+| `every_days` | number | optional | Days between repeats, for example 7 for weekly or 0.5 for twice a day (at least 1/24, an hour; Facebook, Instagram, Threads, Bluesky, Discord and Telegram need 1 or more). |
+| `times` | integer | optional | Optional: stop after this many repeats (Bluesky allows at most 12, Discord 30). With end_at too, whichever comes first; with neither, the series runs until stopped. |
+| `end_at` | string | optional | Optional: the last date a repeat may go out, ISO-8601 with an explicit UTC offset. A repeat landing exactly on it still goes out. |
+| `start_at` | string | optional | Optional: when the first repeat goes out, ISO-8601 with an explicit UTC offset. Default: one spacing after the post's own time. |
+| `mode` | string | optional | queue books each repeat into queue_account_id's next free slot; now posts at each occurrence time. Default: queue when the post was queued, else now. |
+| `queue_account_id` | string | optional | Account id (acc_…) whose posting-slot schedule each repeat books into, for mode queue. |
+| `acknowledge` | boolean | optional | Must be true: the user has confirmed the spacing and the first repeat date. |
+| `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
+
+## What it returns
+
+- each occurrence creates a NEW post copied from it with its own receipt, the original is never re-sent.
+- X, TikTok, LinkedIn and Pinterest posts cannot be repeated and Bluesky and Discord cap the count; the refusal says which.
+
+Other tools in the reference take the series id it creates: "the series (rcy_…) from repeat_post or list_posts view repeats."
+
+## Example arguments
+
+```json
+{"action": "create"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

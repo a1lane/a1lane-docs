@@ -1,0 +1,32 @@
+---
+title: "search_instagram_audio"
+description: "Search Instagram audio for a Reel."
+---
+
+Group: **Orient**. See what is connected, what each platform accepts, and what is already there.
+
+## What it does
+
+Use when the user wants music, a trending sound or other audio on an Instagram Reel. Searches Instagram's audio catalogue for one connected Instagram account: give query to search songs, artists or sounds; leave it empty to get what is trending now. Returns tracks with an id (ig_audio_…), title, artist, duration and a temporary previewUrl. To attach a track, set options.audio in the Instagram account's destinations entry to `{"id": "ig_audio_…"}` on save_draft, with optional audio_volume and video_volume from 1 to 100. Audio works on a Reel only (one video) and always starts at 0:00. Needs an Instagram account connected through Facebook Login. If the track is gone by publishing time, that delivery fails with audio_unavailable; the Reel is never posted without it.
+
+Annotations: readOnly, idempotent, openWorld.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `account_id` | string | required | The Instagram account id (acc_…) from list_accounts whose audio catalogue to search. Results are the catalogue Instagram offers third-party apps and can differ from the Instagram app. |
+| `query` | string | optional | Song, artist or sound to search for; empty or omitted returns what is trending now. A previewUrl expires: search again for a fresh one. |
+| `type` | string | optional | music, or original_sound (sounds shared by other Instagram users); omit for both. |
+
+## What it returns
+
+- Returns tracks with an id (ig_audio_…), title, artist, duration and a temporary previewUrl.
+
+## Example arguments
+
+```json
+{"account_id": "acc_…"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

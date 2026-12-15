@@ -34,3 +34,7 @@ The worked flow most integrations need:
 ## Errors and idempotency
 
 Errors come back as JSON in the shape `{error, detail}`. A request refused by a plan limit answers **402**, with `detail.code = plan_limit`. Mutating calls accept an `idempotency_key`: replaying a key returns the original result and executes nothing again.
+
+## Scoped public spec
+
+[`api-reference/openapi.json`](https://github.com/a1lane/a1lane-docs/blob/main/api-reference/openapi.json) is an OpenAPI 3.1 description of the A1 Lane API: the routes under `/api/v1`, plus the `/mcp`, `/oauth` and `/.well-known` entries. It lists only the routes documented on the live [API reference](https://a1lane.ai/docs/api) page, each with its summary, bearer authentication and the shared error responses.

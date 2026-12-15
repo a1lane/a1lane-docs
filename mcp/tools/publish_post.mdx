@@ -1,0 +1,35 @@
+---
+title: "publish_post"
+description: "Publish, schedule or send a draft for approval."
+---
+
+Group: **Schedule and manage**. Publish, schedule, send for approval, repeat, pause, cancel or take down; disconnect an account.
+
+## What it does
+
+Use when the user asks to post, publish or share a saved draft: right now, at a specific date and time, or in an account's next free posting slot; or, in a workspace that needs approval, to send it to their team, client or manager for sign-off. Publishing makes the post public on each platform and cannot be undone by this tool (remove_post action unpublish deletes a live post). Before publishing, confirm the accounts, caption and time with the user; read back the time the result echoes in the user's timezone (scheduledAtLocal). Some accounts need the user to finish in the platform's app, list_posts view attention shows which. An X destination is refused (x.cost) unless options.x_cost_acknowledged is true; set it via save_draft once the user confirms X's cost. Needs the publish scope; a post that still needs approval is refused with the reason. mode approval moves the draft to pending approval and never publishes (write scope); approvers decide in A1 Lane. To change a scheduled post use save_draft.
+
+Annotations: destructive, openWorld.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `post_id` | string | required | Post id (post_…) from save_draft, list_posts or a receipt. |
+| `mode` | string | optional | now sends at once; scheduled sends at scheduled_at, else the planned time; queue takes queue_account_id's next free slot; approval sends the draft for approval instead of publishing. Required unless scheduled_at, queue_account_id or a planned time implies it. |
+| `scheduled_at` | string | optional | When to send, for mode scheduled: ISO-8601 with an explicit UTC offset, for example 2026-11-09T09:00:00-08:00 or 2026-11-09T17:00:00Z. A time without an offset is refused: if the user gave none, ask which timezone they mean or state the one you assume before calling. The result echoes the time in the user's own timezone. |
+| `queue_account_id` | string | optional | Account id (acc_…) whose posting-slot schedule picks the time, for mode queue. |
+| `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
+
+## What it returns
+
+- read back the time the result echoes in the user's timezone (scheduledAtLocal).
+- a post that still needs approval is refused with the reason.
+
+## Example arguments
+
+```json
+{"post_id": "post_…"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

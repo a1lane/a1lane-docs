@@ -1,0 +1,35 @@
+---
+title: "resolve_attention"
+description: "Fix a delivery problem."
+---
+
+Group: **Verify and recover**. Read the receipt; resolve what didn't land; hand the last step to a human.
+
+## What it does
+
+Use when the user asks to fix, retry or re-send a failed post, or to clear an item from list_posts view attention. "probe" asks the platform whether an uncertain delivery actually landed; always try it before any forced re-send. "retry" re-sends destinations that definitely failed; uncertain ones are refused. "release" sends a post held as a likely duplicate. "acknowledge_force_retry" re-sends an uncertain destination that may already be live, so a duplicate post is possible: use it only after the user explicitly accepts that risk, and pass acknowledge=true. "confirm_deleted" records that the user deleted it in the platform's app (acknowledge=true); "delete_check" reads that delete back now. Both need destination_id. `missed_*` decides a post held past its time. Requires the publish scope.
+
+Annotations: destructive, openWorld.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `post_id` | string | required | Post id (post_…) from save_draft, list_posts or a receipt. |
+| `action` | string | required | See the tool description. For an uncertain delivery whose automatic checks are spent, "mark_resolved" records that the user saw it live (routes with no read-back only) and "report_not_live" that they checked and it is not there. Neither re-sends; both need destination_id and acknowledge=true. |
+| `destination_id` | string | optional | Destination id (dst_…) from get_receipt or list_posts view attention: one account's copy of the post. |
+| `at` | string | optional | New time, ISO-8601. |
+| `acknowledge` | boolean | optional | Set true only after the user accepts the stated risk; required by acknowledge_force_retry, confirm_deleted, mark_resolved and report_not_live. |
+| `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
+
+## What it returns
+
+The reference does not list this tool's result fields. Its errors table says, for an uncertain destination: "Run resolve_attention action=probe first; if the probe reports absent, retry normally. Forcing needs acknowledge_force_retry with acknowledge=true."
+
+## Example arguments
+
+```json
+{"post_id": "post_…", "action": "probe"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

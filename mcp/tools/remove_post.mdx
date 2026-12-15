@@ -1,0 +1,34 @@
+---
+title: "remove_post"
+description: "Cancel, take down or delete a post."
+---
+
+Group: **Schedule and manage**. Publish, schedule, send for approval, repeat, pause, cancel or take down; disconnect an account.
+
+## What it does
+
+Use when the user asks to cancel or unschedule a post, take a published post down, or delete a post. Pick the action they mean; ask if unclear. action cancel: stops a queued or scheduled post; unsent accounts are cancelled, a post the platform holds as scheduled is withdrawn, and an account whose request may have reached the platform is marked uncertain (publish scope). action unpublish: deletes the live post from its platforms, or from one destination with destination_id, and needs acknowledge=true after the user confirms; it counts as done only when read-back shows the post gone, where a platform has no delete API it returns the steps to delete it in the app (publish scope). action delete_record: deletes only A1 Lane's own record of a draft or finished post and its receipt; it does NOT remove anything from any platform; a queued post must be cancelled first, and one still live where A1 Lane can delete it is refused until unpublished (write scope). To hold posting instead, use manage_accounts action pause.
+
+Annotations: destructive, idempotent, openWorld.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `post_id` | string | required | Post id (post_…) from save_draft, list_posts or a receipt. |
+| `action` | string | required | cancel (stop a scheduled post), unpublish (delete a live post from platforms) or delete_record (delete A1 Lane's record only). |
+| `destination_id` | string | optional | action unpublish only: one account's copy (dst_…) from get_receipt or list_posts view attention; omit for every account. |
+| `acknowledge` | boolean | optional | action unpublish: true after the user confirmed the takedown. |
+| `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
+
+## What it returns
+
+- it counts as done only when read-back shows the post gone, where a platform has no delete API it returns the steps to delete it in the app (publish scope).
+
+## Example arguments
+
+```json
+{"post_id": "post_…", "action": "cancel"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

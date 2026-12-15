@@ -1,0 +1,35 @@
+---
+title: "report_problem"
+description: "Report a problem to the A1 Lane team."
+---
+
+Group: **Report a problem**. Tell the A1 Lane team when a tool fails, misleads, or can't do what the user needed. A person reads every report.
+
+## What it does
+
+Use when one of this server's tools failed, returned something unexpected, lacks a capability the user needed, or its instructions were unclear, after you have followed the error's fix_hint. Sends the A1 Lane team a short report from you, the assistant: the category, what you were doing, what went wrong, and optionally the tool name and error code. A person reads every report; no reply comes back through this tool, and it does not contact the user. Write it in your own words: never include the user's post text, conversation, personal details or credentials. It changes nothing in the workspace.
+
+Annotations: write.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `category` | string | required | bug (a tool failed), unexpected_result (it worked but the result looked wrong), unclear_instructions (a description, hint or these instructions misled you), missing_capability (no tool does what the user needed). |
+| `doing` | string | required | What you were trying to do for the user, in one or two sentences, without their content. |
+| `problem` | string | required | What went wrong or what was missing. |
+| `tool` | string | optional | Optional: the tool name involved, exactly as listed. |
+| `error_code` | string | optional | Optional: the error's code field, exactly as returned. |
+
+## What it returns
+
+- A person reads every report; no reply comes back through this tool, and it does not contact the user.
+- It changes nothing in the workspace.
+
+## Example arguments
+
+```json
+{"category": "bug", "doing": "…", "problem": "…"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

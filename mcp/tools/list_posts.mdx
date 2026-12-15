@@ -1,0 +1,39 @@
+---
+title: "list_posts"
+description: "List posts, problems, repeats and batches."
+---
+
+Group: **Orient**. See what is connected, what each platform accepts, and what is already there.
+
+## What it does
+
+Use when the user asks to see the posts they drafted, scheduled or published through A1 Lane, what needs fixing, which posts repeat, or how a batch is going. view posts (default): posts with each destination's status, newest first; filter with status (such as active, draft, scheduled, published or failed); page with limit and offset (nextOffset). view attention: the needs-attention list (failed or uncertain deliveries, posts the user must finish in a platform app, held, blocked or flagged posts, pending approvals, accounts to reconnect), each with its action; fix one with resolve_attention. view repeats: each repeat series (or one, with repeat_id; status active, paused, stopped or done) with spacing, upcoming times and the posts each occurrence created. view batch (batch_id from submit_batch): every post with each destination's status and the batch's counts: live, pending, confirmed by a person, stopped. Changes nothing. Not for comments on a post (use list_post_comments) or followers: A1 Lane reads none.
+
+Annotations: readOnly, idempotent.
+
+## Inputs
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `view` | string | optional | posts (default), attention (what needs fixing), repeats (repeat series) or batch (one batch's delivery). |
+| `status` | string | optional | view posts: a post status or rollup (active, attention, all…); an unknown one is refused with the valid list. view repeats: active, paused, stopped or done. |
+| `limit` | integer | optional | views posts and attention: how many to return, 1 to 200. |
+| `offset` | integer | optional | views posts and attention: the nextOffset a previous answer returned. |
+| `repeat_id` | string | optional | view repeats only: one series (rcy_…) from repeat_post or list_posts view repeats. |
+| `upcoming` | integer | optional | view repeats only: how many next occurrence times to show per series, 1 to 20. |
+| `batch_id` | string | optional | view batch only: the batch id (batch_…) submit_batch returned. |
+
+## What it returns
+
+- view posts (default): posts with each destination's status, newest first; filter with status (such as active, draft, scheduled, published or failed); page with limit and offset (nextOffset).
+- view attention: the needs-attention list (failed or uncertain deliveries, posts the user must finish in a platform app, held, blocked or flagged posts, pending approvals, accounts to reconnect), each with its action; fix one with resolve_attention.
+- view repeats: each repeat series (or one, with repeat_id; status active, paused, stopped or done) with spacing, upcoming times and the posts each occurrence created.
+- view batch (batch_id from submit_batch): every post with each destination's status and the batch's counts: live, pending, confirmed by a person, stopped.
+
+## Example arguments
+
+```json
+{"view": "posts"}
+```
+
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.
