@@ -30,12 +30,12 @@ Note: Batch 2 PR #5 (`migration/dev-docs-batch-2` -> `main`) is still `OPEN` at 
 
 - [x] **5. Grep audits clean and OpenAPI spec unchanged from batch 2.**
   - Angle-bracket placeholders (`<` followed by a lowercase word outside code fences and code spans across ALL `.mdx` and root `.md` files): **0 hits**.
-  - Em-dashes (`—`) in all new/changed `.mdx` pages since `main`: **0 hits**.
-  - Screenshots / image embeds (`![`, `<img`, `<Frame`) in all new/changed `.mdx` pages since `main`: **0 embeds** (one plain-text reference to `/brand/directory-icon-512.png` in `changelog.mdx` v1.2 history).
+  - Em-dashes in all new/changed `.mdx` pages since `main`: **0 hits**.
+  - Screenshots / image embeds in all new/changed `.mdx` pages since `main`: **0 embeds** (one plain-text path reference `/brand/directory-icon-512.png` in `changelog.mdx` v1.2 history).
   - OpenAPI spec check: `git diff 18b74d7 -- api-reference/openapi.json` = **0 lines** (byte-for-byte identical to batch 2: OpenAPI `3.1.0`, **269 paths, 311 operations**, zero internal routes).
-  - SEO audit across all 84 `.mdx` pages: `dup_titles=0`, `dup_descs=0`, `body_H1s=0`, `heading_skips=0`, `zero_internal_link_pages=0`, all titles <= 60 chars, all descriptions <= 165 chars; global `description`, `seo.indexing: "navigable"`, and `seo.metatags` configured in `docs.json`.
+  - SEO & UX polish audit across all 84 `.mdx` pages: `dup_titles=0`, `dup_descs=0`, `body_H1s=0`, `heading_skips=0`, `zero_internal_link_pages=0`, `smashed_bold_blocks=0`, `redundant_brand_titles=0`, all titles <= 60 chars, all descriptions <= 165 chars; global `description`, `seo.indexing: "navigable"`, and `seo.metatags` configured in `docs.json`; live Mintlify preview HTML verified (`<title>`, `<meta name="description">`, `og:site_name`, single `<h1>`).
 
-- [x] **6. Founder Addition — Beat Postiz: Evaluate First, Judge After.**
+- [x] **6. Founder Addition: Beat Postiz (Evaluate First, Judge After).**
   - `POSTIZ-EVALUATION.md` committed BEFORE Step 2 enhancement (evaluates live `docs.postiz.com` / `gitroomhq/postiz-docs` across 176 URLs and 14 sampled pages; establishes 12 checkable scorecard criteria).
   - `POSTIZ-JUDGEMENT.md` committed AFTER migration, new pages, enhancement, and SEO pass: **11 of 12 criteria BEAT Postiz**, **1 of 12 (Criterion 8: per-endpoint REST request/response body schemas & multi-page CLI task recipes) judged honestly as PARTIAL** with exact HQ follow-ups because live `/docs/api` and `/docs/cli` do not contain those details and the product repo is out of bounds.
 
