@@ -1,0 +1,132 @@
+---
+title: "Assistant setup"
+description: "Two ways in, the five-tool loop, and one post all the way through to a verified receipt."
+---
+
+Two ways in: the web app ([getting started](/quickstart)) or an assistant. Both run the same loop and the same delivery guards. The assistant path uses the tool surface in the [MCP reference](/mcp/overview), generated from the running server, so the tools listed there are the tools your assistant can call.
+
+A **connected account** is the social profile you linked on the Connections page.
+
+## The loop, as tool calls
+
+- [`get_analytics`](/mcp/tools/get_analytics): Get engagement, best times and delivery recaps
+- [`list_accounts`](/mcp/tools/list_accounts): List connected social accounts
+- [`save_draft`](/mcp/tools/save_draft): Create, edit or copy a social post draft
+- [`publish_post`](/mcp/tools/publish_post): Publish, schedule or send a draft for approval
+- [`get_receipt`](/mcp/tools/get_receipt): Get a post's delivery receipt
+
+```text The five-tool loop
+get_analytics → list_accounts → save_draft → publish_post → get_receipt
+```
+
+## One post, all the way through
+
+The five calls below are the ones your assistant makes. The arguments follow the schemas in the [MCP reference](/mcp/overview); the destination is Mastodon, because it is the first post a new builder can reproduce without a platform app review.
+
+**Draft it** with `save_draft`:
+
+```json save_draft arguments
+{
+  "caption": "A weekend outside",
+  "destinations": [
+    {
+      "account_id": "acc_…"
+    }
+  ]
+}
+```
+
+**Schedule it** with `publish_post`. It answers with the post scheduled for Sat 09:00 PT:
+
+```json publish_post arguments
+{
+  "post_id": "post_…",
+  "mode": "scheduled",
+  "scheduled_at": "2026-09-19T09:00:00-07:00",
+  "idempotency_key": "weekend-outside-0001"
+}
+```
+
+**Read it back** with `get_receipt` with `view: verification`. The answer, typeset as the receipt the product renders:
+
+<Note>
+**Sample.** A stored specimen of the receipt: no post was checked to produce this page.
+</Note>
+
+**Delivery receipt (Sample)**: A weekend outside. Mastodon · @northcoast@mastodon.example
+
+| Field | Asked for | What came back | |
+| --- | --- | --- | --- |
+| Scheduled | Sat 09:00 PT | Sat 09:01 PT | ✓ |
+| Visibility | Public | Public | ✓ |
+| Title | A weekend outside | Matches | ✓ |
+| Post ID | | returned by Mastodon | |
+
+**Verified live: read back from Mastodon.** Checked Sat 09:01 PT. READ BACK · VERIFIED
+
+The same answer as the machine reads it:
+
+```json get_receipt (view verification) result (sample)
+{"posts": [{"postId": "post_…", "status": "published", "destinations": [{"id": "dst_…", "platform": "mastodon", "status": "published", "verified": true, "url": "https://mastodon.example/@northcoast/…", "stage": "verify", "message": "Read back from Mastodon: public, caption matches."}], "allVerified": true}]}
+```
+
+### On a limited channel
+
+On a limited channel the same call ends differently, and says why:
+
+**Delivery receipt (Sample)**: A weekend outside. Telegram · @northcoast
+
+| Field | Asked for | What came back | |
+| --- | --- | --- | --- |
+| Scheduled | Sat 09:00 PT | Sat 09:00 PT | ✓ |
+| Read back | | Not possible on this platform | |
+
+**Delivered (limited).** Sent Sat 09:00 PT. Telegram has no read-back. The receipt records Telegram's own send response, and says so.
+
+## The procedure
+
+One procedure for every assistant. A step marked shared runs the same server tools whichever assistant calls them; only the connect step differs, and the differences are written under it.
+
+<Steps>
+  <Step title="Connect via OAuth">
+    ```text MCP endpoint
+    https://a1lane.ai/mcp/v1
+    ```
+
+    Sign in (or sign up inline), pick the workspace, and choose what the assistant may do: read, write, publish or accounts.
+
+    Publish lets the assistant post to your connected accounts; drafts remain the default.
+
+    - **Claude differs.** Under **Customize → Connectors**, add a custom connector and paste the endpoint. Claude discovers the OAuth server and opens the sign-in page.
+    - **ChatGPT differs.** Under **Plugins**, choose **+ → Add custom MCP server**, where your workspace allows it. Paste the endpoint as the Server URL and choose OAuth; ChatGPT opens the sign-in page.
+    - **Grok differs.** Add the endpoint as a remote MCP server, where your plan offers it. Grok discovers the OAuth server and opens the sign-in page.
+  </Step>
+  <Step title="Add media (when the post has a file)">
+    Shared: the same for all three assistants.
+
+    Ask for an upload link. The assistant calls `add_media` with `source: upload_link`; drop the file on that page, and the assistant continues with `list_media` with `view: upload_status` until the file is ready. Files never pass through the chat.
+  </Step>
+  <Step title="Draft">
+    Shared: the same for all three assistants.
+
+    Ask for a draft; the assistant calls `save_draft`. Drafts are the default: nothing publishes without the publish scope and a schedule.
+  </Step>
+  <Step title="Schedule">
+    Shared: the same for all three assistants.
+
+    Ask it to schedule; it calls `publish_post` with a time, "now", or the account's queue.
+  </Step>
+  <Step title="Read the receipt">
+    Shared: the same for all three assistants.
+
+    Ask "did it go out?"; it calls `get_analytics` with `report: delivery_digest` or `get_receipt` with `view: verification` and answers from the delivery receipt (read back from the platform where it supports it), with the platform link.
+  </Step>
+</Steps>
+
+## When a step needs you in a browser
+
+Some steps only a person can finish: connecting an account, verifying the owner's email address, approving a post. When one comes up, the tool result carries a `humanAction` block with one link to a page on this service, one sentence saying what to do, and the name of the tool to call afterwards. Your assistant gives you the link, says the sentence, and stops. When you tell it the step is done, it calls that tool; the post's status changes only on what that tool returns. It never fills in, skips or paraphrases a consent or sign-in page: you complete that yourself and come back to it.
+
+Cursor and other MCP clients: see the pages under the Clients tab, for example [Cursor](/clients/cursor) and [Any MCP client](/clients/any-client).
+
+Directory listings of our assistant connector are not platform approvals.

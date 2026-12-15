@@ -1,0 +1,30 @@
+---
+title: "Claude Code"
+description: "Add A1 Lane to Claude Code with one command and sign in with OAuth."
+---
+
+Claude Code adds a remote MCP server with one command, then signs in with OAuth in your browser.
+
+```bash
+claude mcp add --transport http a1lane https://a1lane.ai/mcp/v1
+```
+
+Then sign in: run `/mcp` in Claude Code, choose a1lane, choose **Authenticate** and choose Allow in your browser. Check it is connected: `claude mcp list`.
+
+Add `--scope user` to use it in every project; the default scope is the current project, for you only.
+
+<Note>
+Not yet tested end to end with Claude Code. These steps follow Claude Code's own documentation; we haven't run this connect ourselves yet. If the sign-in fails, add the workspace token with the `--header` option, as `Authorization: Bearer` (see [Authentication](/mcp/authentication)).
+</Note>
+
+**Try asking:**
+
+```
+Show me my A1 Lane workspace and my next scheduled posts.
+```
+
+```
+Draft a Bluesky post that says "Trying A1 Lane from Claude Code." Show me the draft and don't schedule anything until I say so.
+```
+
+New to A1 Lane? [Sign up](https://a1lane.ai/signup) first, then come back to this step. Steps follow Claude Code's MCP docs.
