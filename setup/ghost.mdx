@@ -1,0 +1,102 @@
+---
+title: "How to connect Ghost"
+sidebarTitle: "Ghost"
+description: "Connect your own Ghost 5+ site over HTTPS with a custom integration Admin API key, publish articles with images, and inspect delivery receipts."
+keywords: "ghost, connect ghost, ghost admin api, custom integration, articles, blog publishing, a1 lane"
+---
+
+<Note>
+A1 Lane is not affiliated with or endorsed by the Ghost Foundation.
+
+**Available now.**
+
+A1 Lane publishes articles to your own Ghost site (Ghost 5 or later, served over HTTPS). You create a custom integration in Ghost Admin and paste its API URL and Admin API key into A1 Lane. You can delete that integration at any time to revoke access.
+
+**You need:** A Ghost 5 or later site over HTTPS on a plan that allows custom integrations, and a staff account that can add integrations.
+</Note>
+
+```mermaid
+flowchart LR
+    G["Ghost Admin: Settings > Integrations"] --> Key["Create custom integration (A1 Lane)"]
+    Key --> Paste["Paste API URL + Admin API key in A1 Lane"]
+    Paste --> Verify["A1 Lane verifies key against your site"]
+    Verify --> Save["Encrypted at rest and ready to publish"]
+```
+
+## How to connect
+
+<Steps>
+  <Step title="Create a custom integration in Ghost">
+    In Ghost Admin, open **Settings**, then **Integrations**, and add a custom integration named **A1 Lane**.
+  </Step>
+  <Step title="Open Ghost in A1 Lane">
+    In **Connections**, find **Ghost** under **More platforms** and select **Connect**.
+  </Step>
+  <Step title="Paste your API URL and Admin API key">
+    Paste the custom integration's **API URL** and **Admin API key**, then save. A1 Lane verifies that the key works on your site before storing anything.
+  </Step>
+</Steps>
+
+## What we ask for
+
+The **Admin API key** and **API URL** of one custom integration on your site. The Admin API key allows A1 Lane to create, publish and delete posts and upload images on your site, so treat it like a password. A1 Lane stores the key encrypted, and deleting the integration in Ghost Admin immediately takes the access back. Disconnecting in A1 Lane deletes our copy of the key.
+
+## Post format and limits
+
+| Field | Rule |
+| --- | --- |
+| Post type | Article with a required title (up to 255 characters) and a body |
+| Body length | Up to 10,000 characters, sent as plain text converted into paragraphs or as HTML (Ghost may reformat HTML on save) |
+| Status | Published or draft |
+| Images | Uploaded to your Ghost site; the first image becomes the feature image and any additional images are appended to the article |
+| Tags and excerpt | Up to 20 tags (missing tags are created automatically) and an excerpt of up to 300 characters |
+| Upload size | Your host's upload limit applies; oversized files are rejected when sent |
+| Newsletters | A1 Lane does not email your members |
+| Unpublish | Deletes the post on your Ghost site |
+
+## Good to know
+
+- A1 Lane never asks Ghost to email your members. Posts publish to your site only.
+- Unpublishing deletes the post on your site. Ghost does not keep a trash bin for deleted posts, so deleted posts cannot be restored inside Ghost.
+- A1 Lane refuses site URLs that resolve to private networks.
+- Video uploads, member newsletters, and members-only posts are not supported through this connector.
+
+## Frequently asked questions
+
+### Which Ghost sites work?
+
+Ghost 5 or later, served over HTTPS, on a plan that allows custom integrations. Ghost can limit custom integrations by plan.
+
+### Which key do I paste?
+
+Paste the **Admin API key** from your custom integration. The Content API key shown on the same screen cannot publish posts.
+
+### Does A1 Lane see my Ghost login?
+
+No. A1 Lane uses only the custom integration's Admin API key, which cannot sign in to Ghost Admin or change staff and billing settings.
+
+### How do I take the access back?
+
+Delete the **A1 Lane** custom integration in Ghost Admin under **Settings**, then **Integrations**. Disconnecting in A1 Lane also deletes our stored copy of the key.
+
+### Does A1 Lane email my members?
+
+No. A1 Lane publishes the post on your site only and never triggers a Ghost newsletter email.
+
+### What does the delivery receipt link to?
+
+For published articles, the receipt links to the live post on your site. Posts saved as drafts have no public URL.
+
+### Can I post video?
+
+Not yet. Ghost articles published from A1 Lane support images only.
+
+## Sources
+
+- [Ghost Admin API: overview and token authentication](https://docs.ghost.org/admin-api) read 2026-12-13
+- [Ghost Admin API: creating a post](https://docs.ghost.org/admin-api/posts/creating-a-post) read 2026-12-13
+- [Ghost Admin API: uploading an image](https://docs.ghost.org/admin-api/images/uploading-an-image) read 2026-12-13
+
+## Related
+
+[Ghost on A1 Lane](https://a1lane.ai/channels/ghost) · [Every setup guide](/setup) · [Platform capability matrix](/platform-matrix) · [What your delivery status means](/delivery)

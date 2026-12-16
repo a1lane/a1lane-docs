@@ -1,0 +1,68 @@
+---
+title: "Plantillas de publicación"
+sidebarTitle: "Plantillas de publicación"
+description: "Guarda una estructura completa de publicación en A1 Lane con su texto, cuentas de destino, primer comentario y espacios multimedia, y reutilízala en Compose o mediante la API REST."
+keywords: "plantillas de publicación, publicaciones recurrentes, plantillas compose, estructura guardada, redes sociales, a1 lane"
+---
+
+Las plantillas de publicación en A1 Lane guardan una estructura completa de publicación (texto, cuentas de destino, primer comentario y espacios multimedia) una sola vez para empezar tu próxima publicación con esos campos rellenos en **Compose** o mediante la **API REST**.
+
+```mermaid
+flowchart LR
+    Save["Guardar plantilla: texto + cuentas + primer comentario + espacios multimedia"] --> Store["Guardada por espacio de trabajo"]
+    Store --> Apply["Aplicar plantilla en Compose o API"]
+    Apply --> Edit["Copiar al borrador, añadir archivos nuevos y editar libremente"]
+    Edit --> Publish["Programar o publicar con recibos de entrega"]
+```
+
+## Cómo funcionan las plantillas de publicación
+
+<Steps>
+  <Step title="Guarda una plantilla">
+    Guarda la estructura de texto, las cuentas de destino, el primer comentario opcional y los espacios multimedia esperados desde **Compose** o a través de la API REST.
+  </Step>
+  <Step title="Aplícala a un nuevo borrador">
+    Elige la plantilla en **Compose** para rellenar todos los campos guardados a la vez sin volver a marcar cuentas ni reescribir el texto recurrente.
+  </Step>
+  <Step title="Cambia los detalles nuevos y programa">
+    Adjunta la nueva foto o video, ajusta el texto para esta edición y programa o publica. Editar el borrador nunca modifica la plantilla guardada.
+  </Step>
+</Steps>
+
+## Qué guarda una plantilla de publicación
+
+| Parte guardada | Qué almacena la plantilla |
+| --- | --- |
+| Texto | Texto inicial que puedes personalizar en cada publicación |
+| Cuentas | Las cuentas conectadas que se preseleccionan en Compose |
+| Primer comentario | Texto opcional de comentario inicial |
+| Espacios multimedia | Espacios esperados de imagen o video para rellenar antes de publicar |
+
+## Plantillas de publicación frente a texto guardado
+
+- **El texto guardado** inserta un fragmento corto reutilizable (como un cierre o un bloque de enlaces) en la posición del cursor.
+- **Las plantillas de publicación** rellenan toda la configuración de la publicación a la vez, incluidos el texto base, las cuentas seleccionadas, el primer comentario y los espacios multimedia.
+
+## Alcance por espacio de trabajo y acceso por API
+
+- Las plantillas de publicación se guardan **por espacio de trabajo**, de modo que todos los miembros de ese espacio de trabajo pueden aplicarlas sin mezclarlas entre distintas marcas o clientes.
+- Puedes gestionar plantillas y ajustes predefinidos mediante la API REST además de la pantalla **Compose**.
+- Cada publicación creada a partir de una plantilla recibe el mismo recibo de entrega fechado por cuenta conectada que una publicación escrita desde cero.
+
+## Preguntas frecuentes
+
+### ¿Puedo editar una publicación después de aplicar una plantilla?
+
+Sí. Aplicar una plantilla copia sus valores en un nuevo borrador, así que puedes cambiar cualquier texto, selección de cuentas o archivo multimedia sin alterar la plantilla guardada.
+
+### ¿Se comparten las plantillas entre espacios de trabajo?
+
+No. Las plantillas de publicación permanecen dentro del espacio de trabajo donde se guardaron para que cada marca o cliente mantenga separados sus formatos.
+
+### ¿Una publicación hecha con una plantilla sigue recibiendo recibo de entrega?
+
+Sí. Cada publicación publicada recibe un recibo de entrega para cada cuenta, tanto si empezó desde una plantilla como si se creó desde cero.
+
+## Relacionado
+
+[Redactor](/es/composer) · [Kit de marca](/es/brand-kit) · [Referencia de la API REST](/es/api-reference/introduction) · [Qué significa tu estado de entrega](/es/delivery)

@@ -1,0 +1,73 @@
+---
+title: "Respuestas programadas"
+sidebarTitle: "Respuestas programadas"
+description: "Programa hasta tres respuestas de seguimiento con retraso debajo de tu propia publicación publicada mediante la API REST de A1 Lane o las herramientas MCP. No disponibles en X."
+keywords: "respuestas programadas, respuestas de seguimiento, comentarios con retraso, respuestas mcp, api rest, a1 lane"
+---
+
+Las respuestas programadas te permiten poner en cola hasta **tres** respuestas de seguimiento debajo de tu propia publicación, enviadas con el retraso que elijas después de que la publicación principal salga en vivo. Las respuestas programadas están disponibles a través de la **API REST** y **MCP** en todos los planes (incluido Free), y **no están disponibles en X**.
+
+```mermaid
+sequenceDiagram
+    participant Client as Cliente API o MCP
+    participant A1 as A1 Lane
+    participant Platform as Plataforma social (no X)
+
+    Client->>A1: Programar publicación principal + hasta 3 respuestas programadas (con retrasos)
+    A1->>Platform: Publicar publicación principal a la hora programada
+    Platform-->>A1: Publicación principal confirmada en vivo
+    Note over A1: Esperar hasta el desfase de la respuesta 1
+    A1->>Platform: Publicar respuesta programada 1 bajo la publicación principal
+    Note over A1: Esperar hasta el desfase de la respuesta 2
+    A1->>Platform: Publicar respuesta programada 2 bajo la publicación principal
+```
+
+## Cómo funcionan las respuestas programadas
+
+<Steps>
+  <Step title="Crea la publicación principal">
+    Crea el borrador o programa la publicación principal mediante la API REST o un asistente MCP (`save_draft`, `publish_post` o `submit_batch`).
+  </Step>
+  <Step title="Adjunta hasta tres respuestas programadas">
+    Indica el texto de cada respuesta de seguimiento y su retraso tras la publicación principal.
+  </Step>
+  <Step title="Espera la publicación principal">
+    A1 Lane espera a que la publicación principal se publique antes de enviar cualquier respuesta programada debajo de ella. Si la publicación principal no se publica, no se envía ninguna respuesta programada.
+  </Step>
+</Steps>
+
+## Reglas y límites
+
+| Regla | Detalles |
+| --- | --- |
+| Límite por publicación | Hasta 3 respuestas programadas debajo de tu propia publicación |
+| Interfaces | Disponibles a través de la API REST y MCP (`save_draft`, `publish_post`, `submit_batch`, `reply_to_comment`) |
+| Restricción de plataforma | **No disponibles en X** |
+| Disponibilidad por plan | Incluidas en todos los planes, incluido Free, junto con la API y el servidor MCP |
+
+## Respuestas programadas frente a primer comentario
+
+- **El primer comentario** se publica inmediatamente después de que tu publicación principal salga en vivo.
+- **Las respuestas programadas** programan hasta tres seguimientos en desfases posteriores concretos (por ejemplo, una respuesta con enlace 15 minutos después del lanzamiento y un recordatorio 24 horas más tarde).
+
+## Preguntas frecuentes
+
+### ¿Funcionan las respuestas programadas en X?
+
+No. Las respuestas programadas no están disponibles en X.
+
+### ¿Cuántas respuestas programadas puedo adjuntar a una publicación?
+
+Hasta tres respuestas programadas debajo de tu propia publicación.
+
+### ¿Qué pasa si falla la publicación principal?
+
+A1 Lane espera primero a que se publique la publicación principal, por lo que nunca se envían respuestas programadas si la publicación principal no salió en vivo.
+
+### ¿Dónde puedo configurar respuestas programadas hoy?
+
+A través de la API REST y las herramientas MCP.
+
+## Relacionado
+
+[Resumen del servidor MCP](/es/mcp/overview) · [Referencia de la API REST](/es/api-reference/introduction) · [Redactor](/es/composer) · [Colas y programación](/es/queues)

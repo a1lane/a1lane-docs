@@ -1,0 +1,73 @@
+---
+title: "Timed replies"
+sidebarTitle: "Timed replies"
+description: "Schedule up to three delayed follow-up replies under your own published post via the A1 Lane REST API or MCP tools. Timed replies are not available on X."
+keywords: "timed replies, follow-up replies, delayed comments, mcp replies, rest api replies, a1 lane"
+---
+
+Timed replies let you queue up to **three** follow-up replies under your own post, each sent at a delay you choose after the parent post goes live. Timed replies are available through the **REST API** and **MCP** on every plan (Free included), and are **not available on X**.
+
+```mermaid
+sequenceDiagram
+    participant Client as API or MCP client
+    participant A1 as A1 Lane
+    participant Platform as Social platform (not X)
+
+    Client->>A1: Schedule parent post + up to 3 timed replies (with delays)
+    A1->>Platform: Publish parent post at scheduled time
+    Platform-->>A1: Parent post confirmed live
+    Note over A1: Wait until reply 1 offset
+    A1->>Platform: Post timed reply 1 under parent post
+    Note over A1: Wait until reply 2 offset
+    A1->>Platform: Post timed reply 2 under parent post
+```
+
+## How timed replies work
+
+<Steps>
+  <Step title="Create the parent post">
+    Draft or schedule the main post through the REST API or an MCP assistant (`save_draft`, `publish_post`, or `submit_batch`).
+  </Step>
+  <Step title="Attach up to three timed replies">
+    Include each follow-up reply's text and delay offset after the parent post publishes.
+  </Step>
+  <Step title="Wait for parent publication">
+    A1 Lane waits until the parent post publishes before sending any timed reply under it. If the parent post does not publish, timed replies are not sent.
+  </Step>
+</Steps>
+
+## Rules and limits
+
+| Rule | Details |
+| --- | --- |
+| Limit per post | Up to 3 timed replies under your own post |
+| Interfaces | Available through the REST API and MCP (`save_draft`, `publish_post`, `submit_batch`, `reply_to_comment`) |
+| Platform restriction | **Not available on X** |
+| Plan availability | Included on every plan, Free included, alongside the API and MCP server |
+
+## Timed replies vs first comment
+
+- **First comment** posts immediately after your main post goes live.
+- **Timed replies** schedule up to three follow-ups at specific later offsets (for example, a link reply 15 minutes after launch and a reminder 24 hours later).
+
+## Frequently asked questions
+
+### Do timed replies work on X?
+
+No. Timed replies are not available on X.
+
+### How many timed replies can I attach to one post?
+
+Up to three timed replies under your own post.
+
+### What happens if the parent post fails to publish?
+
+A1 Lane waits for the parent post to publish first, so timed replies are never posted if the parent post did not go live.
+
+### Where can I configure timed replies today?
+
+Through the REST API and MCP tools.
+
+## Related
+
+[MCP server overview](/mcp/overview) · [REST API reference](/api-reference/introduction) · [Composer](/composer) · [Queues and scheduling](/queues)
