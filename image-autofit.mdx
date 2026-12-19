@@ -1,0 +1,70 @@
+---
+title: "Image auto-fit"
+sidebarTitle: "Image auto-fit"
+description: "Resize and crop one uploaded image inside A1 Lane Compose to match each social platform's aspect ratio, pixel bounds and file-size limits without manual re-exporting."
+keywords: "image auto-fit, image resize, social media aspect ratio, crop images, compose media, a1 lane"
+---
+
+Image auto-fit resizes and crops a single uploaded image inside **Compose** to match each selected platform's aspect ratio, pixel limits and upload size cap, without exporting separate files by hand. Image auto-fit is included on **every plan (Free included)**.
+
+```mermaid
+flowchart LR
+    Upload["Upload one source image in Compose"] --> Select["Select target accounts"]
+    Select --> Fit["Run Image auto-fit"]
+    Fit --> Aspect["Match aspect ratio per platform"]
+    Fit --> Dims["Scale inside pixel bounds"]
+    Fit --> Size["Keep within upload size cap"]
+    Aspect --> Preview["Inspect preview and publish"]
+    Dims --> Preview
+    Size --> Preview
+```
+
+## How to use Image auto-fit
+
+<Steps>
+  <Step title="Upload your source image">
+    Attach one source image in **Compose** and choose the connected accounts you want to publish to.
+  </Step>
+  <Step title="Run Image auto-fit">
+    Trigger Image auto-fit inside **Compose**. A1 Lane generates fitted versions for every selected platform whose rules require an adjustment while keeping your original uploaded image intact.
+  </Step>
+  <Step title="Preview and schedule">
+    Review the fitted preview before scheduling or publishing.
+  </Step>
+</Steps>
+
+## What Image auto-fit handles
+
+| Check | What Image auto-fit adapts |
+| --- | --- |
+| Aspect ratio | Crops to each selected platform's accepted width-to-height ratio |
+| Dimensions | Scales oversized images inside each platform's maximum pixel limits |
+| File size | Keeps each fitted output within the platform's upload file-size ceiling |
+
+## Good to know
+
+- Your original uploaded image stays intact; A1 Lane generates fitted outputs per platform that needs one.
+- Image auto-fit applies to **still images**. For video length, codecs and resolution rules, see [Posting limits by platform](/rate-limits) and [Composer](/composer).
+- When a raw photo fails a pre-flight size or aspect check in Compose, running Image auto-fit resolves it without leaving A1 Lane.
+
+## Frequently asked questions
+
+### Does Image auto-fit overwrite my original image?
+
+No. A1 Lane keeps your source upload intact and produces fitted versions for the platforms that need them.
+
+### Can I preview the fitted crop before posting?
+
+Yes. You can inspect the fitted preview in Compose before anything is scheduled or published.
+
+### Which plans include Image auto-fit?
+
+Every plan, Free included.
+
+### Does Image auto-fit work for video files?
+
+No. Image auto-fit is for still images only.
+
+## Related
+
+[Composer](/composer) · [Posting limits by platform](/rate-limits) · [Platform capability matrix](/platform-matrix)

@@ -1,0 +1,62 @@
+---
+title: "Renovación de texto con IA en repeticiones"
+sidebarTitle: "Renovación de texto con IA"
+description: "Pide a A1 Lane que redacte un texto nuevo con IA para cada próxima aparición de una publicación repetida mediante la API REST o la herramienta MCP repeat_post, con revisión estricta solo con aprobación."
+keywords: "renovación de texto ia, publicaciones repetidas, repeat_post, ia solo con aprobación, publicaciones perennes, mcp, a1 lane"
+---
+
+La renovación de texto con IA en repeticiones redacta un texto nuevo para cada próxima aparición de una publicación repetida, evitando que los recordatorios perennes repitan texto idéntico. La revisión es estrictamente **solo con aprobación**: ningún texto reescrito por IA se publica nunca automáticamente. Disponible mediante la **API REST** y la herramienta MCP **`repeat_post`**.
+
+```mermaid
+flowchart LR
+    Repeat["Publicación repetida con renovación IA activada (API o MCP repeat_post)"] --> Draft["A1 Lane redacta un borrador nuevo antes de la fecha de repetición"]
+    Draft --> Gate{"Revisión humana (solo con aprobación)"}
+    Gate -->|"Aprobar o editar + aprobar"| Publish["Se publica según lo programado con recibo de entrega"]
+    Gate -->|"Omitir o dejar sin aprobar"| Hold["Nunca se publica automáticamente"]
+```
+
+## Cómo funciona la renovación de texto con IA
+
+<Steps>
+  <Step title="Activa la renovación en una publicación repetida">
+    Activa la renovación de texto con IA en una publicación repetida mediante la API REST o la herramienta MCP [`repeat_post`](/es/mcp/tools/repeat_post).
+  </Step>
+  <Step title="Revisa el borrador renovado">
+    Antes de la siguiente fecha de repetición, A1 Lane genera un nuevo borrador de texto alineado con la voz de tu espacio de trabajo y lo retiene para revisión.
+  </Step>
+  <Step title="Aprueba, edita u omite">
+    Aprueba el borrador tal cual, edita cualquier palabra primero u omítelo. Nada se publica sin aprobación explícita.
+  </Step>
+</Steps>
+
+## Ajustes y salvaguardas
+
+| Ajuste | Comportamiento |
+| --- | --- |
+| Modo de renovación | Genera un nuevo borrador de texto para cada próxima repetición |
+| Puerta de aprobación | **Solo con aprobación**: los textos reescritos nunca se publican automáticamente |
+| Acceso | Disponible mediante la API REST y la herramienta MCP [`repeat_post`](/es/mcp/tools/repeat_post) |
+| Acceso a IA | La asistencia de IA alojada está incluida en todos los planes sin créditos de IA aparte que comprar, con opción de añadir tu propia clave de IA en **Settings** |
+| Recibos | Cada repetición aprobada recibe su propio recibo de entrega fechado por cuenta conectada |
+
+## Preguntas frecuentes
+
+### ¿Puede la renovación de texto con IA publicar sin mi aprobación?
+
+No. La revisión es estrictamente solo con aprobación. Si un borrador renovado se ignora o queda sin aprobar, nunca se publica automáticamente.
+
+### ¿Puedo editar el texto sugerido antes de aprobarlo?
+
+Sí. Puedes editar cualquier palabra del borrador renovado antes de aprobarlo para publicar.
+
+### ¿Necesito comprar créditos de IA aparte?
+
+No. La asistencia de IA alojada está incluida en todos los planes sin créditos de IA aparte que comprar, y opcionalmente puedes añadir tu propia clave de IA en **Settings**.
+
+### ¿Dónde activo la renovación de texto con IA?
+
+Mediante la API REST y la herramienta MCP [`repeat_post`](/es/mcp/tools/repeat_post).
+
+## Relacionado
+
+[Herramienta MCP repeat_post](/es/mcp/tools/repeat_post) · [Colas y programación](/es/queues) · [Kit de marca](/es/brand-kit) · [Qué significa tu estado de entrega](/es/delivery)

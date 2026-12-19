@@ -1,0 +1,68 @@
+---
+title: "Post templates"
+sidebarTitle: "Post templates"
+description: "Save a complete post structure in A1 Lane with its caption, target accounts, first comment and media slots, then reuse it in Compose or via the REST API."
+keywords: "post templates, recurring posts, compose templates, saved post structure, social media templates, a1 lane"
+---
+
+Post templates in A1 Lane save a complete post structure (caption, target accounts, first comment and media slots) once so you can start your next post with those fields pre-filled in **Compose** or through the **REST API**.
+
+```mermaid
+flowchart LR
+    Save["Save template: caption + accounts + first comment + media slots"] --> Store["Stored per workspace"]
+    Store --> Apply["Apply template in Compose or API"]
+    Apply --> Edit["Copy into draft, drop in fresh media, edit freely"]
+    Edit --> Publish["Schedule or publish with delivery receipts"]
+```
+
+## How post templates work
+
+<Steps>
+  <Step title="Save a template">
+    Store a post's caption frame, target accounts, optional first comment and expected media slots from **Compose** or through the REST API.
+  </Step>
+  <Step title="Apply it to a new draft">
+    Pick the template in **Compose** to fill all saved fields at once without re-ticking accounts or retyping recurring copy.
+  </Step>
+  <Step title="Swap in fresh details and schedule">
+    Attach the new photo or video, edit any text for this edition, and schedule or publish. Editing the draft never modifies the saved template.
+  </Step>
+</Steps>
+
+## What a post template saves
+
+| Saved part | What the template stores |
+| --- | --- |
+| Caption | Starting caption text you can customize per post |
+| Accounts | The connected accounts to pre-select in Compose |
+| First comment | Optional follow-up comment text |
+| Media slots | Expected image or video slots to fill before publishing |
+
+## Post templates vs saved text
+
+- **Saved text** inserts a short reusable snippet (such as a sign-off or link block) at your cursor.
+- **Post templates** populate an entire post setup at once, including caption structure, selected accounts, first comment and media slots.
+
+## Workspace scope and API access
+
+- Post templates are stored **per workspace**, so every teammate in that workspace can apply them without sharing templates across separate brands or clients.
+- You can manage post templates and presets over the REST API alongside the **Compose** screen.
+- Every post published from a template receives the same dated delivery receipt per connected account as a post written from scratch.
+
+## Frequently asked questions
+
+### Can I edit a post after applying a template?
+
+Yes. Applying a template copies its values into a new draft, so you can change any text, account selection or media without altering the saved template.
+
+### Are post templates shared across workspaces?
+
+No. Post templates stay scoped to the workspace where they were saved so each brand or client keeps its own formats separate.
+
+### Does a post made from a template still get a delivery receipt?
+
+Yes. Every published post receives a delivery receipt for each account regardless of whether it started from a template or from scratch.
+
+## Related
+
+[Composer](/composer) · [Brand kit](/brand-kit) · [REST API reference](/api-reference/introduction) · [What your delivery status means](/delivery)

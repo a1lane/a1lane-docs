@@ -1,0 +1,62 @@
+---
+title: "AI caption refresh on repeats"
+sidebarTitle: "AI caption refresh"
+description: "Ask A1 Lane to draft a fresh AI caption for each upcoming occurrence of a repeating post via the REST API or MCP repeat_post tool, with strict approve-only review."
+keywords: "ai caption refresh, repeating posts, repeat_post, approve-only ai, evergreen posts, mcp, a1 lane"
+---
+
+AI caption refresh on repeats drafts a fresh caption for each upcoming occurrence of a repeating post so evergreen reminders do not repeat identical text. Review is strictly **approve-only**: no AI-rewritten caption ever publishes automatically. Available through the **REST API** and the MCP **`repeat_post`** tool.
+
+```mermaid
+flowchart LR
+    Repeat["Repeating post with AI refresh enabled (API or MCP repeat_post)"] --> Draft["A1 Lane drafts a fresh caption before the repeat date"]
+    Draft --> Gate{"Human review (approve-only)"}
+    Gate -->|"Approve or edit + approve"| Publish["Publishes on schedule with delivery receipt"]
+    Gate -->|"Skip or leave unapproved"| Hold["Never auto-published"]
+```
+
+## How AI caption refresh works
+
+<Steps>
+  <Step title="Enable refresh on a repeating post">
+    Turn on AI caption refresh for a repeating post through the REST API or the MCP [`repeat_post`](/mcp/tools/repeat_post) tool.
+  </Step>
+  <Step title="Review the refreshed draft">
+    Before the next repeat date, A1 Lane generates a fresh caption draft aligned with your workspace voice and holds it for review.
+  </Step>
+  <Step title="Approve, edit or skip">
+    Approve the draft as written, edit any wording first, or skip it. Nothing publishes without explicit approval.
+  </Step>
+</Steps>
+
+## Settings and guardrails
+
+| Setting | Behavior |
+| --- | --- |
+| Refresh mode | Generates a new caption draft for each upcoming repeat occurrence |
+| Approval gate | **Approve-only**: rewritten captions never auto-publish |
+| Access | Available through the REST API and the MCP [`repeat_post`](/mcp/tools/repeat_post) tool |
+| AI access | Hosted AI assist is included on every plan with no separate AI credits to buy, with optional bring-your-own AI keys in **Settings** |
+| Receipts | Every approved repeat receives its own dated delivery receipt per connected account |
+
+## Frequently asked questions
+
+### Can AI caption refresh publish a post without my approval?
+
+No. Review is strictly approve-only. If a refreshed draft is ignored or left unapproved, it is never published automatically.
+
+### Can I edit the suggested caption before approving?
+
+Yes. You can edit any wording in the refreshed draft before approving it to publish.
+
+### Do I need to buy separate AI credits?
+
+No. Hosted AI assist is included on every plan with no separate AI credits to buy, and you can optionally add your own AI key in **Settings**.
+
+### Where do I turn on AI caption refresh?
+
+Through the REST API and the MCP [`repeat_post`](/mcp/tools/repeat_post) tool.
+
+## Related
+
+[MCP repeat_post tool](/mcp/tools/repeat_post) · [Queues and scheduling](/queues) · [Brand kit](/brand-kit) · [What your delivery status means](/delivery)

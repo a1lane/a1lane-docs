@@ -3,7 +3,7 @@
   "theme": "maple",
   "version": 2,
   "name": "A1 Lane",
-  "description": "Official documentation for A1 Lane: schedule and publish posts and videos to 12 platforms plus 5 community connectors with read-back delivery receipts, OAuth 2.1 MCP server, REST API and CLI.",
+  "description": "Official documentation for A1 Lane: schedule and publish posts and videos to 12 platforms, plus 6 community connectors with read-back delivery receipts, OAuth 2.1 MCP server, REST API and CLI.",
   "colors": {
     "primary": "#16A34A",
     "light": "#07C983",
@@ -39,7 +39,12 @@
                 "group": "Compose and schedule",
                 "pages": [
                   "composer",
+                  "post-templates",
+                  "brand-kit",
+                  "image-autofit",
                   "queues",
+                  "timed-replies",
+                  "ai-refresh",
                   "migrate",
                   "engagement"
                 ]
@@ -117,7 +122,8 @@
                   "setup/devto",
                   "setup/slack",
                   "setup/tumblr",
-                  "setup/pixelfed"
+                  "setup/pixelfed",
+                  "setup/ghost"
                 ]
               }
             ]
@@ -279,7 +285,12 @@
                 "group": "Redacción y programación",
                 "pages": [
                   "es/composer",
+                  "es/post-templates",
+                  "es/brand-kit",
+                  "es/image-autofit",
                   "es/queues",
+                  "es/timed-replies",
+                  "es/ai-refresh",
                   "es/migrate",
                   "es/engagement"
                 ]
@@ -357,7 +368,8 @@
                   "es/setup/devto",
                   "es/setup/slack",
                   "es/setup/tumblr",
-                  "es/setup/pixelfed"
+                  "es/setup/pixelfed",
+                  "es/setup/ghost"
                 ]
               }
             ]
