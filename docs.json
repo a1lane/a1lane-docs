@@ -3,7 +3,7 @@
   "theme": "maple",
   "version": 2,
   "name": "A1 Lane",
-  "description": "Official documentation for A1 Lane: schedule and publish posts and videos to 12 platforms, plus 6 community connectors with read-back delivery receipts, OAuth 2.1 MCP server, REST API and CLI.",
+  "description": "Official documentation for A1 Lane: schedule and publish posts and videos to 12 platforms, plus 5 community connectors with read-back delivery receipts, OAuth 2.1 MCP server, REST API and CLI.",
   "colors": {
     "primary": "#16A34A",
     "light": "#07C983",
