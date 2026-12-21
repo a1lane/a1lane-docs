@@ -55,7 +55,7 @@ stateDiagram-v2
 
 ## Detalles técnicos
 
-Un destino figura como **publicado** solo cuando la plataforma lo confirma mediante lectura de vuelta, con dos excepciones etiquetadas, cada una mostrada como **Delivered (limited)**: Telegram no tiene lectura de vuelta, por lo que un destino de Telegram figura como publicado con la propia respuesta de envío de Telegram (`evidence_kind = send_response`), y una respuesta perdida de Telegram permanece en `uncertain` hasta que un propietario o administrador del espacio de trabajo fuerza un reintento o la marca como resuelta; y LinkedIn entrega la publicación y devuelve su ID, pero no nos permite leerla de vuelta, por lo que sus recibos registran esa respuesta y no afirman que se haya comprobado la publicación en vivo.
+Un destino figura como **publicado** solo cuando la plataforma lo confirma mediante lectura de vuelta, con dos excepciones etiquetadas, cada una mostrada como **Delivered**: Telegram no tiene lectura de vuelta, por lo que un destino de Telegram figura como publicado con la propia respuesta de envío de Telegram (`evidence_kind = send_response`), y una respuesta perdida de Telegram permanece en `uncertain` hasta que un propietario o administrador del espacio de trabajo fuerza un reintento o la marca como resuelta; y LinkedIn entrega la publicación y devuelve su ID, pero no nos permite leerla de vuelta, por lo que sus recibos registran esa respuesta y no afirman que se haya comprobado la publicación en vivo.
 
 En cualquier otro caso, un destino está en uno de estos estados:
 
