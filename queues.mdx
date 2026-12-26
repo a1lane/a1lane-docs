@@ -5,19 +5,19 @@ description: "Posting schedules in local time, add-to-queue, slips and swaps, an
 keywords: "posting schedule, queue, social media calendar, timezone slots, slips and swaps, a1 lane"
 ---
 
-Give each account its posting times. Queue a post and it takes the next free one.
+Give each account its posting times. Choose **Next free time** on a post and it takes the next free one.
 
-Each connected account can carry a **posting schedule**: a timezone and times of day per weekday (for example weekdays at 11:00 and 17:00). Slots are anchored in local time, so daylight-saving changes never move the local meaning of a slot.
+Each connected account can carry a **posting schedule**: a timezone and times of day per weekday (for example weekdays at 11:00 and 17:00). Set it with **Posting times** on the **Schedule** page. Slots are anchored in local time, so daylight-saving changes never move the local meaning of a slot.
 
-- **Add to queue** assigns the next free slot of the chosen account. Two posts added at the same moment never share a slot.
+- **Next free time** assigns the next free slot of the chosen account. Two posts added at the same moment never share a slot.
 - **Manual time always wins.** A post scheduled at a time you set keeps it and occupies that slot if it lands on one.
 - **Slips.** If a queued post is not publishable when its slot arrives (still a draft, waiting for approval, held), it moves to the next free slot. Nothing else moves: the posts around it keep their slots, and the post is never dropped.
-- **Swaps** are explicit: swap two posts' times, move a post to the next free slot, or set a manual time, from the post page.
-- The **calendar** lists every day's posts and every account's slots, taken or free; the account's **queue** view shows upcoming slots with their posts.
+- **Swaps** are explicit: on the **Schedule** page, open a post's menu to swap times with another post, move it to the next free time, or pick a new time.
+- The **Schedule** page shows the week or the month: every day's posts and every account's slots, taken or free. Choose one account to see only its own.
 
 ```mermaid
 flowchart TD
-  A["Add to queue"] --> B["Next free local-time slot"]
+  A["Next free time"] --> B["Next free local-time slot"]
   B --> C{"Manual time set?"}
   C -->|"Yes"| D["Manual time wins (keeps set time, occupies slot if on one)"]
   C -->|"No"| E{"Ready at slot time?"}
@@ -28,7 +28,7 @@ flowchart TD
 
 ## For developers
 
-Add to queue is `mode: queue`. Swaps and manual times: `POST /posts/{id}/reschedule`. The calendar: `GET /calendar`. A schedule's timezone is an IANA name, for example `America/Los_Angeles`.
+**Next free time** is `mode: queue`. Swaps and manual times: `POST /posts/{id}/reschedule`. The Schedule page: `GET /calendar`. A schedule's timezone is an IANA name, for example `America/Los_Angeles`.
 
 ## Related
 

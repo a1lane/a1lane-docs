@@ -9,8 +9,8 @@ A1 Lane envía webhooks JSON `POST` firmados cuando las entregas se resuelven, f
 
 Hay dos superficies de webhooks:
 
-- **Webhook de configuración:** una dirección de alertas del espacio de trabajo configurada en **Settings → API & Webhooks**.
-- **Suscripciones webhook:** hasta 50 receptores independientes por espacio de trabajo, creados y gestionados mediante la REST API, cada uno con su propia URL, filtro de eventos, secreto de firma y registro de entregas. Zapier, Make, n8n y tus propios servicios usan suscripciones.
+- **Tus alertas, a una sola dirección:** todas las alertas del espacio de trabajo, a una URL que defines en **Settings → Developers**.
+- **Suscripciones webhook:** hasta 50 receptores independientes por espacio de trabajo, añadidos en **Settings → Developers** o mediante la REST API, cada uno con su propia URL, filtro de eventos, secreto de firma y registro de entregas. Zapier, Make, n8n y tus propios servicios usan suscripciones.
 
 ## Firma de webhooks
 
@@ -25,7 +25,7 @@ Para verificar una solicitud webhook:
 3. Compara el resultado con `v1` en tiempo constante.
 4. Rechaza cualquier solicitud cuya marca de tiempo `t` tenga más de cinco minutos de antigüedad.
 
-Los payloads contienen códigos, IDs, el texto propio de A1 Lane y un enlace, nunca texto de plataformas de terceros. Usa **Send test event** en la tarjeta de webhook en **Settings → API & Webhooks** para enviar un evento `test` y verificar tu receptor de extremo a extremo.
+Los payloads contienen códigos, IDs, el texto propio de A1 Lane y un enlace, nunca texto de plataformas de terceros. Usa **Send a test** en el webhook, en **Settings → Developers** para enviar un evento `test` y verificar tu receptor de extremo a extremo.
 
 ### Rotación de secretos
 
@@ -58,13 +58,13 @@ flowchart TD
 
 ### Inspeccionar y reenviar entregas
 
-Los propietarios y administradores pueden ver las entregas en **Settings → API & Webhooks**, o llamar a la REST API:
+Los propietarios y administradores pueden ver las entregas en **Settings → Developers**, o llamar a la REST API:
 
 - `GET /api/v1/workspaces/{ws}/webhooks/deliveries`: las más recientes primero; filtra con `?state=pending|retrying|delivered|failed` y `?kind=`; pagina con `limit` y `offset`.
 - `GET /api/v1/workspaces/{ws}/webhooks/deliveries/{id}`: una entrega con cada intento (hora, disparador, estado HTTP, latencia, código de error) y el payload almacenado.
 - `POST /api/v1/workspaces/{ws}/webhooks/deliveries/{id}/replay`: reenvía de inmediato una entrega fallida o en reintento con el mismo cuerpo e `id`. Reenviar una entrega que ya tuvo éxito devuelve `409` (`already_delivered`).
 
-Los eventos de prueba enviados desde **Send test event** aparecen en la tarjeta de webhook y no se registran en la lista de entregas.
+Los eventos de prueba enviados desde **Send a test** aparecen en el webhook y no se registran en la lista de entregas.
 
 ## API de suscripciones webhook
 
@@ -109,4 +109,4 @@ Como una plataforma puede revocar el acceso después de `checkedAt`, ejecuta una
 
 ## Conteo del uso de tokens
 
-**Settings → API & Webhooks** muestra el conteo de llamadas de cada token para el mes calendario actual (UTC), contabilizado de forma duradera en cada llamada autenticada y reiniciado el primer día del mes siguiente. Los propietarios y administradores pueden consultar el mismo conteo con desgloses de MCP por herramienta en `GET /api/v1/workspaces/{ws}/tokens/{id}/usage`.
+Las llamadas de cada clave se cuentan para el mes calendario actual (UTC), en cada llamada autenticada, y el conteo se reinicia el primer día del mes siguiente. Los propietarios y administradores pueden consultarlo, con desgloses de MCP por herramienta, en `GET /api/v1/workspaces/{ws}/tokens/{id}/usage`.

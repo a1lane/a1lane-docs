@@ -33,18 +33,18 @@ flowchart TD
 
 ## Una publicación dice "Couldn't publish"
 
-**Couldn't publish** (`failed`) significa que no se publicó nada en ese destino. Es seguro corregir la causa y volver a intentarlo.
+**Couldn't publish** (`failed`; la app dice **Failed**) significa que no se publicó nada en ese destino. Es seguro corregir la causa y volver a intentarlo.
 
 1. **Revisa el mensaje del recibo.** Abre la página de la publicación (o llama a `get_receipt`) para leer el motivo exacto del rechazo de la plataforma (por ejemplo, título o etiquetas rechazados en YouTube, correo sin verificar para video en Bluesky, ajuste de privacidad no admitido o tamaño de archivo por encima de los límites de la plataforma).
 2. **Revisa los límites y reglas de la plataforma.** Compara tu texto, formato multimedia y cupo diario con la [Matriz de capacidades por plataforma](/es/platform-matrix) y [Límites de publicación por plataforma](/es/rate-limits).
 3. **Revisa el estado de la cuenta.** Si la plataforma rechazó la credencial, vuelve a conectar la cuenta en **Connections** (consulta las soluciones específicas por plataforma más abajo).
-4. **Reintenta con seguridad.** Reintenta desde la página de la publicación, mediante `postlane retry` en la CLI o con [`resolve_attention`](/es/mcp/tools/resolve_attention) (`action: retry`).
+4. **Reintenta con seguridad.** En la página de la publicación, pulsa **Try again**, o **Change it** para corregirla antes. También puedes reintentar mediante `postlane retry` en la CLI o con [`resolve_attention`](/es/mcp/tools/resolve_attention) (`action: retry`).
 
 Los reintentos automáticos se aplican únicamente a fallos demostrables previos al envío (limitados a tres intentos con espera progresiva). Las publicaciones que alcanzan un límite de tasa de la plataforma esperan en estado `deferred` en lugar de fallar.
 
 ## Una publicación dice "Unconfirmed"
 
-**Unconfirmed** (`uncertain`) significa que la solicitud de publicación salió de A1 Lane, pero la respuesta de la plataforma nunca llegó. Es posible que la publicación ya esté en vivo.
+**Unconfirmed** (`uncertain`; la app dice **Check yourself**) significa que la solicitud de publicación salió de A1 Lane, pero la respuesta de la plataforma nunca llegó. Es posible que la publicación ya esté en vivo.
 
 <Warning>
 Nunca reintentes una publicación Unconfirmed a ciegas. A1 Lane nunca reintenta automáticamente destinos Unconfirmed porque un reintento podría publicar el contenido dos veces.
@@ -55,20 +55,20 @@ Qué ocurre y qué hacer:
 1. **Deja que se ejecuten los sondeos automáticos.** Donde la plataforma admite búsqueda, A1 Lane comprueba hasta 5 veces al **minuto 1, a los 5 minutos, a los 30 minutos, a la 1 hora y a las 6 horas**.
    - Si se encuentra, el recibo cambia a **Verified live** y no se vuelve a enviar nada.
    - Si se confirma su ausencia, el recibo cambia a **Couldn't publish** y es seguro hacer un reintento normal.
-2. **Ejecuta un sondeo o revisa la plataforma por tu cuenta.** Desde un asistente, llama primero a [`resolve_attention`](/es/mcp/tools/resolve_attention) con `action: probe`; desde la CLI, ejecuta `postlane resolve`. En plataformas sin búsqueda (como Telegram, o Discord cuando no llegó un ID de mensaje), revisa el canal directamente en la app de la plataforma.
-3. **Fuerza el reintento o cierra el caso solo después de comprobar.** Si revisaste la plataforma y la publicación no está allí, fuerza el reintento (requiere confirmar explícitamente que es posible un duplicado) o repórtala como no publicada (`report_not_live`). En rutas sin lectura de vuelta donde verificaste personalmente que la publicación está en vivo, márcala como resuelta (`mark_resolved`).
+2. **Ejecuta un sondeo o revisa la plataforma por tu cuenta.** En la app, pulsa **Check again** o **Take a look**. Desde un asistente, llama primero a [`resolve_attention`](/es/mcp/tools/resolve_attention) con `action: probe`; desde la CLI, ejecuta `postlane resolve`. En plataformas sin búsqueda (como Telegram, o Discord cuando no llegó un ID de mensaje), revisa el canal directamente en la app de la plataforma.
+3. **Fuerza el reintento o cierra el caso solo después de comprobar.** En la app, responde **It's there** o **It's not**; **Send again anyway** puede publicarla dos veces. Si revisaste la plataforma y la publicación no está allí, fuerza el reintento (requiere confirmar explícitamente que es posible un duplicado) o repórtala como no publicada (`report_not_live`). En rutas sin lectura de vuelta donde verificaste personalmente que la publicación está en vivo, márcala como resuelta (`mark_resolved`).
 
 Reglas completas de búsqueda por plataforma: [Por qué una publicación puede decir que se publicó cuando no lo hizo](/es/unconfirmed).
 
 ## Una publicación dice "Needs finishing in [platform]"
 
-Algunas rutas de bandeja de entrada (como la ruta de finalización en la app de TikTok) envían el archivo multimedia a la app de la plataforma para que completes la publicación allí. Abre el **handoff pack** de la publicación (o llama a [`get_receipt`](/es/mcp/tools/get_receipt) con `view: finish_in_app`, o ejecuta `postlane handoff` en la CLI) para ver el texto y los ajustes exactos que debes aplicar en la app. La publicación no cuenta como publicada hasta que la lectura de vuelta confirme que la terminaste.
+Algunas rutas de bandeja de entrada (como la ruta de finalización en la app de TikTok) envían el archivo multimedia a la app de la plataforma para que completes la publicación allí. Abre la publicación y pulsa **Finish in TikTok** para ver el **handoff pack**, y luego **I posted it** cuando termines (o llama a [`get_receipt`](/es/mcp/tools/get_receipt) con `view: finish_in_app`, o ejecuta `postlane handoff` en la CLI) para ver el texto y los ajustes exactos que debes aplicar en la app. La publicación no cuenta como publicada hasta que la lectura de vuelta confirme que la terminaste.
 
 ## Una cuenta dejó de publicar o necesita reconectarse
 
 El estado de salud de la cuenta (`ok`, `credential_invalid`, `action_required_in_app`, `unknown`) es una **lectura con fecha** de la última comprobación (`checkedAt`), no una comprobación en vivo. Una plataforma puede revocar el acceso después de `checkedAt`.
 
-- Ejecuta una comprobación en vivo en la API con `POST /api/v1/workspaces/{ws}/accounts/{id}/probe`, o en la CLI con `postlane accounts probe`.
+- En la app, abre la cuenta en **Connections** y pulsa **Check connection**. Ejecuta una comprobación en vivo en la API con `POST /api/v1/workspaces/{ws}/accounts/{id}/probe`, o en la CLI con `postlane accounts probe`.
 - Para corregir una credencial rechazada, vuelve a conectar la cuenta desde **Connections** en tu navegador (un asistente de IA no puede conectar ni reconectar cuentas en tu nombre).
 - Soluciones de conexión específicas por plataforma:
   - [YouTube](/es/setup/youtube#si-algo-sale-mal) · [Instagram](/es/setup/instagram#si-algo-sale-mal) · [Facebook Pages](/es/setup/facebook#si-algo-sale-mal) · [X](/es/setup/x#si-algo-sale-mal) · [LinkedIn](/es/setup/linkedin#si-algo-sale-mal) · [Pinterest](/es/setup/pinterest#si-algo-sale-mal)
@@ -77,8 +77,8 @@ El estado de salud de la cuenta (`ok`, `credential_invalid`, `action_required_in
 
 ## Un pago falló o la publicación se pausó
 
-- **Pago fallido:** Stripe reintenta automáticamente. La publicación continúa durante un **periodo de gracia de 7 días** con un aviso, y luego se pausa hasta que el pago se complete. Actualiza tu tarjeta en el portal de clientes de Stripe desde la página **Billing** de tu espacio de trabajo. Si se agotan los reintentos de Stripe, la cuenta baja a Free (3 cuentas conectadas siguen publicando). Consulta [Planes y facturación](/es/billing).
-- **Pausa manual del espacio de trabajo o de la cuenta:** comprueba si la publicación se pausó desde **Settings** o mediante [`manage_accounts`](/es/mcp/tools/manage_accounts); mientras está en pausa, las publicaciones en cola se retienen en lugar de fallar y se reanudan cuando levantas la pausa.
+- **Pago fallido:** Stripe reintenta automáticamente. La publicación continúa durante un **periodo de gracia de 7 días** con un aviso, y luego se pausa hasta que el pago se complete. Actualiza tu tarjeta en **Settings → Plan** con **Update card**, que abre Stripe. Si se agotan los reintentos de Stripe, la cuenta baja a Free (3 cuentas conectadas siguen publicando). Consulta [Planes y facturación](/es/billing).
+- **Pausa manual del espacio de trabajo o de la cuenta:** comprueba si **Attention** dice que todo está en pausa y pulsa **Resume** allí, o usa [`manage_accounts`](/es/mcp/tools/manage_accounts); mientras está en pausa, las publicaciones en cola se retienen en lugar de fallar y se reanudan cuando levantas la pausa.
 - **Límite de gasto de X alcanzado:** A1 Lane cubre el costo por publicación de X hasta el límite de tu cuenta (aviso en el límite flexible de $5, límite estricto de $10). Al llegar al límite estricto, las publicaciones en X esperan en lugar de fallar. Consulta [Cómo conectar X](/es/setup/x).
 
 ## Filas de importación CSV quedaron en borrador, estacionadas o rechazadas

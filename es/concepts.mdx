@@ -5,7 +5,7 @@ description: "Los términos que A1 Lane usa en la app web, asistentes de IA, CLI
 keywords: "conceptos a1 lane, recibo de entrega, verificación en vivo, espacio de trabajo, destino, unconfirmed, handoff pack, clave de idempotencia"
 ---
 
-A1 Lane usa los mismos conceptos y etiquetas en todas partes: en la aplicación web, en notificaciones y webhooks, en las respuestas de herramientas para asistentes de IA, en la CLI y en la REST API.
+A1 Lane usa los mismos conceptos en todas partes: en la aplicación web, en notificaciones y webhooks, en las respuestas de herramientas para asistentes de IA, en la CLI y en la REST API.
 
 ## Cuenta y espacio de trabajo
 
@@ -23,19 +23,19 @@ Reglas completas y permisos por rol (Owner, Admin, Member, Approver): [Cómo fun
 
 - **Recibo de entrega (delivery receipt):** un registro inmutable de puntos de control guardado para cada destino de una publicación. Muestra lo que pediste junto a lo que devolvió la plataforma, incluido el ID en la plataforma, el enlace, la visibilidad observada, los puntos de control por etapa y cualquier marca de degradación.
 - **Verificación por lectura de vuelta (`Verified live`):** tras enviar una publicación, A1 Lane consulta la propia API de la plataforma para confirmar que la publicación existe y registrar su visibilidad real. Solo la confirmación por lectura de vuelta marca un destino como **Verified live**.
-- **Delivered (limited):** la plataforma aceptó la publicación, pero A1 Lane no puede leerla de vuelta para verificarla en vivo (por ejemplo, la Bot API de Telegram no tiene lectura de vuelta y la lectura de vuelta en LinkedIn exige un permiso restringido que A1 Lane no solicita). El recibo siempre indica el motivo exacto.
+- **Delivered (limited):** la plataforma aceptó la publicación, pero A1 Lane no puede leerla de vuelta para verificarla en vivo (por ejemplo, un mensaje de Slack en una cuenta que no permite la comprobación). Los recibos de Telegram y LinkedIn dicen **Delivered**, porque esas plataformas nunca ofrecen esa comprobación a A1 Lane. El recibo siempre indica el motivo exacto.
 - **Unconfirmed:** la respuesta de la plataforma a la solicitud de publicación nunca llegó, por lo que la publicación podría ya estar en vivo. A1 Lane nunca reintenta automáticamente un destino `Unconfirmed`; en su lugar ejecuta sondeos de lectura de vuelta con esperas crecientes.
 
 Definiciones completas y estados técnicos: [Qué significa tu estado de entrega](/es/delivery), [Cómo probar que una publicación realmente se publicó](/es/prove-it-published) y [Por qué una publicación puede decir que se publicó cuando no lo hizo](/es/unconfirmed).
 
 ## Horario de publicación, cola y handoff pack
 
-- **Horario de publicación y cola:** cada cuenta conectada puede tener un horario en hora local (zona horaria IANA más franjas por día de la semana). Añadir una publicación a la cola asigna la siguiente franja libre; una hora manual siempre tiene prioridad, y una publicación que aún no esté lista se desplaza a la siguiente franja libre sin mover el resto. Consulta [Programar publicaciones y usar el calendario](/es/queues).
+- **Horario de publicación y cola:** cada cuenta conectada puede tener un horario en hora local (zona horaria IANA más franjas por día de la semana). Elegir **Next free time** asigna la siguiente franja libre; una hora manual siempre tiene prioridad, y una publicación que aún no esté lista se desplaza a la siguiente franja libre sin mover el resto. Consulta [Programar publicaciones y usar el calendario](/es/queues).
 - **Handoff pack (`Needs finishing in [platform]`):** en rutas de bandeja de entrada donde una persona debe completar la publicación dentro de la app de la plataforma, A1 Lane envía los archivos y entrega un paquete pensado para móvil con el texto y ajustes exactos que debes aplicar. La publicación no cuenta como publicada hasta que la lectura de vuelta confirma que la terminaste.
 
 ## Flujo de aprobación y enlaces de revisión
 
-- **Flujo de aprobación:** los espacios de trabajo pueden exigir visto bueno antes de publicar (`draft → pending approval → approved → scheduled`). Editar una publicación aprobada la devuelve a pendiente de aprobación. Los aprobadores revisan y aprueban en A1 Lane; los asistentes de IA pueden solicitar aprobación, pero nunca aprobar publicaciones.
+- **Flujo de aprobación:** los espacios de trabajo pueden exigir visto bueno antes de publicar (`draft → pending approval → approved → scheduled`). Editar una publicación aprobada la devuelve a pendiente de aprobación. Actívalo en **Settings → Posting and brand** con **Someone approves each post first**. Los aprobadores revisan y aprueban en A1 Lane; los asistentes de IA pueden solicitar aprobación, pero nunca aprobar publicaciones.
 - **Enlaces de revisión para clientes:** enlaces sin inicio de sesión para compartir una publicación y su recibo con clientes o colaboradores, incluidos en todos los planes. Consulta [Planes y facturación](/es/billing).
 
 ## Clave de idempotencia, tokens de espacio de trabajo y permisos

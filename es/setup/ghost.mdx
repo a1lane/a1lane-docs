@@ -10,7 +10,7 @@ A1 Lane no está afiliado ni respaldado por Ghost Foundation.
 
 **Disponible ahora.**
 
-A1 Lane publica artículos en tu propio sitio de Ghost (Ghost 5 o posterior, servido sobre HTTPS). Creas una integración personalizada en Ghost Admin y pegas su API URL y su Admin API key en A1 Lane. Puedes eliminar esa integración en cualquier momento para revocar el acceso.
+A1 Lane publica artículos en tu propio sitio de Ghost (Ghost 5 o posterior, servido sobre HTTPS). Creas una integración personalizada en Ghost Admin y pegas su Admin API key en A1 Lane. Puedes eliminar esa integración en cualquier momento para revocar el acceso.
 
 **Necesitas:** un sitio Ghost 5 o posterior sobre HTTPS en un plan que permita integraciones personalizadas y una cuenta de equipo que pueda añadir integraciones.
 </Note>
@@ -18,7 +18,7 @@ A1 Lane publica artículos en tu propio sitio de Ghost (Ghost 5 o posterior, ser
 ```mermaid
 flowchart LR
     G["Ghost Admin: Settings > Integrations"] --> Key["Crear integración personalizada (A1 Lane)"]
-    Key --> Paste["Pegar API URL + Admin API key en A1 Lane"]
+    Key --> Paste["Pegar dirección del sitio + Admin API key en A1 Lane"]
     Paste --> Verify["A1 Lane verifica la clave en tu sitio"]
     Verify --> Save["Cifrada en reposo y lista para publicar"]
 ```
@@ -30,16 +30,16 @@ flowchart LR
     En Ghost Admin, abre **Settings**, luego **Integrations**, y añade una integración personalizada llamada **A1 Lane**.
   </Step>
   <Step title="Abre Ghost en A1 Lane">
-    En **Connections**, busca **Ghost** dentro de **More platforms** y pulsa **Connect**.
+    En **Connections**, pulsa **Ghost** e introduce **Your site address** (la dirección de tu sitio). **Open Ghost settings** te lleva a las integraciones de tu sitio.
   </Step>
-  <Step title="Pega tu API URL y Admin API key">
-    Pega la **API URL** y la **Admin API key** de la integración personalizada y guarda. A1 Lane verifica que la clave funciona en tu sitio antes de almacenar nada.
+  <Step title="Pega tu Admin API key">
+    Pega la **Admin API key** de la integración personalizada en **Admin key** y pulsa **Connect**. A1 Lane verifica que la clave funciona en tu sitio antes de almacenar nada.
   </Step>
 </Steps>
 
 ## Qué pedimos
 
-La **Admin API key** y la **API URL** de una integración personalizada en tu sitio. La Admin API key permite a A1 Lane crear, publicar y eliminar publicaciones y subir imágenes en tu sitio, así que trátala como una contraseña. A1 Lane guarda la clave cifrada y eliminar la integración en Ghost Admin revoca el acceso de inmediato. Desconectar en A1 Lane elimina nuestra copia de la clave.
+La dirección de tu sitio y la **Admin API key** de una integración personalizada en tu sitio. La Admin API key permite a A1 Lane crear, publicar y eliminar publicaciones y subir imágenes en tu sitio, así que trátala como una contraseña. A1 Lane guarda la clave cifrada y eliminar la integración en Ghost Admin revoca el acceso de inmediato. Desconectar en A1 Lane elimina nuestra copia de la clave.
 
 ## Formato de publicación y límites
 

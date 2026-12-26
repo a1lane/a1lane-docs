@@ -7,7 +7,7 @@ Group: **Respond**. Read the comments on a published post and answer one, from t
 
 ## What it does
 
-Use when the user asks to answer or reply to a comment on their own published post. Posts one public reply from the account that published it; A1 Lane cannot take it back. First show the user the exact text and the comment it answers, get their confirmation, then pass acknowledge true. Requires the publish scope. The state is confirmed, accepted, uncertain or failed; on uncertain do not call again: call list_post_comments, and leave any re-send to the person in the A1 Lane app.
+Use when the user asks to answer or reply to a comment on their own published post. Posts one public reply from the account that published it; A1 Lane cannot take it back. Without comment_id and with delay_minutes or at, it schedules a reply under the post itself (not on X; up to 3 per account). First show the user the exact text and the comment it answers, get their confirmation, then pass acknowledge true. Requires the publish scope. The state is confirmed, accepted, uncertain or failed (scheduled or waiting for a later reply); on uncertain do not call again: call list_post_comments, and leave any re-send to the person in the A1 Lane app.
 
 Annotations: destructive, openWorld.
 
@@ -16,10 +16,12 @@ Annotations: destructive, openWorld.
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `post_id` | string | required | Post id (post_…) from save_draft, list_posts or a receipt. |
-| `destination_id` | string | required | The copy of the post (dst_…) the comment is on. |
-| `comment_id` | string | required | The commentId to answer. |
+| `destination_id` | string | required | The copy of the post (dst_…) the comment is on, or the live post to reply under later. |
+| `comment_id` | string | optional | The commentId to answer. Omit it to reply under the post itself, later, with delay_minutes or at. |
 | `text` | string | required | The reply, exactly as the user confirmed it. |
 | `acknowledge` | boolean | required | Must be true: the user confirmed the exact text. |
+| `delay_minutes` | integer | optional | Without comment_id: minutes from now (up to 30 days) until the reply posts under the post. |
+| `at` | string | optional | Without comment_id, instead of delay_minutes: a future time, ISO-8601 with an explicit offset. |
 | `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
 
 ## What it returns
@@ -32,4 +34,4 @@ Annotations: destructive, openWorld.
 {"post_id": "post_…", "destination_id": "dst_…", "comment_id": "comment_…", "text": "…", "acknowledge": true}
 ```
 
-Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.16. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

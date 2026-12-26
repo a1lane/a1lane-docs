@@ -1,11 +1,19 @@
 ---
 title: "Historial de cambios de la API y política de obsolescencia"
 sidebarTitle: "Historial de la API"
-description: "Historial de versiones de la REST API de A1 Lane y del contrato de herramientas MCP (v1 a v1.15), además de la política de obsolescencia de 12 meses y aviso de retiro de 90 días."
-keywords: "historial api, contrato herramientas mcp, política de obsolescencia, cabecera sunset, v1.15, api a1 lane"
+description: "Historial de versiones de la REST API de A1 Lane y del contrato de herramientas MCP (v1 a v1.16), además de la política de obsolescencia de 12 meses y aviso de retiro de 90 días."
+keywords: "historial api, contrato herramientas mcp, política de obsolescencia, cabecera sunset, v1.16, api a1 lane"
 ---
 
-Contrato de herramientas actual: `v1.15` en `/mcp/v1`; REST en `/api/v1`. Cada evento de llamada MCP incluye `toolsVersion`.
+Contrato de herramientas actual: `v1.16` en `/mcp/v1`; REST en `/api/v1`. Cada evento de llamada MCP incluye `toolsVersion`.
+
+## v1.16 · 2026-12-13
+
+Las respuestas programadas y la renovación de textos con IA llegan a los asistentes. El endpoint sigue siendo /mcp/v1: siguen siendo 19 herramientas, no se elimina ni renombra nada y todos los campos nuevos son opcionales.
+
+- save_draft y submit_batch aceptan timed_replies, para toda la publicación o para una cuenta: hasta tres respuestas por cuenta bajo la propia publicación, cada una enviada un número de minutos después de verificar la publicación en vivo, o a una hora fija. No están disponibles en X.
+- reply_to_comment sin comment_id y con delay_minutes o at programa una respuesta bajo una publicación en vivo; remove_post con action cancel acepta reply_id para cancelar una; resolve_attention añade reply_confirm, reply_send y reply_dismiss para una respuesta programada que necesita atención (sin confirmar, fallida o perdida).
+- repeat_post acepta refresh (mode ai) para redactar un texto nuevo en cada repetición. Un texto renovado siempre espera a que una persona lo apruebe; ningún campo activa la publicación sin supervisión. get_platform_schema informa de timedReplies para una sola plataforma.
 
 ## v1.15 · 2026-11-25
 
@@ -150,10 +158,10 @@ Primera superficie apta para directorios (tramo 3).
 - Dentro de una versión, los cambios son solo aditivos: nuevas rutas, nuevas herramientas y nuevos campos opcionales. Nada se renombra, elimina ni vuelve más estricto en el mismo lugar.
 - Un cambio incompatible se publica como una nueva versión (`/api/v2`, `/mcp/v2`) ejecutándose junto a la anterior.
 - Una versión anterior sigue funcionando durante al menos **12 meses** después de que salga su sucesora, y su retirada se anuncia con al menos **90 días** de antelación: en esta página, con cabeceras `Deprecation` y `Sunset` en las respuestas afectadas y por correo electrónico a los propietarios de espacios de trabajo cuyos tokens usaron las rutas afectadas en los 30 días anteriores.
-- La lista de herramientas MCP, sus anotaciones y sus esquemas están congelados en `v1.15`: no se publica ningún cambio mientras una ficha de directorio esté en revisión.
+- La lista de herramientas MCP, sus anotaciones y sus esquemas están congelados en `v1.16`: no se publica ningún cambio mientras una ficha de directorio esté en revisión.
 
 ## Relacionado
 
 - Resumen de la REST API y especificación OpenAPI acotada: [Introducción a la API](/es/api-reference/introduction)
 - Eventos webhook firmados y ventanas de rotación: [Webhooks y estado de las cuentas](/es/webhooks)
-- Superficie actual de herramientas MCP (contrato `v1.15`): [Resumen del servidor MCP](/es/mcp/overview)
+- Superficie actual de herramientas MCP (contrato `v1.16`): [Resumen del servidor MCP](/es/mcp/overview)

@@ -7,7 +7,7 @@ Grupo: **Responder**. Lee los comentarios de una publicación y responde a uno d
 
 ## Qué hace
 
-Úsala cuando el usuario pida contestar o responder a un comentario en una publicación propia ya publicada. Publica una respuesta pública desde la cuenta que la publicó; A1 Lane no puede retirarla. Muestra primero al usuario el texto exacto y el comentario al que responde, obtén su confirmación y luego pasa acknowledge en true. Requiere el permiso publish. El estado es confirmed, accepted, uncertain o failed; si es uncertain, no vuelvas a llamar: llama a list_post_comments y deja cualquier reenvío a la persona en la app de A1 Lane.
+Úsala cuando el usuario pida contestar o responder a un comentario en una publicación propia ya publicada. Publica una respuesta pública desde la cuenta que la publicó; A1 Lane no puede retirarla. Sin comment_id y con delay_minutes o at, programa una respuesta bajo la propia publicación (no en X; hasta 3 por cuenta). Muestra primero al usuario el texto exacto y el comentario al que responde, obtén su confirmación y luego pasa acknowledge en true. Requiere el permiso publish. El estado es confirmed, accepted, uncertain o failed (scheduled o waiting para una respuesta posterior); si es uncertain, no vuelvas a llamar: llama a list_post_comments y deja cualquier reenvío a la persona en la app de A1 Lane.
 
 Annotations: destructive, openWorld.
 
@@ -16,15 +16,17 @@ Annotations: destructive, openWorld.
 | Nombre | Tipo | Obligatorio | Descripción |
 | --- | --- | --- | --- |
 | `post_id` | string | obligatorio | ID de publicación (post_…) de save_draft, list_posts o un recibo. |
-| `destination_id` | string | obligatorio | La copia de la publicación (dst_…) en la que está el comentario. |
-| `comment_id` | string | obligatorio | El commentId al que se va a responder. |
+| `destination_id` | string | obligatorio | La copia de la publicación (dst_…) en la que está el comentario, o la publicación en vivo bajo la que responder más tarde. |
+| `comment_id` | string | opcional | El commentId al que se va a responder. Omítelo para responder bajo la propia publicación, más tarde, con delay_minutes o at. |
 | `text` | string | obligatorio | La respuesta, exactamente tal como la confirmó el usuario. |
 | `acknowledge` | boolean | obligatorio | Debe ser true: el usuario confirmó el texto exacto. |
+| `delay_minutes` | integer | opcional | Sin comment_id: minutos desde ahora (hasta 30 días) hasta que la respuesta se publique bajo la publicación. |
+| `at` | string | opcional | Sin comment_id, en lugar de delay_minutes: una hora futura, ISO-8601 con un desfase explícito. |
 | `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (8-200 caracteres de A-Z a-z 0-9 . _ : -). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
 
 ## Qué devuelve
 
-- El estado es confirmed, accepted, uncertain o failed; si es uncertain, no vuelvas a llamar: llama a list_post_comments y deja cualquier reenvío a la persona en la app de A1 Lane.
+- El estado es confirmed, accepted, uncertain o failed (scheduled o waiting para una respuesta posterior); si es uncertain, no vuelvas a llamar: llama a list_post_comments y deja cualquier reenvío a la persona en la app de A1 Lane.
 
 ## Argumentos de ejemplo
 
@@ -32,4 +34,4 @@ Annotations: destructive, openWorld.
 {"post_id": "post_…", "destination_id": "dst_…", "comment_id": "comment_…", "text": "…", "acknowledge": true}
 ```
 
-Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.16. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.

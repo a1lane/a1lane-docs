@@ -95,7 +95,7 @@ Puedes conectar un perfil personal ([Configuración de LinkedIn](/es/setup/linke
 
 ### Cómo lo confirmamos
 
-Las publicaciones de LinkedIn se entregan. LinkedIn acepta la publicación y devuelve su ID; el recibo registra esa respuesta y no afirma que se haya comprobado la publicación en vivo. El recibo dice **Delivered (limited)**. Para comprobarla por ti mismo, elige **Open on LinkedIn** en el recibo. Abre la publicación en LinkedIn para que puedas verla allí.
+Las publicaciones de LinkedIn se entregan. LinkedIn acepta la publicación y devuelve su ID; el recibo registra esa respuesta y no afirma que se haya comprobado la publicación en vivo. El recibo dice **Delivered**. Para comprobarla por ti mismo, elige **Open on LinkedIn** en el recibo. Abre la publicación en LinkedIn para que puedas verla allí.
 
 ### Si falta la confirmación
 
@@ -181,7 +181,7 @@ Publicación: Execute Webhook con `wait=true`, para que Discord confirme que el 
 
 ### Cómo lo confirmamos
 
-Telegram solo confirma el envío. La Bot API de Telegram no tiene forma de leer de vuelta una publicación de canal, por lo que el recibo registra la propia respuesta de envío de Telegram y dice **Delivered (limited)**.
+Telegram solo confirma el envío. La Bot API de Telegram no tiene forma de leer de vuelta una publicación de canal, por lo que el recibo registra la propia respuesta de envío de Telegram y dice **Delivered**.
 
 ### Si falta la confirmación
 
@@ -191,8 +191,8 @@ El recibo permanece en **Unconfirmed** hasta que un propietario o administrador 
 
 Publicación: `sendMessage`, `sendPhoto` o `sendVideo` a través de tu bot; un video que no sea MP4 sale como archivo mediante `sendDocument`, y un álbum de 2 a 10 elementos como una sola llamada `sendMediaGroup`.
 
-## También en el catálogo
+## TikTok
 
-TikTok forma parte del mismo catálogo, se programa desde el mismo lugar y recibe el mismo recibo de entrega en cada publicación. Sus rutas se describen en cada [página de canales](https://a1lane.ai/channels) y en [Configuración de TikTok](/es/setup/tiktok).
+TikTok también se conecta hoy; las publicaciones en TikTok se entregan y sus recibos dicen Delivered (limited). Sus rutas se describen en cada [página de canales](https://a1lane.ai/channels) y en [Configuración de TikTok](/es/setup/tiktok).
 
 *Escrito según A1 Lane el 2026-12-11.*

@@ -7,7 +7,7 @@ Group: **Prepare**. Bring in media and build drafts. Nothing is queued yet.
 
 ## What it does
 
-Use when the user asks to write, prepare, cross-post or set up a social media post, video, carousel or thread, to change a draft or a scheduled post before it starts delivering, or to start a new post from an existing one. Nothing is sent to any platform. X needs options.x_cost_acknowledged=true or publish is refused (x.cost); unset shows a notice. action create (default without post_id): a new draft with one destinations entry per account, each with its own caption, media, options, thread parts or first comment; it may have no accounts yet. action update (default with post_id): fields you send replace the saved values; to move a scheduled post, send the new scheduled_at. Editing an approved post resets its approval; a post live or being delivered cannot be edited. action duplicate (post_id): copies the post into a NEW draft; the original is unchanged. A scheduled_at here is only a planned time: to publish, schedule or send for approval use publish_post. For several different posts at once use submit_batch.
+Use when the user asks to write, prepare, cross-post or set up a social media post, video, carousel or thread, to change a draft or scheduled post, or to start a new post from an existing one. Nothing is sent to any platform. X takes one post up to 280 characters: no links (a bare domain counts), thread, first comment or timed replies; publishing needs options.x_cost_acknowledged=true. action create (default without post_id): a new draft, one destinations entry per account, each with its own caption, media, options, parts or first comment; accounts can wait. action update (default with post_id): fields you send replace the saved values; to move a scheduled post, send the new scheduled_at. Editing an approved post resets its approval; a post live or being delivered cannot be edited. action duplicate (post_id): copies the post into a NEW draft; the original is unchanged. A scheduled_at here is only a planned time: to publish, schedule or send for approval use publish_post. For several posts use submit_batch.
 
 Annotations: destructive.
 
@@ -23,9 +23,10 @@ Annotations: destructive.
 | `destinations` | array | optional | One entry per connected account to post to, each with its account_id and optional per-account overrides. Leave it out to save the draft before any account is connected; add accounts later with save_draft (action update). |
 | `scheduled_at` | string | optional | Planned time, ISO-8601 with an explicit UTC offset (for example 2026-11-09T09:00:00-08:00 or 2026-11-09T17:00:00Z); a time without an offset is refused. Used when scheduling. |
 | `first_comment` | string | optional | Posted as the first comment after the post is verified live on each account, on platforms whose get_platform_schema entry has supportsFirstComment true. |
-| `parts` | array | optional | Thread parts, each posted as a reply to the previous, on platforms whose get_platform_schema entry has supportsParts true; other accounts get the caption alone with a parts_unsupported warning. |
+| `parts` | array | optional | Thread parts, each posted as a reply to the previous, on platforms whose get_platform_schema entry has supportsParts true; X refuses them, other accounts get the caption alone with a parts_unsupported warning. |
 | `utm` | object | optional | UTM tags added to links in the caption, for example `{"source": "bluesky", "campaign": "launch"}`. |
 | `labels` | object | optional | Small key/value object stored with the post for the user's own grouping, for example `{"campaign": "spring"}`. |
+| `timed_replies` | array | optional | Up to 3 replies posted later under the published post on each account, where get_platform_schema says timedReplies.supported (not X). Each: text and either delay_minutes (after the post is verified live there) or at. |
 | `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
 
 ## What it returns
@@ -38,4 +39,4 @@ Other tools in the reference take the post id it creates: "Post id (post_…) fr
 {"action": "create"}
 ```
 
-Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.16. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

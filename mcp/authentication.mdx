@@ -16,7 +16,7 @@ Every assistant signs in through the A1 Lane sign-in page: you sign in (or sign 
 
 ## Use a workspace token (for clients that can't do OAuth, and for your own code)
 
-Open the workspace the assistant should work in and create a token in **Settings → API & Webhooks → Create a token**. Send it as a header on every request; no key ever goes in a URL:
+Open the workspace the assistant should work in and create a token in **Settings → Developers → New key**. Send it as a header on every request; no key ever goes in a URL:
 
 ```http
 Authorization: Bearer <redacted>
@@ -46,7 +46,7 @@ An assistant or agent runtime that posts for you needs **Can publish**, which in
 
 ### Manage tokens
 
-**Settings → API & Webhooks** lists the workspace's tokens with their scopes and when each was last used. **Revoke** stops a token at once; **Rotate** issues a replacement with the same scopes. Assistants you connected by signing in are listed there too, as `assistant: …`.
+**Settings → Developers** lists the workspace's keys with what each may do and when each was last used. **Stop** ends a key at once; **Replace** makes a new key with the same scopes, and the old one keeps working for a day. Assistants you connected by signing in are listed there too, as `assistant: …`.
 
 ## Related
 

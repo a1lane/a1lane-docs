@@ -9,8 +9,8 @@ A1 Lane sends signed JSON `POST` webhooks when deliveries settle, fail, turn unc
 
 There are two webhook surfaces:
 
-- **Settings webhook:** one workspace alert address configured in **Settings → API & Webhooks**.
-- **Webhook subscriptions:** up to 50 independent receivers per workspace, created and managed over the REST API, each with its own URL, event filter, signing secret and delivery log. Zapier, Make, n8n and your own services use subscriptions.
+- **Your alerts, to one address:** every alert the workspace sends, to one URL you set in **Settings → Developers**.
+- **Webhook subscriptions:** up to 50 independent receivers per workspace, added in **Settings → Developers** or over the REST API, each with its own URL, event filter, signing secret and delivery log. Zapier, Make, n8n and your own services use subscriptions.
 
 ## Webhook signing
 
@@ -25,7 +25,7 @@ To verify a webhook request:
 3. Compare the result to `v1` in constant time.
 4. Reject any request whose `t` timestamp is more than five minutes old.
 
-Payloads carry codes, IDs, A1 Lane's own words and a link, never third-party platform text. Use **Send test event** on the webhook card in **Settings → API & Webhooks** to send a `test` event and verify your receiver end to end.
+Payloads carry codes, IDs, A1 Lane's own words and a link, never third-party platform text. Use **Send a test** on the webhook in **Settings → Developers** to send a `test` event and verify your receiver end to end.
 
 ### Secret rotation
 
@@ -58,13 +58,13 @@ flowchart TD
 
 ### Inspecting and replaying deliveries
 
-Owners and admins can view deliveries under **Settings → API & Webhooks**, or call the REST API:
+Owners and admins can view deliveries under **Settings → Developers**, or call the REST API:
 
 - `GET /api/v1/workspaces/{ws}/webhooks/deliveries`: newest first; filter with `?state=pending|retrying|delivered|failed` and `?kind=`; page with `limit` and `offset`.
 - `GET /api/v1/workspaces/{ws}/webhooks/deliveries/{id}`: one delivery with every attempt (time, trigger, HTTP status, latency, error code) and stored payload.
 - `POST /api/v1/workspaces/{ws}/webhooks/deliveries/{id}/replay`: re-sends a failed or retrying delivery immediately with the same body and `id`. Replaying a delivery that already succeeded returns `409` (`already_delivered`).
 
-Test events from **Send test event** show on the webhook card and are not recorded in the delivery list.
+Test events from **Send a test** show on the webhook and are not recorded in the delivery list.
 
 ## Webhook subscriptions API
 
@@ -109,4 +109,4 @@ Because a platform can revoke access after `checkedAt`, run a live check before 
 
 ## Counting token usage
 
-**Settings → API & Webhooks** shows each token's call count for the current calendar month (UTC), counted durably on every authenticated call and reset on the first of the next month. Owners and admins can read the same count with per-tool MCP breakdowns at `GET /api/v1/workspaces/{ws}/tokens/{id}/usage`.
+Each key's calls are counted for the current calendar month (UTC), on every authenticated call, and the count resets on the first of the next month. Owners and admins can read it, with per-tool MCP breakdowns, at `GET /api/v1/workspaces/{ws}/tokens/{id}/usage`.
