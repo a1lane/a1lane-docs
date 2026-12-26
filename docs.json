@@ -46,6 +46,7 @@
                   "timed-replies",
                   "ai-refresh",
                   "migrate",
+                  "link-in-bio",
                   "engagement"
                 ]
               },
@@ -292,6 +293,7 @@
                   "es/timed-replies",
                   "es/ai-refresh",
                   "es/migrate",
+                  "es/link-in-bio",
                   "es/engagement"
                 ]
               },

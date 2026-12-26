@@ -7,7 +7,21 @@ keywords: "migrar programador, importación csv, exportación buffer, migración
 
 Trae tus publicaciones programadas desde otra herramienta. Toda importación muestra primero una vista previa.
 
-Las importaciones se ejecutan desde la página **Import posts** del espacio de trabajo. El tipo de archivo se reconoce por su encabezado; la plantilla de A1 Lane está en la página **Import posts**, y las reglas completas de importación están más abajo.
+## Trae un archivo
+
+<Steps>
+  <Step title="Elige el archivo">
+    Abre **Import**. Para una hoja de cálculo, pulsa **Choose a file**, o antes **Get the template** para descargar la plantilla. Para Buffer o Postiz, usa el botón **Choose a file** de su tarjeta. También puedes soltar un archivo en cualquier parte de la página.
+  </Step>
+  <Step title="Responde a lo que te espera">
+    Ves cada publicación del archivo por mes o en una lista. En **What needs you**, elige la cuenta para un nombre que A1 Lane no conoce, corrige una publicación demasiado larga o con un enlace de imagen roto, o di si se queda una publicación que ya tienes. También puedes dejar una publicación fuera.
+  </Step>
+  <Step title="Tráelas">
+    Pulsa **Schedule** para programar las publicaciones que tienen hora. Las que no la tienen entran como borradores. Para revisarlo todo antes, pulsa **Bring all as drafts**. No se crea nada hasta que pulses uno de los dos.
+  </Step>
+</Steps>
+
+¿Aún no tienes ninguna cuenta conectada? Tu archivo se conserva. Conecta una y búscalo en **Came in before**.
 
 ## Qué ocurre con cada fila
 
@@ -24,11 +38,11 @@ flowchart TD
   R3 -->|"Tras tu decisión"| C
 ```
 
-- **Programada**: solo con una fecha futura legible y una cuenta conectada coincidente.
-- **Borrador**: las horas en el pasado pasan a ser borradores etiquetados como "was due …" y nunca se publican al importar; una hora ausente o ilegible también convierte la fila en borrador indicando el motivo.
-- **Aparcadas para tu decisión**: una hora que un cambio de horario de verano vuelve ambigua queda en espera hasta que elijas.
-- **Rechazada**: con el motivo y un CSV descargable de esas filas.
-- **Ya importada**: volver a importar el mismo archivo no cambia nada.
+- **Programada** (**Will be scheduled**): solo con una fecha futura legible y una cuenta conectada coincidente.
+- **Borrador** (**As a draft**): las horas en el pasado pasan a ser borradores etiquetados como "was due …" y nunca se publican al importar; una hora ausente o ilegible también convierte la fila en borrador indicando el motivo.
+- **Aparcadas para tu decisión** (**What needs you**): un nombre de cuenta desconocido, una publicación que quizá ya tienes o una hora que un cambio de horario de verano vuelve ambigua te esperan.
+- **Rechazada** (**Stays out**): con el motivo. Tras la importación puedes descargar esas filas en un CSV, corregirlas y volver a traerlas.
+- **Ya importada** (**Already here**): volver a importar el mismo archivo no cambia nada.
 
 <Note>
 **Aviso de procedencia de importación:** El recibo de cada publicación importada registra que el contenido y la programación se copiaron de tu exportación de origen en la fecha de importación, y que A1 Lane NO ha verificado estas publicaciones con las plataformas; la verificación de entrega ocurre en el momento de publicar, como con cualquier publicación.
@@ -36,9 +50,19 @@ flowchart TD
 
 Para desarrolladores: `POST /api/v1/workspaces/{ws}/imports/preview` y luego `POST /api/v1/workspaces/{ws}/imports/{id}/commit`.
 
+## Trae tu blog
+
+Cada artículo nuevo de tu blog puede convertirse en una publicación por sí solo.
+
+1. En **Import**, abre la pestaña **Your blog** y pulsa **Add your blog**.
+2. Pega la dirección del feed en **Feed address**. Muchos sitios la ponen en el pie de página o la sirven en `/feed` o `/rss.xml`.
+3. En **Post to**, elige la cuenta y pulsa **Add**.
+
+La primera comprobación trae solo los 3 artículos más recientes, como borradores. Después, cada artículo nuevo entra solo. Elige **Make drafts** para revisar cada uno antes, o **Post by itself** para publicarlos sin preguntar. Un blog publica en una sola cuenta. Si eliminas un blog, se conservan las publicaciones que ya creó.
+
 ## Reglas de importación: cómo se lee cada archivo
 
-**Formatos que nombra la página Import posts:** un archivo CSV con la plantilla de A1 Lane, reconocido por su encabezado; la exportación de publicaciones publicadas de Buffer, que es historial y no una cola: selecciónala por su nombre; y una exportación JSON de Postiz, reconocida por sí sola. Cada fila de las dos últimas pasa a ser un borrador.
+**Formatos que nombra la página Import:** un archivo CSV con la plantilla de A1 Lane, reconocido por su encabezado; la exportación de publicaciones publicadas de Buffer, que es historial y no una cola: selecciónala por su nombre; y una exportación JSON de Postiz, reconocida por sí sola. Cada fila de las dos últimas pasa a ser un borrador.
 
 - **Horas:** una hora sin desplazamiento UTC se interpreta en la zona horaria elegida para la importación (por defecto tu propia zona horaria, tomada de la configuración de visualización de tu cuenta) y el informe indica cuál se usó; sin zona horaria elegida, esa fila pasa a ser borrador. Una hora ausente, ilegible o ya pasada también convierte la fila en borrador, con el motivo en el informe. Nada se publica en el momento de la importación.
 - **Programada solo cuando es seguro:** una fila se importa programada únicamente con una hora futura legible *y* un destino que coincida con una cuenta conectada; de lo contrario pasa a ser borrador o queda a la espera de tu decisión.
@@ -66,7 +90,7 @@ Aún no está en la lista: todavía no hemos probado el importador con una expor
 
 ## Buffer
 
-Buffer **no tiene exportación de su cola**, por lo que no existe una migración de Buffer en un clic. Copia cada publicación en cola desde la pestaña Publish de Buffer a la plantilla CSV de A1 Lane e impórtala. La exportación de publicaciones publicadas de Buffer (su descarga de Insights: un ZIP con `posts.csv`, `summary.csv` y `timeseries.csv`) puede importarse con el origen "Buffer (published posts export)": añade el ZIP tal cual, o `posts.csv` por separado. Cada fila pasa a ser un borrador marcado como "caption may be incomplete; verify before scheduling".
+Buffer **no tiene exportación de su cola**, por lo que no existe una migración de Buffer en un clic. Copia cada publicación en cola desde la pestaña Publish de Buffer a la plantilla CSV de A1 Lane e impórtala. La exportación de publicaciones publicadas de Buffer (su descarga de Insights: un ZIP con `posts.csv`, `summary.csv` y `timeseries.csv`) puede importarse desde la tarjeta **Buffer or Postiz**: añade el ZIP tal cual, o `posts.csv` por separado. Cada fila pasa a ser un borrador marcado como "caption may be incomplete; verify before scheduling".
 
 ## Later
 
@@ -83,7 +107,7 @@ Later no ofrece exportación de publicaciones programadas, por lo que no existe 
     Coloca cada archivo en un enlace https público, o súbelo a la biblioteca de A1 Lane y usa su `media_id`.
   </Step>
   <Step title="Previsualiza y confirma">
-    Importa el CSV en A1 Lane con el origen "CSV", declara la zona horaria que usa tu calendario de Later, revisa la vista previa y confirma. Las horas pasadas pasan a ser borradores; nada se publica hasta que valida correctamente.
+    Trae el CSV desde **Import**, elige la zona horaria que usa tu calendario de Later, revisa las publicaciones y pulsa **Schedule**. Las horas pasadas pasan a ser borradores; nada se publica hasta que valida correctamente.
   </Step>
 </Steps>
 
