@@ -53,6 +53,7 @@
                   "migrate",
                   "link-in-bio",
                   "insights",
+                  "inbox",
                   "engagement"
                 ]
               },
@@ -307,6 +308,7 @@
                   "es/migrate",
                   "es/link-in-bio",
                   "es/insights",
+                  "es/inbox",
                   "es/engagement"
                 ]
               },
