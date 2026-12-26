@@ -10,7 +10,7 @@ A1 Lane is not affiliated with or endorsed by the Ghost Foundation.
 
 **Available now.**
 
-A1 Lane publishes articles to your own Ghost site (Ghost 5 or later, served over HTTPS). You create a custom integration in Ghost Admin and paste its API URL and Admin API key into A1 Lane. You can delete that integration at any time to revoke access.
+A1 Lane publishes articles to your own Ghost site (Ghost 5 or later, served over HTTPS). You create a custom integration in Ghost Admin and paste its Admin API key into A1 Lane. You can delete that integration at any time to revoke access.
 
 **You need:** A Ghost 5 or later site over HTTPS on a plan that allows custom integrations, and a staff account that can add integrations.
 </Note>
@@ -18,7 +18,7 @@ A1 Lane publishes articles to your own Ghost site (Ghost 5 or later, served over
 ```mermaid
 flowchart LR
     G["Ghost Admin: Settings > Integrations"] --> Key["Create custom integration (A1 Lane)"]
-    Key --> Paste["Paste API URL + Admin API key in A1 Lane"]
+    Key --> Paste["Paste site address + Admin API key in A1 Lane"]
     Paste --> Verify["A1 Lane verifies key against your site"]
     Verify --> Save["Encrypted at rest and ready to publish"]
 ```
@@ -30,16 +30,16 @@ flowchart LR
     In Ghost Admin, open **Settings**, then **Integrations**, and add a custom integration named **A1 Lane**.
   </Step>
   <Step title="Open Ghost in A1 Lane">
-    In **Connections**, find **Ghost** under **More platforms** and select **Connect**.
+    In **Connections**, press **Ghost** and enter **Your site address**. **Open Ghost settings** takes you to your site's integrations.
   </Step>
-  <Step title="Paste your API URL and Admin API key">
-    Paste the custom integration's **API URL** and **Admin API key**, then save. A1 Lane verifies that the key works on your site before storing anything.
+  <Step title="Paste your Admin API key">
+    Paste the custom integration's **Admin API key** into **Admin key** and press **Connect**. A1 Lane verifies that the key works on your site before storing anything.
   </Step>
 </Steps>
 
 ## What we ask for
 
-The **Admin API key** and **API URL** of one custom integration on your site. The Admin API key allows A1 Lane to create, publish and delete posts and upload images on your site, so treat it like a password. A1 Lane stores the key encrypted, and deleting the integration in Ghost Admin immediately takes the access back. Disconnecting in A1 Lane deletes our copy of the key.
+Your site address and the **Admin API key** of one custom integration on your site. The Admin API key allows A1 Lane to create, publish and delete posts and upload images on your site, so treat it like a password. A1 Lane stores the key encrypted, and deleting the integration in Ghost Admin immediately takes the access back. Disconnecting in A1 Lane deletes our copy of the key.
 
 ## Post format and limits
 
