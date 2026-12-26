@@ -36,7 +36,7 @@ sequenceDiagram
     A1->>Platform: Lectura de vuelta por ID
     Platform-->>A1: Existe la publicación + visibilidad observada + contenido
     A1-->>Caller: Recibo de entrega Verified live (con hora de lectura)
-    Note over A1,Platform: Sin lectura de vuelta (Telegram, LinkedIn), el recibo dice Delivered (limited) e indica qué tiene en su lugar.
+    Note over A1,Platform: Sin lectura de vuelta (Telegram, LinkedIn), el recibo dice Delivered e indica qué tiene en su lugar.
 ```
 
 ## Programa una publicación y prueba que llegó
@@ -78,13 +78,13 @@ A veces la solicitud de publicación sale y la respuesta nunca regresa. La publi
 | Instagram | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Se lee de vuelta el estado de publicación de cada entrada. |
 | Facebook Pages | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Cada publicación se lee de vuelta antes de llamarla publicada. |
 | X | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. |
-| LinkedIn | Sí, con limitaciones | **Delivered (limited):** Las publicaciones de LinkedIn se entregan. LinkedIn acepta la publicación y devuelve su ID; el recibo registra esa respuesta y no afirma que se haya comprobado la publicación en vivo. |
+| LinkedIn | Sí, con limitaciones | **Delivered:** Las publicaciones de LinkedIn se entregan. LinkedIn acepta la publicación y devuelve su ID; el recibo registra esa respuesta y no afirma que se haya comprobado la publicación en vivo. |
 | Pinterest | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Lectura de vuelta por ID del Pin. |
 | Threads | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Lectura de vuelta por ID de medio y enlace permanente. |
 | Bluesky | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Lectura de vuelta desde el propio PDS de la cuenta. |
 | Mastodon | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Lectura de vuelta por ID de estado. |
 | Discord | Sí | **Comprueba la publicación en vivo:** Leemos la publicación de vuelta y registramos lo que muestra. Verificado leyendo el mensaje de vuelta a través del mismo webhook (Get Webhook Message). |
-| Telegram | Sí | **Delivered (limited):** Telegram no tiene lectura de vuelta. El recibo registra la propia respuesta de envío de Telegram y lo indica. |
+| Telegram | Sí | **Delivered:** Telegram no tiene lectura de vuelta. El recibo registra la propia respuesta de envío de Telegram y lo indica. |
 | TikTok | En el catálogo | TikTok forma parte del mismo catálogo, se programa desde el mismo lugar y recibe el mismo recibo de entrega en cada publicación. |
 
 ## Relacionado

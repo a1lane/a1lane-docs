@@ -23,7 +23,7 @@ We publish real posts through each platform's official API, then ask the platfor
 ## What we learned
 
 - **Asking is not the same as getting.** A platform can accept a post and apply a different visibility. Reading it back is the only way to see which one it applied.
-- **Some platforms can't be checked at all.** Telegram is the clear case: A1 Lane keeps Telegram's own send response and labels the receipt Delivered (limited) rather than claiming more.
+- **Some platforms can't be checked at all.** Telegram is the clear case: A1 Lane keeps Telegram's own send response and labels the receipt Delivered rather than claiming more.
 - **A lost response is not a failure.** If the publish answer never arrives, the post may exist. We look for it instead of retrying.
 
 ## How we test
@@ -45,7 +45,7 @@ flowchart LR
     S5 --> Out["Dated public evidence record"]
 ```
 
-- **LinkedIn:** LinkedIn accepts the post and returns its ID. LinkedIn posts are delivered, but LinkedIn doesn't let us read them back, so its receipts say Delivered (limited) and don't claim the live post was checked. No dated experiment is recorded in this table.
+- **LinkedIn:** LinkedIn accepts the post and returns its ID. LinkedIn posts are delivered, but LinkedIn doesn't let us read them back, so its receipts say Delivered and don't claim the live post was checked. No dated experiment is recorded in this table.
 - **Telegram:** Telegram confirms sending, but A1 Lane cannot check the post afterward. No dated experiment is recorded in this table.
 
 Technical references (the read call behind each result): YouTube uses `videos.list` (`privacyStatus`).

@@ -31,6 +31,7 @@
                 "pages": [
                   "index",
                   "getting-started",
+                  "app-tour",
                   "quickstart",
                   "concepts"
                 ]
@@ -39,14 +40,18 @@
                 "group": "Compose and schedule",
                 "pages": [
                   "composer",
+                  "articles",
+                  "library",
                   "post-templates",
                   "brand-kit",
                   "image-autofit",
                   "queues",
+                  "posts",
                   "timed-replies",
                   "ai-refresh",
                   "migrate",
                   "link-in-bio",
+                  "insights",
                   "engagement"
                 ]
               },
@@ -54,6 +59,7 @@
                 "group": "Delivery and receipts",
                 "pages": [
                   "delivery",
+                  "attention",
                   "prove-it-published",
                   "receipts-by-platform",
                   "how-publishing-works",
@@ -278,6 +284,7 @@
                 "pages": [
                   "es/index",
                   "es/getting-started",
+                  "es/app-tour",
                   "es/quickstart",
                   "es/concepts"
                 ]
@@ -286,14 +293,18 @@
                 "group": "Redacción y programación",
                 "pages": [
                   "es/composer",
+                  "es/articles",
+                  "es/library",
                   "es/post-templates",
                   "es/brand-kit",
                   "es/image-autofit",
                   "es/queues",
+                  "es/posts",
                   "es/timed-replies",
                   "es/ai-refresh",
                   "es/migrate",
                   "es/link-in-bio",
+                  "es/insights",
                   "es/engagement"
                 ]
               },
@@ -301,6 +312,7 @@
                 "group": "Entrega y recibos",
                 "pages": [
                   "es/delivery",
+                  "es/attention",
                   "es/prove-it-published",
                   "es/receipts-by-platform",
                   "es/how-publishing-works",

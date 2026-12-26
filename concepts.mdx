@@ -23,7 +23,7 @@ Full rules and role permissions (Owner, Admin, Member, Approver): [How workspace
 
 - **Delivery receipt:** an append-only checkpoint log recorded for every destination of a post. It shows what you asked for beside what the platform returned, including platform post ID, link, observed visibility, stage checkpoints and any degradation flags.
 - **Read-back verification (`Verified live`):** after sending a post, A1 Lane queries the platform's own API to confirm the post exists and record its actual visibility. Only read-back confirmation marks a destination **Verified live**.
-- **Delivered (limited):** the platform accepted the post, but A1 Lane cannot read it back to verify it live (for example, Telegram's Bot API has no read-back, and LinkedIn read-back requires a restricted permission A1 Lane does not request). The receipt always states the exact reason.
+- **Delivered (limited):** the platform accepted the post, but A1 Lane cannot read it back to verify it live (for example, a Slack message in an account that doesn't allow the check). Telegram and LinkedIn receipts say **Delivered**, because those platforms never offer A1 Lane the check. The receipt always states the exact reason.
 - **Unconfirmed:** the platform's answer to the publish request never arrived, so the post may already be live. A1 Lane never retries an Unconfirmed destination automatically; it runs read-back probes on a backoff schedule instead.
 
 Full definitions and technical states: [What your delivery status means](/delivery), [How to prove a social post actually published](/prove-it-published), and [Why a post can say it published when it didn't](/unconfirmed).
