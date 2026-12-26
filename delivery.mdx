@@ -55,7 +55,7 @@ stateDiagram-v2
 
 ## Technical details
 
-A destination is **published** only when the platform confirms it on read-back, with two labelled exceptions, each shown as Delivered (limited): Telegram has no read-back, so a Telegram destination is published on Telegram's own send response (`evidence_kind = send_response`), and a lost Telegram response stays `uncertain` until a workspace owner or admin forces a retry or marks it resolved; and LinkedIn delivers the post and returns its ID, but doesn't let us read it back, so its receipts record that response and don't claim the live post was checked.
+A destination is **published** only when the platform confirms it on read-back, with two labelled exceptions, each shown as Delivered: Telegram has no read-back, so a Telegram destination is published on Telegram's own send response (`evidence_kind = send_response`), and a lost Telegram response stays `uncertain` until a workspace owner or admin forces a retry or marks it resolved; and LinkedIn delivers the post and returns its ID, but doesn't let us read it back, so its receipts record that response and don't claim the live post was checked.
 
 Otherwise a destination is one of:
 
