@@ -13,7 +13,7 @@ Las importaciones se ejecutan desde la página **Import posts** del espacio de t
 
 ```mermaid
 flowchart TD
-  U["Subir CSV (hasta 5 MB, 2,000 filas) o ZIP de Buffer"] --> P["Vista previa y validación (zona horaria, asignación de @handle, multimedia https)"]
+  U["Subir CSV (hasta 5 MB, 2,000 filas), ZIP de Buffer o JSON de Postiz"] --> P["Vista previa y validación (zona horaria, asignación de @handle, multimedia https)"]
   P --> R1["Programada (hora futura + cuenta asignada)"]
   P --> R2["Borrador (hora pasada o ausente)"]
   P --> R3["Aparcada (horario de verano ambiguo)"]
@@ -38,7 +38,7 @@ Para desarrolladores: `POST /api/v1/workspaces/{ws}/imports/preview` y luego `PO
 
 ## Reglas de importación: cómo se lee cada archivo
 
-**Formatos que nombra la página Import posts:** un archivo CSV con la plantilla de A1 Lane, reconocido por su encabezado; y la exportación de publicaciones publicadas de Buffer, que es historial y no una cola: selecciónala por su nombre; cada fila pasa a ser un borrador.
+**Formatos que nombra la página Import posts:** un archivo CSV con la plantilla de A1 Lane, reconocido por su encabezado; la exportación de publicaciones publicadas de Buffer, que es historial y no una cola: selecciónala por su nombre; y una exportación JSON de Postiz, reconocida por sí sola. Cada fila de las dos últimas pasa a ser un borrador.
 
 - **Horas:** una hora sin desplazamiento UTC se interpreta en la zona horaria elegida para la importación (por defecto tu propia zona horaria, tomada de la configuración de visualización de tu cuenta) y el informe indica cuál se usó; sin zona horaria elegida, esa fila pasa a ser borrador. Una hora ausente, ilegible o ya pasada también convierte la fila en borrador, con el motivo en el informe. Nada se publica en el momento de la importación.
 - **Programada solo cuando es seguro:** una fila se importa programada únicamente con una hora futura legible *y* un destino que coincida con una cuenta conectada; de lo contrario pasa a ser borrador o queda a la espera de tu decisión.
@@ -87,9 +87,18 @@ Later no ofrece exportación de publicaciones programadas, por lo que no existe 
   </Step>
 </Steps>
 
-## Metricool y Postiz
+## Postiz
 
-Todavía no disponibles: aún no hemos verificado sus formatos de exportación. Usa la plantilla CSV mientras tanto; A1 Lane no afirma ofrecer un importador que no haya probado.
+Postiz no ofrece exportación de archivos, así que la importación lee el JSON que devuelve su API pública. Guarda la respuesta de `GET /public/v1/posts` para las fechas que quieras como archivo `.json` y añádelo a una importación nueva. Para detectar los canales desactivados, pon tus publicaciones y la respuesta de `GET /public/v1/integrations` en un solo archivo: `{"integrations": [...], "posts": [...]}`.
+
+- **Cada publicación se convierte en borrador.** La API de Postiz no incluye fotos, videos ni texto alternativo. Adjúntalos antes de programar.
+- **Solo llega la primera publicación de un hilo.** Las respuestas del hilo y los primeros comentarios tampoco están en la API de Postiz.
+- **Las publicaciones cruzadas se agrupan por texto y hora.** Las que tienen las mismas palabras a la misma hora se unen en un borrador, y la vista previa lo indica.
+- **Solo se importan las fechas del archivo.** Las repeticiones posteriores de una publicación recurrente no se importan.
+
+## Metricool
+
+Todavía no disponible: aún no hemos verificado su formato de exportación. Usa la plantilla CSV mientras tanto; A1 Lane no afirma ofrecer un importador que no haya probado.
 
 ## Relacionado
 

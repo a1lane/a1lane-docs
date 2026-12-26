@@ -13,7 +13,7 @@ Imports run from the workspace's **Import posts** page. The file's type is recog
 
 ```mermaid
 flowchart TD
-  U["Upload CSV (up to 5 MB, 2,000 rows) or Buffer ZIP"] --> P["Preview and validate (timezone, @handle mapping, https media)"]
+  U["Upload CSV (up to 5 MB, 2,000 rows), Buffer ZIP or Postiz JSON"] --> P["Preview and validate (timezone, @handle mapping, https media)"]
   P --> R1["Scheduled (future time + mapped account)"]
   P --> R2["Draft (past or missing time)"]
   P --> R3["Parked (ambiguous DST)"]
@@ -38,7 +38,7 @@ For developers: `POST /api/v1/workspaces/{ws}/imports/preview` then `POST /api/v
 
 ## Import rules: how each file is read
 
-**Formats the Import posts page names:** a CSV file in the A1 Lane template, recognised from its header; and Buffer's published-posts export, which is history, not a queue: choose it by name; every row becomes a draft.
+**Formats the Import posts page names:** a CSV file in the A1 Lane template, recognised from its header; Buffer's published-posts export, which is history, not a queue: choose it by name; and a Postiz JSON export, recognised by itself. Every row of the last two becomes a draft.
 
 - **Times:** a time without a UTC offset is read in the timezone chosen for the import (by default your own timezone, from your account's display settings) and the report says which; with no timezone chosen, that row becomes a draft. A time that is missing, unreadable or already past also makes the row a draft, with the reason on the report. Nothing publishes at import time.
 - **Scheduled only when safe:** a row is imported scheduled only with a readable future time *and* a destination that matches a connected account; otherwise it is a draft or waits for you.
@@ -87,9 +87,18 @@ Later offers no export of scheduled posts, so there is no Later importer; use th
   </Step>
 </Steps>
 
-## Metricool and Postiz
+## Postiz
 
-Not available yet: we have not verified their export formats. Use the CSV template meanwhile; A1 Lane does not claim an importer it has not tested.
+Postiz has no file export, so the import reads the JSON its public API returns. Save the answer of `GET /public/v1/posts` for the dates you want as a `.json` file and add it to a new import. To have disabled channels spotted, put your posts and the answer of `GET /public/v1/integrations` in one file: `{"integrations": [...], "posts": [...]}`.
+
+- **Every post becomes a draft.** Postiz's API leaves out photos, videos and alt text. Attach them before you schedule.
+- **Only the first post of a thread arrives.** Thread replies and first comments are not in Postiz's API either.
+- **Cross-posts are matched by text and time.** Posts with the same words at the same time become one draft, and the preview says so.
+- **Only the dates in the file are imported.** Later repeats of a recurring post are not.
+
+## Metricool
+
+Not available yet: we have not verified its export format. Use the CSV template meanwhile; A1 Lane does not claim an importer it has not tested.
 
 ## Related
 
