@@ -37,6 +37,24 @@ El flujo de trabajo práctico que necesitan la mayoría de las integraciones:
 
 Los errores se devuelven como JSON con la forma `{error, detail}`. Una solicitud rechazada por un límite del plan responde **402**, con `detail.code = plan_limit`. Las llamadas mutables aceptan una `idempotency_key`: reenviar una clave devuelve el resultado original y no vuelve a ejecutar nada.
 
+## Publicar en X
+
+X admite una publicación de hasta 280 caracteres. El límite es el mismo para todas las cuentas de X, incluidas las de X Premium. Si una publicación incumple una regla, el aviso `x_not_allowed` dice por qué:
+
+| Motivo | Qué significa |
+|---|---|
+| `x_over_limit` | El texto para X supera los 280 caracteres. |
+| `x_no_links` | El texto para X contiene un enlace. Un dominio suelto como `example.com` también cuenta. |
+| `x_no_threads` | La publicación tiene partes de hilo para X. |
+| `x_no_first_comment` | La publicación tiene un primer comentario y X es su única cuenta. |
+| `x_no_timed_replies` | La publicación tiene respuestas programadas y X es su única cuenta. |
+| `x_no_articles` | La publicación pide un artículo de X. |
+
+- **El borrador se conserva.** La respuesta incluye el aviso para que puedas corregir el texto de X.
+- **Publicar o programar se rechaza** con **422** hasta que corrijas la parte de X.
+- **¿Publicas en X y en otras cuentas a la vez?** Da al destino de X su propio `caption` sin el enlace, y `parts: []` si la publicación es un hilo en las demás. Un primer comentario o unas respuestas programadas para toda la publicación van a las otras cuentas y no se envían a X.
+- **Tarifas de X.** Para publicar en X, incluye `x_cost_acknowledged: true` en `options` del destino de X, con lo que aceptas la tarifa que cobra X.
+
 ## Especificación pública acotada
 
 [`api-reference/openapi.json`](https://github.com/a1lane/a1lane-docs/blob/main/api-reference/openapi.json) es una descripción OpenAPI 3.1 de la API de A1 Lane: las rutas bajo `/api/v1`, además de las entradas `/mcp`, `/oauth` y `/.well-known`. Solo enumera las rutas documentadas en la página activa de la [referencia de la API](https://a1lane.ai/docs/api), cada una con su resumen, autenticación bearer y las respuestas de error compartidas.

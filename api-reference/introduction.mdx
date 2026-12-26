@@ -37,6 +37,24 @@ The worked flow most integrations need:
 
 Errors come back as JSON in the shape `{error, detail}`. A request refused by a plan limit answers **402**, with `detail.code = plan_limit`. Mutating calls accept an `idempotency_key`: replaying a key returns the original result and executes nothing again.
 
+## Posting to X
+
+X takes one post of up to 280 characters. The limit is the same for every X account, X Premium included. If a post breaks a rule, the `x_not_allowed` warning says why:
+
+| Reason | What it means |
+|---|---|
+| `x_over_limit` | The text for X is over 280 characters. |
+| `x_no_links` | The text for X holds a link. A bare domain such as `example.com` counts. |
+| `x_no_threads` | The post has thread parts for X. |
+| `x_no_first_comment` | The post has a first comment and X is its only account. |
+| `x_no_timed_replies` | The post has timed replies and X is its only account. |
+| `x_no_articles` | The post asks for an X Article. |
+
+- **A draft is kept.** The answer carries the warning, so you can fix the text for X.
+- **Publishing or scheduling is refused** with **422** until the X part is fixed.
+- **Posting to X and other accounts together?** Give the X destination its own `caption` without the link, and `parts: []` when the post is a thread elsewhere. A first comment or timed replies set for the whole post go to the other accounts and are left off X.
+- **X fees.** Publishing to X needs `x_cost_acknowledged: true` in the X destination's `options`, which says you accept the fee X charges for it.
+
 ## Scoped public spec
 
 [`api-reference/openapi.json`](https://github.com/a1lane/a1lane-docs/blob/main/api-reference/openapi.json) is an OpenAPI 3.1 description of the A1 Lane API: the routes under `/api/v1`, plus the `/mcp`, `/oauth` and `/.well-known` entries. It lists only the routes documented on the live [API reference](https://a1lane.ai/docs/api) page, each with its summary, bearer authentication and the shared error responses.
