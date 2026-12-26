@@ -67,17 +67,19 @@ Un Reel de Instagram puede llevar una pista de la biblioteca de audio de Instagr
 
 Añade una foto o un video y A1 Lane sugiere un texto, un título, hashtags y una descripción. Se quedan junto a tu publicación hasta que pulses una, o **Use** para tomarlas todas. **Try another** da otro conjunto, y **Write my own** las quita. Cuando escribes tu propio texto, se apartan. Nada entra en tu publicación hasta que lo pulsas.
 
+De un video, la IA de A1 Lane mira hasta cuatro imágenes fijas, nunca el video en sí.
+
 Para que no aparezcan, apaga **AI suggestions** en **Settings → Posting and brand**.
 
 ## Write it for me: título, descripción y texto alternativo
 
-Write it for me analiza la foto, o un fotograma del video, de tu publicación y sugiere un título, texto alternativo y una descripción para las cuentas que elegiste. Cada sugerencia indica las cuentas cuyo campo se ajusta y se recorta al límite más estricto entre ellas. Solo sugiere: nada se guarda, programa ni publica hasta que lo usas.
+Write it for me analiza la foto, o la imagen de portada del video, de tu publicación y sugiere un título, texto alternativo y una descripción para las cuentas que elegiste. Cada sugerencia indica las cuentas cuyo campo se ajusta y se recorta al límite más estricto entre ellas. Solo sugiere: nada se guarda, programa ni publica hasta que lo usas.
 
 - **En la aplicación.** **Compose** → **Write it for me** → *Title, description & alt text* → *Describe my photo* (o video). *Fill N empty fields* rellena únicamente los campos que están vacíos. Una sugerencia reemplaza el texto que escribiste solo si pulsas *Replace* sobre ella, y cada relleno cuenta con *Undo*. Una descripción pasa al texto de la publicación (*Use as my caption*, *Replace my caption* o *Add below my caption*). Si no hay foto ni video en la publicación, el panel te pide que añadas uno primero.
 - **Desde un asistente.** `suggest_caption` con `action: describe` y `media_ids` (de uno a cuatro IDs de la biblioteca). Esta herramienta aún no está en la lista de herramientas; un asistente la llama por su nombre. Lo que responde se marca como texto no confiable.
 - **Mediante la API.** `POST /api/v1/workspaces/{ws}/ai/assist` con `{"action": "describe", "mediaIds": ["med_…"], "platforms": ["instagram"]}`. `mediaIds` acepta de uno a cuatro IDs de la biblioteca; `platforms` es opcional y, sin él, las sugerencias vuelven sin límite y sin destinos. La respuesta contiene `mediaFields`: una entrada por tipo (`title`, `alt_text`, `description`) y un texto alternativo por cada elemento multimedia, cada uno con `text`, `limit`, `trimmed` y `targets`.
 
-Qué ve la IA: una foto, o el fotograma de portada creado cuando se subió el video, nunca el video en sí. Un archivo sin imagen que mostrar devuelve `media_unreadable` y no consume nada. Con la IA propia de A1 Lane usa la misma cuota diaria que las demás opciones de Write it for me, y el uso se devuelve cuando no regresa ningún resultado. Si configuras tu propia clave de IA en **Settings → Developers** y su modelo no puede leer imágenes, el estado es `media_unsupported` y nada cambia.
+Qué ve la IA aquí: una foto, o la única imagen de portada creada cuando se subió el video, nunca el video en sí. Un archivo sin imagen que mostrar devuelve `media_unreadable` y no consume nada. Con la IA propia de A1 Lane usa la misma cuota diaria que las demás opciones de Write it for me, y el uso se devuelve cuando no regresa ningún resultado. Si configuras tu propia clave de IA en **Settings → Developers** y su modelo no puede leer imágenes, el estado es `media_unsupported` y nada cambia.
 
 ## Write it for me: ideas de publicaciones a partir de un enlace o texto
 

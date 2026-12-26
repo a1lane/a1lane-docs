@@ -67,17 +67,19 @@ An Instagram Reel can carry a track from Instagram's audio library: search for a
 
 Add a photo or video and A1 Lane suggests words, a title, hashtags and a description for it. They sit beside your post until you press one, or **Use** to take them all. **Try another** gives a different set, and **Write my own** puts them away. Once you write your own words, they step aside. Nothing is on your post until you press it.
 
+For a video, A1 Lane's AI looks at up to four still pictures taken from it, never the video itself.
+
 To stop them, turn off **AI suggestions** in **Settings → Posting and brand**.
 
 ## Write it for me: title, description and alt text
 
-**Write it for me** looks at the photo, or one frame of the video, on your post and suggests a title, alt text and a description for the accounts you chose. Each suggestion names the accounts whose field it fits and is cut to the tightest limit among them. It only suggests: nothing is saved, scheduled or posted until you use it.
+**Write it for me** looks at the photo, or the cover picture of the video, on your post and suggests a title, alt text and a description for the accounts you chose. Each suggestion names the accounts whose field it fits and is cut to the tightest limit among them. It only suggests: nothing is saved, scheduled or posted until you use it.
 
 - **In the app.** Compose → **Write it for me** → *Title, description & alt text* → *Describe my photo* (or video). *Fill N empty fields* fills only fields that are empty. A suggestion replaces text you typed only if you press Replace on it, and each fill has an Undo. A description goes into the caption (*Use as my caption*, *Replace my caption* or *Add below my caption*). With no photo or video on the post, the panel asks you to add one first.
 - **From an assistant.** `suggest_caption` with `action: describe` and `media_ids` (one to four library ids). This tool is not in the listed tools yet; an assistant calls it by name. What it answers is marked as untrusted text.
 - **Through the API.** `POST /api/v1/workspaces/{ws}/ai/assist` with `{"action": "describe", "mediaIds": ["med_…"], "platforms": ["instagram"]}`. `mediaIds` takes one to four library ids; `platforms` is optional, and without it the suggestions come back with no limit and no targets. The answer carries `mediaFields`: one entry per kind (`title`, `alt_text`, `description`) and one alt text per media item, each with `text`, `limit`, `trimmed` and `targets`.
 
-What the AI sees: a photo, or the poster frame made when a video was uploaded, never the video itself. A file with no picture to show comes back as `media_unreadable` and uses nothing. On A1 Lane's own AI it uses the same daily allowance as the other **Write it for me** choices, and the use is given back when nothing comes back. If you set your own AI key in **Settings → Developers** and its model cannot read pictures, the state is `media_unsupported` and nothing changes.
+What the AI sees here: a photo, or the one cover picture made when a video was uploaded, never the video itself. A file with no picture to show comes back as `media_unreadable` and uses nothing. On A1 Lane's own AI it uses the same daily allowance as the other **Write it for me** choices, and the use is given back when nothing comes back. If you set your own AI key in **Settings → Developers** and its model cannot read pictures, the state is `media_unsupported` and nothing changes.
 
 ## Write it for me: post ideas from a link or text
 
