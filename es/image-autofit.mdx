@@ -5,12 +5,12 @@ description: "Redimensiona y recorta una sola imagen subida dentro de Compose en
 keywords: "autoajuste de imágenes, redimensionar imagen, relación de aspecto redes sociales, recortar imágenes, multimedia compose, a1 lane"
 ---
 
-El autoajuste de imágenes redimensiona y recorta una sola imagen subida dentro de **Compose** para ajustarla a la relación de aspecto, los límites de píxeles y el tamaño máximo de subida de cada plataforma seleccionada, sin exportar archivos separados a mano. El autoajuste de imágenes está incluido en **todos los planes (incluido Free)**.
+El autoajuste de imágenes crea dentro de **Compose** una copia de tu foto que se adapta a la forma, los límites de píxeles y el tamaño máximo de subida de cada cuenta, sin exportar archivos separados a mano. Está incluido en **todos los planes (incluido Free)**.
 
 ```mermaid
 flowchart LR
-    Upload["Subir una imagen fuente en Compose"] --> Select["Seleccionar cuentas de destino"]
-    Select --> Fit["Ejecutar Autoajuste de imágenes"]
+    Upload["Añade una foto en Compose"] --> Select["Marca las cuentas"]
+    Select --> Fit["A1 Lane crea las copias necesarias"]
     Fit --> Aspect["Ajustar relación de aspecto por plataforma"]
     Fit --> Dims["Escalar dentro de los límites de píxeles"]
     Fit --> Size["Mantener dentro del límite de peso"]
@@ -22,14 +22,14 @@ flowchart LR
 ## Cómo usar el autoajuste de imágenes
 
 <Steps>
-  <Step title="Sube tu imagen fuente">
-    Adjunta una imagen fuente en **Compose** y selecciona las cuentas conectadas en las que quieres publicar.
+  <Step title="Añade tu foto">
+    Añade una foto en **Compose** y marca las cuentas en las que quieres publicar.
   </Step>
-  <Step title="Ejecuta el autoajuste de imágenes">
-    Activa el autoajuste de imágenes dentro de **Compose**. A1 Lane genera versiones ajustadas para cada plataforma seleccionada cuyas reglas requieran cambios, manteniendo intacta tu imagen original subida.
+  <Step title="Comprueba el ajuste">
+    Si una cuenta no admite la foto tal como está, A1 Lane crea una copia que encaja. Pulsa **Crop** para ver cada una y cambiarla: **Fit with background** conserva la foto completa, **Crop to fill** llena el marco y **Choose what stays in view** te deja elegir la parte importante.
   </Step>
-  <Step title="Revisa la vista previa y programa">
-    Comprueba la vista previa ajustada antes de programar o publicar.
+  <Step title="Programa">
+    Tu foto original no cambia. Programa o publica como siempre.
   </Step>
 </Steps>
 
@@ -37,7 +37,7 @@ flowchart LR
 
 | Comprobación | Qué adapta el autoajuste de imágenes |
 | --- | --- |
-| Relación de aspecto | Recorta según la relación ancho-alto aceptada por cada plataforma seleccionada |
+| Relación de aspecto | Adapta la foto a la relación ancho-alto que acepta cada cuenta, con fondo o con recorte |
 | Dimensiones | Escala las imágenes demasiado grandes dentro de los límites máximos de píxeles de cada plataforma |
 | Tamaño de archivo | Mantiene cada archivo ajustado dentro del límite máximo de subida de la plataforma |
 
@@ -45,7 +45,7 @@ flowchart LR
 
 - Tu imagen original subida permanece intacta; A1 Lane genera versiones ajustadas solo para las plataformas que las necesitan.
 - El autoajuste de imágenes se aplica a **imágenes fijas**. Para reglas de duración, códecs y resolución de video, consulta [Límites de publicación por plataforma](/es/rate-limits) y [Redactor](/es/composer).
-- Cuando una foto sin procesar falla una comprobación previa de tamaño o relación de aspecto en Compose, ejecutar el autoajuste de imágenes lo resuelve sin salir de A1 Lane.
+- Para elegir una sola vez para todas las publicaciones nuevas, abre **Settings → Posting and brand** y pon **A photo that doesn't fit** en **Keep whole**, **Fill** o **Ask**.
 
 ## Preguntas frecuentes
 

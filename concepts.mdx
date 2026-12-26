@@ -5,7 +5,7 @@ description: "The core terms A1 Lane uses across the web app, AI assistants, CLI
 keywords: "a1 lane concepts, delivery receipt, read-back verification, workspace, destination, unconfirmed, handoff pack, idempotency key"
 ---
 
-A1 Lane uses the same concepts and labels everywhere: in the web app, in notifications and webhooks, in AI assistant tool answers, in the CLI, and in the REST API.
+A1 Lane uses the same concepts everywhere: in the web app, in notifications and webhooks, in AI assistant tool answers, in the CLI, and in the REST API.
 
 ## Account and workspace
 
@@ -23,19 +23,19 @@ Full rules and role permissions (Owner, Admin, Member, Approver): [How workspace
 
 - **Delivery receipt:** an append-only checkpoint log recorded for every destination of a post. It shows what you asked for beside what the platform returned, including platform post ID, link, observed visibility, stage checkpoints and any degradation flags.
 - **Read-back verification (`Verified live`):** after sending a post, A1 Lane queries the platform's own API to confirm the post exists and record its actual visibility. Only read-back confirmation marks a destination **Verified live**.
-- **Delivered (limited):** the platform accepted the post, but A1 Lane cannot read it back to verify it live (for example, Telegram's Bot API has no read-back, and LinkedIn read-back requires a restricted permission A1 Lane does not request). The receipt always states the exact reason.
+- **Delivered (limited):** the platform accepted the post, but A1 Lane cannot read it back to verify it live (for example, a Slack message in an account that doesn't allow the check). Telegram and LinkedIn receipts say **Delivered**, because those platforms never offer A1 Lane the check. The receipt always states the exact reason.
 - **Unconfirmed:** the platform's answer to the publish request never arrived, so the post may already be live. A1 Lane never retries an Unconfirmed destination automatically; it runs read-back probes on a backoff schedule instead.
 
 Full definitions and technical states: [What your delivery status means](/delivery), [How to prove a social post actually published](/prove-it-published), and [Why a post can say it published when it didn't](/unconfirmed).
 
 ## Posting schedule, queue and handoff pack
 
-- **Posting schedule and queue:** each connected account can have a local-time schedule (IANA timezone plus weekday time slots). Adding a post to the queue assigns the next free slot; manual times always win, and unready posts slip to the next free slot without shifting other posts. See [Scheduling posts and using the calendar](/queues).
+- **Posting schedule and queue:** each connected account can have a local-time schedule (IANA timezone plus weekday time slots). Choosing **Next free time** assigns the next free slot; manual times always win, and unready posts slip to the next free slot without shifting other posts. See [Scheduling posts and using the calendar](/queues).
 - **Handoff pack (`Needs finishing in [platform]`):** on inbox routes where a person must finish publishing inside the platform's app, A1 Lane sends the media and gives you a phone-sized handoff pack with the exact caption and settings to apply. The post does not count as published until read-back confirms you finished it.
 
 ## Approval workflow and review links
 
-- **Approval workflow:** workspaces can require sign-off before posts go out (`draft → pending approval → approved → scheduled`). Editing an approved post resets it to pending approval. Approvers review and approve in A1 Lane; AI assistants can request approval but cannot approve posts.
+- **Approval workflow:** workspaces can require sign-off before posts go out (`draft → pending approval → approved → scheduled`). Editing an approved post resets it to pending approval. Turn it on in **Settings → Posting and brand** with **Someone approves each post first**. Approvers review and approve in A1 Lane; AI assistants can request approval but cannot approve posts.
 - **Client review links:** no-login review links share a post and its receipt with clients or stakeholders, included on every plan. See [Plans and billing](/billing).
 
 ## Idempotency key, workspace tokens and scopes

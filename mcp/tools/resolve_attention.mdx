@@ -16,10 +16,11 @@ Annotations: destructive, openWorld.
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `post_id` | string | required | Post id (post_…) from save_draft, list_posts or a receipt. |
-| `action` | string | required | See the tool description. For an uncertain delivery whose automatic checks are spent, "mark_resolved" records that the user saw it live (routes with no read-back only) and "report_not_live" that they checked and it is not there. Neither re-sends; both need destination_id and acknowledge=true. |
+| `action` | string | required | See the tool description. reply_confirm (the user saw it there), reply_send (send now or again; an unconfirmed one only after the user checked it is not there) and reply_dismiss act on one timed reply (reply_id). For an uncertain delivery whose automatic checks are spent, "mark_resolved" records that the user saw it live (routes with no read-back only) and "report_not_live" that they checked and it is not there. Neither re-sends; both need destination_id and acknowledge=true. |
 | `destination_id` | string | optional | Destination id (dst_…) from get_receipt or list_posts view attention: one account's copy of the post. |
 | `at` | string | optional | New time, ISO-8601. |
-| `acknowledge` | boolean | optional | Set true only after the user accepts the stated risk; required by acknowledge_force_retry, confirm_deleted, mark_resolved and report_not_live. |
+| `acknowledge` | boolean | optional | Set true only after the user accepts the stated risk; required by acknowledge_force_retry, confirm_deleted, mark_resolved, report_not_live, reply_confirm and reply_send. |
+| `reply_id` | string | optional | Timed reply id (trp_…) from get_receipt timedReplies or list_posts view attention. |
 | `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
 
 ## What it returns
@@ -32,4 +33,4 @@ The reference does not list this tool's result fields. Its errors table says, fo
 {"post_id": "post_…", "action": "probe"}
 ```
 
-Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.16. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

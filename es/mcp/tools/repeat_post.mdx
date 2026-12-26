@@ -25,6 +25,7 @@ Annotations: destructive, openWorld.
 | `mode` | string | opcional | queue reserva cada repetición en la siguiente franja libre de queue_account_id; now publica en la hora de cada repetición. Por defecto: queue cuando la publicación estaba en cola, y now en caso contrario. |
 | `queue_account_id` | string | opcional | ID de cuenta (acc_…) en cuyo horario de publicación se reserva cada repetición, para mode queue. |
 | `acknowledge` | boolean | opcional | Debe ser true: el usuario ha confirmado el intervalo y la fecha de la primera repetición. |
+| `refresh` | object | opcional | Opcional: la IA incluida reescribe el texto de cada repetición. Cada reescritura espera la aprobación del usuario antes de publicarse (review siempre es approve; auto se rechaza). Necesita que la IA esté disponible en el espacio de trabajo. |
 | `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (8-200 caracteres de A-Z a-z 0-9 . _ : -). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
 
 ## Qué devuelve
@@ -40,4 +41,4 @@ Otras herramientas de la referencia aceptan el ID de serie que crea: "la serie (
 {"action": "create"}
 ```
 
-Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.16. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.

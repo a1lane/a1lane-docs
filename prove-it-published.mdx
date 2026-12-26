@@ -36,7 +36,7 @@ sequenceDiagram
     A1->>Platform: Read post back by ID
     Platform-->>A1: Post exists + observed visibility + content
     A1-->>Caller: Delivery receipt marked Verified live (with check time)
-    Note over A1,Platform: Without read-back (Telegram, LinkedIn), receipt says Delivered (limited) and names what it has instead.
+    Note over A1,Platform: Without read-back (Telegram, LinkedIn), receipt says Delivered and names what it has instead.
 ```
 
 ## Schedule a post and prove it landed
@@ -45,10 +45,10 @@ One task, told three ways. Every column ends at the same state: the destination 
 
 | Step | Web app | Assistant | API |
 | --- | --- | --- | --- |
-| 1. Connect an account | Connections page → pick a platform marked "Available now" and follow its steps. | "Which accounts are connected?" → `list_accounts` | `POST /api/v1/workspaces/{ws}/accounts` |
-| 2. Draft the post | Compose → caption, pick the destination → Save draft. | "Draft a post: A weekend outside." → `save_draft` | `POST /api/v1/workspaces/{ws}/posts` with `mode: draft` |
-| 3. Schedule it | On the draft → Schedule → Sat 09:00. | "Schedule it for Saturday 9am." → `publish_post` | `PUT /api/v1/workspaces/{ws}/posts/{id}` with `scheduled_at` |
-| 4. Prove it landed | Post page → the receipt for each destination. | "Did it go out?" → `get_receipt` with `view: verification` | `GET /api/v1/workspaces/{ws}/posts/{id}` → each destination's status |
+| 1. Connect an account | Connections page → press the platform and follow its steps. | "Which accounts are connected?" → `list_accounts` | `POST /api/v1/workspaces/{ws}/accounts` |
+| 2. Draft the post | Compose → words, pick the account → **Save draft**. | "Draft a post: A weekend outside." → `save_draft` | `POST /api/v1/workspaces/{ws}/posts` with `mode: draft` |
+| 3. Schedule it | On the draft → **Pick a time** → Sat 09:00 → **Schedule**. | "Schedule it for Saturday 9am." → `publish_post` | `PUT /api/v1/workspaces/{ws}/posts/{id}` with `scheduled_at` |
+| 4. Prove it landed | Post page → **Receipt**. | "Did it go out?" → `get_receipt` with `view: verification` | `GET /api/v1/workspaces/{ws}/posts/{id}` → each destination's status |
 
 ### All three end here
 
@@ -78,14 +78,14 @@ Sometimes the publish request goes out and the answer never comes back. The post
 | Instagram | Yes | **Checks the live post:** We read the post back and record what it shows. Each post's publish status is read back. |
 | Facebook Pages | Yes | **Checks the live post:** We read the post back and record what it shows. Each post is read back before it is called published. |
 | X | Yes | **Checks the live post:** We read the post back and record what it shows. |
-| LinkedIn | Yes, limited | **Delivered (limited):** LinkedIn posts are delivered. LinkedIn accepts the post and returns its ID; the receipt records that response and doesn't claim the live post was checked. |
+| LinkedIn | Yes, limited | **Delivered:** LinkedIn posts are delivered. LinkedIn accepts the post and returns its ID; the receipt records that response and doesn't claim the live post was checked. |
 | Pinterest | Yes | **Checks the live post:** We read the post back and record what it shows. Read back by Pin id. |
 | Threads | Yes | **Checks the live post:** We read the post back and record what it shows. Read back by media id and permalink. |
 | Bluesky | Yes | **Checks the live post:** We read the post back and record what it shows. Read back from the account's own PDS. |
 | Mastodon | Yes | **Checks the live post:** We read the post back and record what it shows. Read back by status id. |
 | Discord | Yes | **Checks the live post:** We read the post back and record what it shows. Verified by reading the message back through the same webhook (Get Webhook Message). |
-| Telegram | Yes | **Delivered (limited):** Telegram has no read-back. The receipt records Telegram's own send response, and says so. |
-| TikTok | In the lineup | TikTok is part of the same lineup, scheduled from the same place, with the same delivery receipt on every post. |
+| Telegram | Yes | **Delivered:** Telegram has no read-back. The receipt records Telegram's own send response, and says so. |
+| TikTok | Yes | **Delivered (limited):** TikTok reports the post's publish status, and the receipt records it. TikTok gives us no way to read the post back. |
 
 ## Related
 

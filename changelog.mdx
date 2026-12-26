@@ -1,11 +1,19 @@
 ---
 title: "API changelog and deprecation policy"
 sidebarTitle: "API changelog"
-description: "Version history for the A1 Lane REST API and MCP tool contract (v1 to v1.15), plus the 12-month deprecation and 90-day sunset notice policy."
-keywords: "api changelog, mcp tool contract, deprecation policy, sunset header, v1.15, a1 lane api"
+description: "Version history for the A1 Lane REST API and MCP tool contract (v1 to v1.16), plus the 12-month deprecation and 90-day sunset notice policy."
+keywords: "api changelog, mcp tool contract, deprecation policy, sunset header, v1.16, a1 lane api"
 ---
 
-Current tool contract: `v1.15` on `/mcp/v1`; REST on `/api/v1`. Every MCP call event carries `toolsVersion`.
+Current tool contract: `v1.16` on `/mcp/v1`; REST on `/api/v1`. Every MCP call event carries `toolsVersion`.
+
+## v1.16 · 2026-12-13
+
+Timed replies and AI caption refresh reach the assistant surface. The endpoint stays /mcp/v1: still 19 tools, nothing is removed or renamed, and every new field is optional.
+
+- save_draft and submit_batch take timed_replies, for the whole post or for one account: up to three replies per account under the post itself, each sent a set number of minutes after the post is verified live there, or at a set time. They are not available on X.
+- reply_to_comment without a comment_id and with delay_minutes or at schedules a reply under a live post; remove_post with action cancel takes reply_id to cancel one; resolve_attention gains reply_confirm, reply_send and reply_dismiss for a timed reply that needs attention (unconfirmed, failed or missed).
+- repeat_post takes refresh (mode ai) to draft a fresh caption for each repeat. A refreshed caption always waits for a person to approve it; no field turns on unattended publishing. get_platform_schema reports timedReplies for a single platform.
 
 ## v1.15 · 2026-11-25
 
@@ -150,10 +158,10 @@ First directory-grade surface (leg 3).
 - Within a version, changes are additive only: new routes, new tools, new optional fields. Nothing is renamed, removed or made stricter in place.
 - A breaking change ships as a new version (`/api/v2`, `/mcp/v2`) running alongside the old one.
 - An old version keeps working for at least **12 months** after its successor ships, and removal is announced at least **90 days** ahead: on this page, with `Deprecation` and `Sunset` headers on the affected responses, and by email to the owners of workspaces whose tokens used the affected routes in the previous 30 days.
-- The MCP tool list, annotations and schemas are frozen at `v1.15`: no change ships while a directory listing is under review.
+- The MCP tool list, annotations and schemas are frozen at `v1.16`: no change ships while a directory listing is under review.
 
 ## Related
 
 - REST API overview and scoped OpenAPI spec: [API introduction](/api-reference/introduction)
 - Signed webhook events and rotation windows: [Webhooks and account health](/webhooks)
-- Current MCP tool surface (contract `v1.15`): [MCP server overview](/mcp/overview)
+- Current MCP tool surface (contract `v1.16`): [MCP server overview](/mcp/overview)
