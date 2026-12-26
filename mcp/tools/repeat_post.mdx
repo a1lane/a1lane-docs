@@ -25,6 +25,7 @@ Annotations: destructive, openWorld.
 | `mode` | string | optional | queue books each repeat into queue_account_id's next free slot; now posts at each occurrence time. Default: queue when the post was queued, else now. |
 | `queue_account_id` | string | optional | Account id (acc_…) whose posting-slot schedule each repeat books into, for mode queue. |
 | `acknowledge` | boolean | optional | Must be true: the user has confirmed the spacing and the first repeat date. |
+| `refresh` | object | optional | Optional: have the included AI rewrite the caption of each repeat. Every rewrite waits for the user's approval before it posts (review is always approve; auto is refused). Needs AI available in the workspace. |
 | `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
 
 ## What it returns
@@ -40,4 +41,4 @@ Other tools in the reference take the series id it creates: "the series (rcy_…
 {"action": "create"}
 ```
 
-Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.16. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

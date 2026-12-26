@@ -45,10 +45,10 @@ Una tarea, contada de tres maneras. Cada columna termina en el mismo estado: el 
 
 | Paso | Aplicación web | Asistente | API |
 | --- | --- | --- | --- |
-| 1. Conecta una cuenta | Página **Connections** → elige una plataforma marcada como "Available now" y sigue sus pasos. | "¿Qué cuentas están conectadas?" → `list_accounts` | `POST /api/v1/workspaces/{ws}/accounts` |
-| 2. Redacta la publicación | **Compose** → texto, elige el destino → Save draft. | "Redacta una publicación: Un fin de semana al aire libre." → `save_draft` | `POST /api/v1/workspaces/{ws}/posts` con `mode: draft` |
-| 3. Prográmala | En el borrador → Schedule → Sáb 09:00. | "Prográmala para el sábado a las 9am." → `publish_post` | `PUT /api/v1/workspaces/{ws}/posts/{id}` con `scheduled_at` |
-| 4. Prueba que llegó | Página de la publicación → el recibo de cada destino. | "¿Se publicó?" → `get_receipt` con `view: verification` | `GET /api/v1/workspaces/{ws}/posts/{id}` → el estado de cada destino |
+| 1. Conecta una cuenta | Página **Connections** → pulsa la plataforma y sigue sus pasos. | "¿Qué cuentas están conectadas?" → `list_accounts` | `POST /api/v1/workspaces/{ws}/accounts` |
+| 2. Redacta la publicación | **Compose** → texto, elige la cuenta → **Save draft**. | "Redacta una publicación: Un fin de semana al aire libre." → `save_draft` | `POST /api/v1/workspaces/{ws}/posts` con `mode: draft` |
+| 3. Prográmala | En el borrador → **Pick a time** → Sáb 09:00 → **Schedule**. | "Prográmala para el sábado a las 9am." → `publish_post` | `PUT /api/v1/workspaces/{ws}/posts/{id}` con `scheduled_at` |
+| 4. Prueba que llegó | Página de la publicación → **Receipt**. | "¿Se publicó?" → `get_receipt` con `view: verification` | `GET /api/v1/workspaces/{ws}/posts/{id}` → el estado de cada destino |
 
 ### Las tres terminan aquí
 

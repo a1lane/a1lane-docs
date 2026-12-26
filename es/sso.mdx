@@ -11,19 +11,19 @@ Los espacios de trabajo en los planes **Pro** y **Agency** pueden permitir que s
 
 <Steps>
   <Step title="Reclama tu dominio de correo">
-    En el espacio de trabajo, abre **Settings → Single sign-on**, escribe tu dominio (por ejemplo `example.com`) y añade el registro TXT que muestra en `_a1lane-challenge.example.com`. Pulsa **Verify** cuando el registro se haya propagado. Cada dominio pertenece a un solo espacio de trabajo en este despliegue.
+    En el espacio de trabajo, abre **Settings → People → Company sign-in**, escribe tu dominio (por ejemplo `example.com`) y añade el registro TXT que muestra en `_a1lane-challenge.example.com`. Pulsa **Check** cuando el registro se haya propagado. Cada dominio pertenece a un solo espacio de trabajo en este despliegue.
   </Step>
   <Step title="Añade tu proveedor de identidad">
     Configura OIDC (issuer URL, client ID, client secret) o SAML (metadata URL, o Entity ID + SSO URL + certificado de firma). Se permite un proveedor OIDC y un proveedor SAML por espacio de trabajo.
   </Step>
   <Step title="Ejecuta el inicio de sesión de prueba">
-    Prueba con tu propia cuenta. El inicio de sesión único no se puede activar hasta que tu inicio de sesión de prueba tenga éxito y al menos un dominio esté verificado, para que un error tipográfico nunca bloquee a nadie.
+    Pulsa **Test sign-in** e inicia sesión con tu propia cuenta. El inicio de sesión único no se puede activar hasta que tu inicio de sesión de prueba tenga éxito y al menos un dominio esté verificado, para que un error tipográfico nunca bloquee a nadie.
   </Step>
   <Step title="Actívalo">
-    Empieza como *Optional*: las personas de tu dominio ven "Continue with your company's sign-in" y las contraseñas siguen funcionando.
+    Pulsa **Turn on**. Empieza como *Optional*: las personas de tu dominio ven "Continue with your company's sign-in" y las contraseñas siguen funcionando.
   </Step>
   <Step title="Exígelo (solo propietarios, opcional)">
-    En modo *Required*, los miembros y administradores en tus dominios verificados inician sesión a través de tu proveedor de identidad. Los propietarios del espacio de trabajo siempre conservan su acceso por contraseña y autenticación en dos pasos; consulta [Si tu proveedor de identidad no está disponible](/es/sso/idp-down).
+    Pulsa **Make it required**. Los miembros y administradores en tus dominios verificados inician sesión a través de tu proveedor de identidad. Los propietarios del espacio de trabajo siempre conservan su acceso por contraseña y autenticación en dos pasos; consulta [Si tu proveedor de identidad no está disponible](/es/sso/idp-down).
   </Step>
 </Steps>
 
@@ -36,7 +36,7 @@ Los espacios de trabajo en los planes **Pro** y **Agency** pueden permitir que s
 | **SAML ACS URL (Single sign-on URL / Reply URL)** | `https://a1lane.ai/sso/saml/{workspace_id}/acs` |
 | **Formato SAML Name ID** | `urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress` (`EmailAddress`) |
 
-Los valores exactos de tu espacio de trabajo (con su identificador rellenado y el XML de metadatos SP para descargar) están en **Settings → Single sign-on** dentro del espacio de trabajo.
+Los valores exactos de tu espacio de trabajo (con su identificador rellenado y el XML de metadatos SP para descargar) están en **Settings → People → Company sign-in** dentro del espacio de trabajo.
 
 ## Guías por proveedor
 
@@ -48,7 +48,7 @@ Los valores exactos de tu espacio de trabajo (con su identificador rellenado y e
 
 ## Qué ocurre en el primer inicio de sesión
 
-La primera vez que alguien de un dominio verificado inicia sesión a través de tu proveedor de identidad, se une al espacio de trabajo como **Member** (puede redactar borradores, programar y publicar; no puede gestionar facturación, miembros ni SSO). SSO nunca convierte a nadie en Admin ni Owner; cambia roles en **Members**. Cualquier persona cuyo correo no pertenezca a un dominio verificado es rechazada y no se crea nada.
+La primera vez que alguien de un dominio verificado inicia sesión a través de tu proveedor de identidad, se une al espacio de trabajo como **Member** (puede redactar borradores, programar y publicar; no puede gestionar facturación, miembros ni SSO). SSO nunca convierte a nadie en Admin ni Owner; cambia roles en **Settings → People**. Cualquier persona cuyo correo no pertenezca a un dominio verificado es rechazada y no se crea nada.
 
 ## Autenticación en dos pasos (2FA)
 
@@ -56,8 +56,8 @@ Si el espacio de trabajo exige autenticación en dos pasos, un inicio de sesión
 
 ## Qué no hace SSO (todavía)
 
-- **Sin SCIM.** Cuando tu proveedor de identidad deja de dar acceso a una persona, ya no podrá iniciar sesión por SSO, pero su membresía aquí permanece hasta que un administrador del espacio de trabajo la elimine en **Members**. Elimina también aquí a quienes salgan de la organización.
-- **Sin cierre de sesión único (single logout).** Cerrar sesión en tu proveedor de identidad no termina las sesiones abiertas aquí. Ciérralas por dispositivo en **Account → Security** o elimina al miembro.
+- **Sin SCIM.** Cuando tu proveedor de identidad deja de dar acceso a una persona, ya no podrá iniciar sesión por SSO, pero su membresía aquí permanece hasta que un administrador del espacio de trabajo la elimine en **Settings → People**. Elimina también aquí a quienes salgan de la organización.
+- **Sin cierre de sesión único (single logout).** Cerrar sesión en tu proveedor de identidad no termina las sesiones abiertas aquí. Ciérralas por dispositivo en **Settings → You** o elimina al miembro.
 
 ## Relacionado
 

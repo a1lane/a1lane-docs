@@ -5,7 +5,7 @@ description: "The core terms A1 Lane uses across the web app, AI assistants, CLI
 keywords: "a1 lane concepts, delivery receipt, read-back verification, workspace, destination, unconfirmed, handoff pack, idempotency key"
 ---
 
-A1 Lane uses the same concepts and labels everywhere: in the web app, in notifications and webhooks, in AI assistant tool answers, in the CLI, and in the REST API.
+A1 Lane uses the same concepts everywhere: in the web app, in notifications and webhooks, in AI assistant tool answers, in the CLI, and in the REST API.
 
 ## Account and workspace
 
@@ -30,12 +30,12 @@ Full definitions and technical states: [What your delivery status means](/delive
 
 ## Posting schedule, queue and handoff pack
 
-- **Posting schedule and queue:** each connected account can have a local-time schedule (IANA timezone plus weekday time slots). Adding a post to the queue assigns the next free slot; manual times always win, and unready posts slip to the next free slot without shifting other posts. See [Scheduling posts and using the calendar](/queues).
+- **Posting schedule and queue:** each connected account can have a local-time schedule (IANA timezone plus weekday time slots). Choosing **Next free time** assigns the next free slot; manual times always win, and unready posts slip to the next free slot without shifting other posts. See [Scheduling posts and using the calendar](/queues).
 - **Handoff pack (`Needs finishing in [platform]`):** on inbox routes where a person must finish publishing inside the platform's app, A1 Lane sends the media and gives you a phone-sized handoff pack with the exact caption and settings to apply. The post does not count as published until read-back confirms you finished it.
 
 ## Approval workflow and review links
 
-- **Approval workflow:** workspaces can require sign-off before posts go out (`draft → pending approval → approved → scheduled`). Editing an approved post resets it to pending approval. Approvers review and approve in A1 Lane; AI assistants can request approval but cannot approve posts.
+- **Approval workflow:** workspaces can require sign-off before posts go out (`draft → pending approval → approved → scheduled`). Editing an approved post resets it to pending approval. Turn it on in **Settings → Posting and brand** with **Someone approves each post first**. Approvers review and approve in A1 Lane; AI assistants can request approval but cannot approve posts.
 - **Client review links:** no-login review links share a post and its receipt with clients or stakeholders, included on every plan. See [Plans and billing](/billing).
 
 ## Idempotency key, workspace tokens and scopes

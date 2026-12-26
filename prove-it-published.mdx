@@ -45,10 +45,10 @@ One task, told three ways. Every column ends at the same state: the destination 
 
 | Step | Web app | Assistant | API |
 | --- | --- | --- | --- |
-| 1. Connect an account | Connections page → pick a platform marked "Available now" and follow its steps. | "Which accounts are connected?" → `list_accounts` | `POST /api/v1/workspaces/{ws}/accounts` |
-| 2. Draft the post | Compose → caption, pick the destination → Save draft. | "Draft a post: A weekend outside." → `save_draft` | `POST /api/v1/workspaces/{ws}/posts` with `mode: draft` |
-| 3. Schedule it | On the draft → Schedule → Sat 09:00. | "Schedule it for Saturday 9am." → `publish_post` | `PUT /api/v1/workspaces/{ws}/posts/{id}` with `scheduled_at` |
-| 4. Prove it landed | Post page → the receipt for each destination. | "Did it go out?" → `get_receipt` with `view: verification` | `GET /api/v1/workspaces/{ws}/posts/{id}` → each destination's status |
+| 1. Connect an account | Connections page → press the platform and follow its steps. | "Which accounts are connected?" → `list_accounts` | `POST /api/v1/workspaces/{ws}/accounts` |
+| 2. Draft the post | Compose → words, pick the account → **Save draft**. | "Draft a post: A weekend outside." → `save_draft` | `POST /api/v1/workspaces/{ws}/posts` with `mode: draft` |
+| 3. Schedule it | On the draft → **Pick a time** → Sat 09:00 → **Schedule**. | "Schedule it for Saturday 9am." → `publish_post` | `PUT /api/v1/workspaces/{ws}/posts/{id}` with `scheduled_at` |
+| 4. Prove it landed | Post page → **Receipt**. | "Did it go out?" → `get_receipt` with `view: verification` | `GET /api/v1/workspaces/{ws}/posts/{id}` → each destination's status |
 
 ### All three end here
 

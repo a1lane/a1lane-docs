@@ -12,7 +12,7 @@ flowchart LR
     Base["Texto y archivos multimedia"] --> Addons
 
     subgraph Addons["Complementos opcionales"]
-        AI["AI assist (foto/video o enlace/texto)"]
+        AI["Write it for me (foto/video o enlace/texto)"]
         TF["Hilos y Primer comentario"]
         UL["Etiquetas UTM y enlaces Bitly/Dub"]
         PM["Miniatura de YouTube / Audio de Reel de IG"]
@@ -25,21 +25,27 @@ flowchart LR
 
 ## Primer comentario
 
-Define un primer comentario por publicación o por cuenta. Se publica una vez que la publicación ya está en esa plataforma, como un paso propio. Si falla, el recibo queda marcado y la publicación nunca vuelve a enviarse.
+Define un primer comentario para toda la publicación en **More**, o para una sola cuenta abriendo esa cuenta. Se publica una vez que la publicación ya está en esa plataforma, como un paso propio. Si falla, el recibo queda marcado y la publicación nunca vuelve a enviarse.
 
 En YouTube, A1 Lane publica el comentario y tú lo fijas en YouTube (la API de YouTube no puede fijar comentarios). En YouTube e Instagram, si una cuenta se conectó antes de que A1 Lane pidiera acceso a comentarios, el comentario se omite con una nota para reconectar y la publicación nunca se marca como fallida. Los primeros comentarios en Facebook Pages necesitan un permiso que todavía no se ha concedido a A1 Lane; TikTok y Pinterest no admiten primer comentario.
 
-Funciona en: X, LinkedIn, Threads, Bluesky, Mastodon, Telegram, YouTube e Instagram.
+Funciona en: LinkedIn, Threads, Bluesky, Mastodon, Telegram, YouTube e Instagram.
 
 ## Hilos
 
-Cada parte se publica como respuesta a la anterior, con una entrada en el recibo por cada parte. Si una parte falla, el recibo queda marcado y se omiten las partes restantes; la primera publicación y las partes anteriores permanecen publicadas. En otras plataformas, Compose te avisa antes de enviar.
+Abre la cuenta y pulsa **Make it a thread**. En Threads, un texto largo se divide en partes por ti. Cada parte se publica como respuesta a la anterior, con una entrada en el recibo por cada parte. Si una parte falla, el recibo queda marcado y se omiten las partes restantes; la primera publicación y las partes anteriores permanecen publicadas. En otras plataformas, Compose te avisa antes de enviar.
 
-Funciona en: X, Threads, Bluesky y Mastodon.
+Funciona en: Threads, Bluesky y Mastodon.
+
+## Publicaciones en X
+
+X admite una publicación de hasta 280 caracteres. Los enlaces, los hilos, los primeros comentarios y las respuestas programadas no están disponibles en X: Compose te avisa antes de enviar y deja X fuera, y tus otras cuentas pueden llevarlos. Una dirección web sin https, como example.com, cuenta como enlace.
+
+A1 Lane paga a X por cada publicación, y cuenta para tu límite de gasto de X. Pulsa **OK, post to X** antes de programar. Consulta [Cómo conectar X](/es/setup/x).
 
 ## Campos UTM
 
-Source, medium, campaign, term y content se añaden a cada enlace del texto de la publicación, las partes del hilo y el primer comentario al enviar la publicación. Los valores predeterminados del espacio de trabajo tienen menor prioridad que los valores propios de la publicación y de cada cuenta.
+Activa **Track link clicks** en **More**. Source, medium, campaign, term y content se añaden a cada enlace del texto de la publicación, las partes del hilo y el primer comentario al enviar la publicación (las publicaciones de X no llevan enlaces). Los valores predeterminados del espacio de trabajo tienen menor prioridad que los valores propios de la publicación y de cada cuenta; defínelos en **Settings → Posting and brand → Tag links**.
 
 ## Acortamiento de enlaces
 
@@ -47,31 +53,31 @@ Utiliza tu propia clave de Bitly o Dub, almacenada cifrada. Sin una clave, los e
 
 ## Repetir una publicación
 
-Una publicación puede repetirse con una cadencia: cada N días, terminando tras un número de publicaciones, en una fecha o nunca. Cada repetición es una publicación nueva con su propio recibo, colocada en la cola de la cuenta o a la hora de la cadencia. Cada repetición pasa por la comprobación de duplicados como cualquier publicación. Para las reglas de repetición por plataforma y los argumentos MCP, consulta [`repeat_post`](/es/mcp/tools/repeat_post).
+Activa **Repeat** en **When**. Una publicación puede repetirse con una cadencia: cada N días, terminando tras un número de publicaciones, en una fecha o nunca. Cada repetición es una publicación nueva con su propio recibo, colocada en la siguiente hora libre de la cuenta o a la misma hora del día. Cada repetición pasa por la comprobación de duplicados como cualquier publicación. Para detener una, abre **Repeats** en la página **Schedule**. Para las reglas de repetición por plataforma y los argumentos MCP, consulta [`repeat_post`](/es/mcp/tools/repeat_post).
 
 ## Miniaturas personalizadas de YouTube
 
-En **Compose**, un video de YouTube incluye un control de miniatura: elige una imagen de tu biblioteca o sube una (JPG o PNG, 16:9) y A1 Lane la establece como miniatura personalizada del video cuando se publica. YouTube permite miniaturas personalizadas únicamente en canales verificados. Si YouTube rechaza la miniatura, el video permanece publicado y el recibo de entrega indica el rechazo.
+En **Compose**, abre la cuenta de YouTube y elige una miniatura en **Thumbnail**: escoge una imagen de tu biblioteca o sube una (JPG o PNG, 16:9) y A1 Lane la establece como miniatura personalizada del video cuando se publica. YouTube permite miniaturas personalizadas únicamente en canales verificados. Si YouTube rechaza la miniatura, el video permanece publicado y el recibo de entrega indica el rechazo.
 
 ## Audio para Reels de Instagram
 
 Un Reel de Instagram puede llevar una pista de la biblioteca de audio de Instagram: busca una pista o elige entre los audios en tendencia, previsualízala con tu video y ajusta por separado los niveles de música y video (de 1 a 100; el audio empieza en 0:00). Necesita una cuenta de Instagram conectada mediante Facebook Login. Si la pista ya no está disponible en el momento de publicar, esa entrega falla con `audio_unavailable` y el Reel nunca se publica sin ella; cuando se adjunta, el recibo lo confirma. Desde un asistente, busca pistas con [`search_instagram_audio`](/es/mcp/tools/search_instagram_audio).
 
-## AI assist: título, descripción y texto alternativo
+## Write it for me: título, descripción y texto alternativo
 
-AI assist analiza la foto, o un fotograma del video, de tu publicación y sugiere un título, texto alternativo y una descripción para las cuentas que elegiste. Cada sugerencia indica las cuentas cuyo campo se ajusta y se recorta al límite más estricto entre ellas. Solo sugiere: nada se guarda, programa ni publica hasta que lo usas.
+Write it for me analiza la foto, o un fotograma del video, de tu publicación y sugiere un título, texto alternativo y una descripción para las cuentas que elegiste. Cada sugerencia indica las cuentas cuyo campo se ajusta y se recorta al límite más estricto entre ellas. Solo sugiere: nada se guarda, programa ni publica hasta que lo usas.
 
-- **En la aplicación.** **Compose** → AI assist → *Title, description & alt text* → *Describe my photo* (o video). *Fill N empty fields* rellena únicamente los campos que están vacíos. Una sugerencia reemplaza el texto que escribiste solo si pulsas *Replace* sobre ella, y cada relleno cuenta con *Undo*. Una descripción pasa al texto de la publicación (*Use as my caption*, *Replace my caption* o *Add below my caption*). Si no hay foto ni video en la publicación, el panel te pide que añadas uno primero.
+- **En la aplicación.** **Compose** → **Write it for me** → *Title, description & alt text* → *Describe my photo* (o video). *Fill N empty fields* rellena únicamente los campos que están vacíos. Una sugerencia reemplaza el texto que escribiste solo si pulsas *Replace* sobre ella, y cada relleno cuenta con *Undo*. Una descripción pasa al texto de la publicación (*Use as my caption*, *Replace my caption* o *Add below my caption*). Si no hay foto ni video en la publicación, el panel te pide que añadas uno primero.
 - **Desde un asistente.** `suggest_caption` con `action: describe` y `media_ids` (de uno a cuatro IDs de la biblioteca). Esta herramienta aún no está en la lista de herramientas; un asistente la llama por su nombre. Lo que responde se marca como texto no confiable.
 - **Mediante la API.** `POST /api/v1/workspaces/{ws}/ai/assist` con `{"action": "describe", "mediaIds": ["med_…"], "platforms": ["instagram"]}`. `mediaIds` acepta de uno a cuatro IDs de la biblioteca; `platforms` es opcional y, sin él, las sugerencias vuelven sin límite y sin destinos. La respuesta contiene `mediaFields`: una entrada por tipo (`title`, `alt_text`, `description`) y un texto alternativo por cada elemento multimedia, cada uno con `text`, `limit`, `trimmed` y `targets`.
 
-Qué ve la IA: una foto, o el fotograma de portada creado cuando se subió el video, nunca el video en sí. Un archivo sin imagen que mostrar devuelve `media_unreadable` y no consume nada. Con la IA propia de A1 Lane usa la misma cuota diaria que las demás opciones de AI assist, y el uso se devuelve cuando no regresa ningún resultado. Si configuras tu propia clave de IA en Settings y su modelo no puede leer imágenes, el estado es `media_unsupported` y nada cambia.
+Qué ve la IA: una foto, o el fotograma de portada creado cuando se subió el video, nunca el video en sí. Un archivo sin imagen que mostrar devuelve `media_unreadable` y no consume nada. Con la IA propia de A1 Lane usa la misma cuota diaria que las demás opciones de Write it for me, y el uso se devuelve cuando no regresa ningún resultado. Si configuras tu propia clave de IA en **Settings → Developers** y su modelo no puede leer imágenes, el estado es `media_unsupported` y nada cambia.
 
-## AI assist: ideas de publicaciones a partir de un enlace o texto
+## Write it for me: ideas de publicaciones a partir de un enlace o texto
 
-Pega un enlace público o al menos 200 caracteres de texto y AI assist sugiere de tres a cinco ideas de publicación, cada una con un enfoque distinto, ajustadas al límite más estricto entre las cuentas que elegiste. Con un enlace, la dirección de la página se conserva en la última línea de cada idea. Tú eliges qué ideas conservar y se guardan como nuevos borradores. Nada se programa ni se publica. Las etiquetas UTM y el acortamiento de enlaces se aplican al enviar la publicación, como con cualquier enlace en un texto.
+Pega un enlace público o al menos 200 caracteres de texto y Write it for me sugiere de tres a cinco ideas de publicación, cada una con un enfoque distinto, ajustadas al límite más estricto entre las cuentas que elegiste. Con un enlace, la dirección de la página se conserva en la última línea de cada idea. Tú eliges qué ideas conservar y se guardan como nuevos borradores. Nada se programa ni se publica. Las etiquetas UTM y el acortamiento de enlaces se aplican al enviar la publicación, como con cualquier enlace en un texto.
 
-- **En la aplicación.** **Compose** → AI assist → *From a link or text*, pega el contenido en el cuadro, elige cuántas publicaciones (3, 4 o 5) y luego *Draft posts from this*. Todas las ideas comienzan marcadas; *Save N as new drafts* guarda las marcadas en las cuentas elegidas en Compose en ese momento (si no hay ninguna elegida: borradores todavía sin cuenta).
+- **En la aplicación.** **Compose** → **Write it for me** → *From a link or text*, pega el contenido en el cuadro, elige cuántas publicaciones (3, 4 o 5) y luego *Draft posts from this*. Todas las ideas comienzan marcadas; *Save N as new drafts* guarda las marcadas en las cuentas elegidas en Compose en ese momento (si no hay ninguna elegida: borradores todavía sin cuenta).
 - **Desde un asistente.** `suggest_caption` con `action: from_source` y `source_url` o `source_text`, además de los parámetros opcionales `platforms` y `count` (de 1 a 5; por defecto 3). Esta herramienta aún no está en la lista de herramientas; un asistente la llama por su nombre. Solo devuelve ideas. Para conservar algunas, el asistente te pregunta cuáles y luego pasa esos textos a `submit_batch`, que guarda borradores por defecto.
 - **Mediante la API.** `POST /api/v1/workspaces/{ws}/ai/assist` con `{"action": "from_source", "source_url": "https://…"}` o `"source_text"`, exactamente uno de los dos. La respuesta enumera `suggestions` (cada una con `text`, `angle`, `length`, `limit`) y un objeto `source`. Para guardar las ideas elegidas como borradores: `POST /api/v1/workspaces/{ws}/ai/assist/drafts` con `{"captions": ["…"], "destinations": ["…"]}` (de uno a cinco textos y las claves de cuenta del compositor). Cada elemento informa su propio resultado y ninguno queda programado.
 

@@ -19,6 +19,7 @@ Annotations: destructive, idempotent, openWorld.
 | `action` | string | required | cancel (stop a scheduled post), unpublish (delete a live post from platforms) or delete_record (delete A1 Lane's record only). |
 | `destination_id` | string | optional | action unpublish only: one account's copy (dst_…) from get_receipt or list_posts view attention; omit for every account. |
 | `acknowledge` | boolean | optional | action unpublish: true after the user confirmed the takedown. |
+| `reply_id` | string | optional | action cancel only: cancel this one timed reply (trp_…) instead of the post. |
 | `idempotency_key` | string | optional | Optional client-chosen key (8-200 chars of A-Z a-z 0-9 . _ : -). Replaying the same key returns the original result and executes nothing again; a key never forces past an uncertain outcome. |
 
 ## What it returns
@@ -31,4 +32,4 @@ Annotations: destructive, idempotent, openWorld.
 {"post_id": "post_…", "action": "cancel"}
 ```
 
-Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.15. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.
+Source: the generated [MCP reference on a1lane.ai](https://a1lane.ai/docs/mcp), tool contract v1.16. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

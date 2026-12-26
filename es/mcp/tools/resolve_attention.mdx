@@ -16,10 +16,11 @@ Annotations: destructive, openWorld.
 | Nombre | Tipo | Obligatorio | Descripción |
 | --- | --- | --- | --- |
 | `post_id` | string | obligatorio | ID de publicación (post_…) de save_draft, list_posts o un recibo. |
-| `action` | string | obligatorio | Consulta la descripción de la herramienta. Para una entrega incierta cuyas comprobaciones automáticas se agotaron, "mark_resolved" registra que el usuario la vio en vivo (solo en rutas sin lectura de vuelta) y "report_not_live" que comprobó que no está allí. Ninguno reenvía; ambos requieren destination_id y acknowledge=true. |
+| `action` | string | obligatorio | Consulta la descripción de la herramienta. reply_confirm (el usuario la vio allí), reply_send (enviar ahora o de nuevo; una sin confirmar solo después de que el usuario compruebe que no está allí) y reply_dismiss actúan sobre una respuesta programada (reply_id). Para una entrega incierta cuyas comprobaciones automáticas se agotaron, "mark_resolved" registra que el usuario la vio en vivo (solo en rutas sin lectura de vuelta) y "report_not_live" que comprobó que no está allí. Ninguno reenvía; ambos requieren destination_id y acknowledge=true. |
 | `destination_id` | string | opcional | ID de destino (dst_…) de get_receipt o list_posts view attention: la copia de la publicación correspondiente a una cuenta. |
 | `at` | string | opcional | Nueva hora, formato ISO-8601. |
-| `acknowledge` | boolean | opcional | Establécelo en true solo después de que el usuario acepte el riesgo indicado; obligatorio para acknowledge_force_retry, confirm_deleted, mark_resolved y report_not_live. |
+| `acknowledge` | boolean | opcional | Establécelo en true solo después de que el usuario acepte el riesgo indicado; obligatorio para acknowledge_force_retry, confirm_deleted, mark_resolved, report_not_live, reply_confirm y reply_send. |
+| `reply_id` | string | opcional | ID de respuesta programada (trp_…) de timedReplies en get_receipt o de list_posts con view attention. |
 | `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (8-200 caracteres de A-Z a-z 0-9 . _ : -). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
 
 ## Qué devuelve
@@ -32,4 +33,4 @@ La referencia no enumera los campos de resultado de esta herramienta. Su tabla d
 {"post_id": "post_…", "action": "probe"}
 ```
 
-Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.16. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.

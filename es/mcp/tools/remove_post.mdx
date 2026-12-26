@@ -19,6 +19,7 @@ Annotations: destructive, idempotent, openWorld.
 | `action` | string | obligatorio | cancel (detiene una publicación programada), unpublish (elimina una publicación en vivo de las plataformas) o delete_record (elimina solo el registro de A1 Lane). |
 | `destination_id` | string | opcional | Solo para action unpublish: la copia de una cuenta (dst_…) obtenida de get_receipt o list_posts view attention; omítelo para todas las cuentas. |
 | `acknowledge` | boolean | opcional | Para action unpublish: true después de que el usuario confirme la retirada. |
+| `reply_id` | string | opcional | Solo con action cancel: cancela esta respuesta programada (trp_…) en lugar de la publicación. |
 | `idempotency_key` | string | opcional | Clave opcional elegida por el cliente (8-200 caracteres de A-Z a-z 0-9 . _ : -). Reenviar la misma clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto. |
 
 ## Qué devuelve
@@ -31,4 +32,4 @@ Annotations: destructive, idempotent, openWorld.
 {"post_id": "post_…", "action": "cancel"}
 ```
 
-Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.15. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.
+Fuente: la [referencia de MCP generada en a1lane.ai](https://a1lane.ai/docs/mcp), contrato de herramientas v1.16. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.
