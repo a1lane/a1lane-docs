@@ -53,6 +53,8 @@ flowchart LR
 
 `get_receipt` returns the post id, its status, and its destinations: each with platform, status (published only after read-back), URL, stage and message, plus the receipt checkpoints.
 
+For clients that support **MCP Apps**, the read-only **MCP Apps receipts viewer** is enabled in production on `https://a1lane.ai/mcp/v1` (since 2026-12-27).
+
 ## Rules of the road
 
 - **Idempotency.** Every mutating tool accepts an optional `idempotency_key`. Replaying a key returns the original result and executes nothing again; a key never forces past an uncertain outcome.

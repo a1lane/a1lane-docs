@@ -28,7 +28,7 @@ A1 Lane busca la publicación varias veces, con intervalos cada vez más largos.
 - **Comprobaciones automáticas.** Donde la plataforma ofrece una forma de buscar, A1 Lane comprueba hasta 5 veces, con intervalos de 1 minuto, 5 minutos, 30 minutos, 1 hora y 6 horas.
 - **Encontrada.** El recibo registra la publicación y no se envía nada de nuevo.
 - **Definitivamente no está allí.** El recibo cambia a **Couldn't publish** y un reintento normal es seguro.
-- **Sigue sin poderse determinar.** El recibo permanece en **Unconfirmed**. Comprueba la plataforma antes de enviar de nuevo.
+- **Sigue sin poderse determinar.** El recibo permanece en **Unconfirmed**. Comprueba la plataforma antes de enviar de nuevo. Si confirmas **It's there**, A1 Lane conserva la publicación según tu palabra y ninguna comprobación posterior la convierte en Failed.
 
 ```mermaid
 flowchart TD
@@ -44,7 +44,7 @@ flowchart TD
 
 | Plataforma | Cuando se pierde la respuesta |
 | --- | --- |
-| [YouTube](/es/setup/youtube) | Si se pierde la respuesta al último fragmento, A1 Lane pregunta a la sesión de subida qué recibió y nunca inicia una segunda subida. |
+| [YouTube](/es/setup/youtube) | Si se pierde la respuesta al último fragmento, A1 Lane pregunta a la sesión de subida qué recibió y nunca inicia una segunda subida. Mientras YouTube sigue procesando, la publicación permanece en Unconfirmed; si YouTube la rechaza, falla o la elimina tras la subida, A1 Lane la marca como Failed ("YouTube rejected it. It is not live.") y solo un Retry manual vuelve a enviarla. |
 | [Instagram](/es/setup/instagram) | Si se pierde la respuesta al paso de publicación, A1 Lane comprueba el estado del contenedor. Si está terminado pero sigue sin publicarse tras una espera de estabilización, no salió nada y se permite un reintento normal. |
 | [Facebook Pages](/es/setup/facebook) | Si se pierde la respuesta a una publicación en el muro, el recibo dice Unconfirmed y A1 Lane busca en el muro de la Página el mismo mensaje en la misma ventana de tiempo. |
 | [X](/es/setup/x) | Si se pierde la respuesta al crear la publicación, el recibo dice Unconfirmed y A1 Lane recorre tus publicaciones recientes buscando el mismo texto en la misma ventana de tiempo. |
@@ -65,4 +65,4 @@ TikTok también se conecta hoy; las publicaciones en TikTok se entregan y sus re
 - Por qué "enviado" no es prueba: [Cómo probar que una publicación social realmente se publicó](/es/prove-it-published)
 - Los pasos de una publicación: [Cómo se publica una publicación, plataforma por plataforma](/es/how-publishing-works)
 
-*Escrito según A1 Lane el 2026-12-11.*
+*Escrito según A1 Lane el 2026-12-27.*

@@ -27,9 +27,9 @@ flowchart LR
 
 Set a first comment for the whole post under **More**, or for one account by opening that account. It posts once the post is published there, as its own step. If it fails, the receipt is flagged and the post is never sent again.
 
-On YouTube, A1 Lane posts the comment and you pin it on YouTube (YouTube's API can't pin comments). On YouTube and Instagram, an account connected before A1 Lane asked for comment access gets the comment skipped with a reconnect note, never a failed post. Facebook Pages first comments need a permission A1 Lane hasn't been granted yet; TikTok and Pinterest have none.
+On YouTube, A1 Lane posts the comment and you pin it on YouTube (YouTube's API can't pin comments). A YouTube account connected before A1 Lane asked for comment access gets the comment skipped with a reconnect note, never a failed post. Instagram connections can't post first comments: the post goes out and you add the comment in Instagram. Facebook Pages first comments need a permission A1 Lane hasn't been granted yet; TikTok and Pinterest have none.
 
-Works on: LinkedIn, Threads, Bluesky, Mastodon, Telegram, YouTube and Instagram.
+Works on: LinkedIn, Threads, Bluesky, Mastodon, Telegram and YouTube.
 
 ## Threads
 
@@ -53,11 +53,15 @@ Uses your own Bitly or Dub key, stored encrypted; add it in **Settings → Posti
 
 ## Repeating a post
 
-Turn on **Repeat** under **When**. A post can repeat on a cadence: every N days, ending after a number of posts, on a date, or never. Each repeat is a fresh post with its own receipt, placed at the account's next free time or at the same time of day. Each repeat is checked for duplicates like any post. To stop one, open **Repeats** on the **Schedule** page. For platform-specific repeat rules and MCP arguments, see [`repeat_post`](/mcp/tools/repeat_post).
+Turn on **Repeat** under **When**. A post can repeat on a cadence: every N days, ending after a number of posts, on a date, or never. Each repeat is a fresh post with its own receipt, placed at the account's next free time or at the same time of day. Each repeat is checked for duplicates like any post. Repeats are not available on X, LinkedIn, TikTok or Pinterest. Scheduled views show upcoming repeat dates; to stop a series, open **Repeats** on the **Schedule** page. To leave out upcoming repeat dates from an assistant or the API, pass `start_at` with `action: resume` in [`repeat_post`](/mcp/tools/repeat_post).
+
+## Posting while offline
+
+If you press **Post now** while your connection is offline, Compose shows an offline notice explaining that the post will go out when your connection returns, instead of staying on **Sending**.
 
 ## YouTube custom thumbnails
 
-In Compose, open the YouTube account and choose a **Thumbnail**: pick a picture from your Library or upload one (JPG or PNG, 16:9) and A1 Lane sets it as the video's custom thumbnail when the video is published. YouTube allows custom thumbnails only on verified channels. If YouTube refuses the thumbnail, the video stays published and the delivery receipt names the refusal.
+In Compose, open the YouTube account and choose a **Thumbnail**: pick a picture from your Library or upload one (JPG or PNG, 16:9) and A1 Lane sets it as the video's custom thumbnail when the video is published. YouTube allows custom thumbnails only on verified channels. If YouTube refuses the thumbnail, the video stays published and the delivery receipt names the refusal. The video cover editor lists only accounts that accept a chosen cover frame (`YouTube picks its own cover` unless you upload a custom thumbnail on a verified channel).
 
 ## Instagram Reel audio
 

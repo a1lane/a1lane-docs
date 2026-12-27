@@ -1,0 +1,84 @@
+---
+title: "Slack alerts for problems and approvals"
+sidebarTitle: "Slack alerts"
+description: "Send workspace problems and approval requests to one Slack channel on paid plans. Messages update in place once solved, with at most 10 new messages per hour."
+keywords: "slack alerts, notifications, failed post alert, approval alert, settings alerts, paid plans, a1 lane"
+---
+
+<Note>
+**Paid plans only.**
+
+Slack alerts are included on **Solo**, **Team**, **Pro** and **Agency**. They are not available on the Free plan or during the free trial.
+</Note>
+
+Slack alerts send a workspace's problems and approvals to one Slack channel you pick. Each message updates once the problem is solved, and your email alert settings stay as you set them.
+
+```mermaid
+flowchart LR
+    Event["Problem or approval in A1 Lane"] --> Group["Group updates into one message"]
+    Group --> Cap["Max 10 new messages per hour"]
+    Cap --> Slack["One Slack channel per workspace"]
+    Slack --> Solved["Updated in place once solved"]
+```
+
+## How to set up Slack alerts
+
+A workspace **Owner** or **Admin** can connect Slack alerts.
+
+<Steps>
+  <Step title="Open Alerts settings">
+    In A1 Lane, open **Settings → Alerts** and press **Connect Slack**.
+  </Step>
+  <Step title="Pick one Slack channel">
+    Choose one Slack channel for the workspace and press **Send alerts here**.
+  </Step>
+  <Step title="Choose what to hear">
+    **Problems** and **Approvals** are on by default. Turn on **Team** or **Results** if you want them.
+  </Step>
+</Steps>
+
+## What you can send
+
+| Setting | What it covers | Default |
+| --- | --- | --- |
+| **Problems** | A post failed or an account needs reconnecting. | On |
+| **Approvals** | A post waits for approval. | On |
+| **Team** | Someone joined the workspace, or a client answered. | Off |
+| **Results** | Posts that went out. | Off |
+
+## What each message includes
+
+- The post's name
+- The platform and account names
+- A link that requires signing in to A1 Lane
+
+A1 Lane never sends a whole caption in a Slack alert. Updates are grouped into one message and edited once solved, with at most **10 new messages per hour**.
+
+## Separate from posting to Slack
+
+Slack alerts do **not** use one of your connected accounts. They are separate from connecting a Slack channel to schedule and publish posts. To publish posts to Slack, see [How to connect Slack](/setup/slack).
+
+## Frequently asked questions
+
+### Do Slack alerts replace email?
+
+No. A1 Lane keeps sending email as you set it in **Settings → Alerts**. Slack is an extra place to hear.
+
+### Will Slack alerts flood the channel?
+
+No. A1 Lane groups what happens into one message, updates it when the state changes, and sends at most 10 new messages per hour.
+
+### Who can set up Slack alerts?
+
+A workspace Owner or Admin on a paid plan (Solo, Team, Pro or Agency).
+
+### Do Slack alerts count against my connected accounts?
+
+No. Alerts use no connected account slot and are separate from posting to Slack.
+
+## Related
+
+- [Attention and notifications](/attention)
+- [How to connect Slack (for publishing)](/setup/slack)
+- [Plans and billing](/billing)
+- [Workspaces and roles](/workspaces)

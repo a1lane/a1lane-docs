@@ -28,7 +28,7 @@ A1 Lane looks for the post, a few times, with longer gaps each time. If it finds
 - **Automatic checks.** Where the platform offers a way to look, A1 Lane checks up to 5 times, at gaps of 1 minute, 5 minutes, 30 minutes, 1 hour and 6 hours.
 - **Found.** The receipt records the post, and nothing is sent again.
 - **Definitely not there.** The receipt changes to **Couldn't publish**, and a normal retry is safe.
-- **Still can't tell.** The receipt stays **Unconfirmed**. Check the platform before sending again.
+- **Still can't tell.** The receipt stays **Unconfirmed**. Check the platform before sending again. If you confirm **It's there**, A1 Lane keeps the post on your word and no later check turns it into Failed.
 
 ```mermaid
 flowchart TD
@@ -44,7 +44,7 @@ flowchart TD
 
 | Platform | When the answer is lost |
 | --- | --- |
-| [YouTube](/setup/youtube) | If the answer to the last chunk is lost, A1 Lane asks the upload session what it received and never starts a second upload. |
+| [YouTube](/setup/youtube) | If the answer to the last chunk is lost, A1 Lane asks the upload session what it received and never starts a second upload. While YouTube is still processing, the post stays Unconfirmed; if YouTube rejects, fails or deletes it after upload, A1 Lane marks it Failed ("YouTube rejected it. It is not live.") and only a manual Retry sends again. |
 | [Instagram](/setup/instagram) | If the answer to the publish step is lost, A1 Lane checks the container's status. If it is finished but still not published after a settling delay, nothing went out and a normal retry is allowed. |
 | [Facebook Pages](/setup/facebook) | If the answer to a feed post is lost, the receipt says Unconfirmed and A1 Lane looks through the Page's feed for the same message in the same time window. |
 | [X](/setup/x) | If the answer to the post create is lost, the receipt says Unconfirmed and A1 Lane scans your recent posts for the same text in the same time window. |
@@ -65,4 +65,4 @@ TikTok connects today too; posts to TikTok are delivered, and their receipts say
 - Why "sent" is not proof: [How to prove a social post actually published](/prove-it-published)
 - The steps of a publish: [How a post gets published, platform by platform](/how-publishing-works)
 
-*Written against A1 Lane on 2026-12-11.*
+*Written against A1 Lane on 2026-12-27.*

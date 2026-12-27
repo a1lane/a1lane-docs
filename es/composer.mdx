@@ -27,9 +27,9 @@ flowchart LR
 
 Define un primer comentario para toda la publicación en **More**, o para una sola cuenta abriendo esa cuenta. Se publica una vez que la publicación ya está en esa plataforma, como un paso propio. Si falla, el recibo queda marcado y la publicación nunca vuelve a enviarse.
 
-En YouTube, A1 Lane publica el comentario y tú lo fijas en YouTube (la API de YouTube no puede fijar comentarios). En YouTube e Instagram, si una cuenta se conectó antes de que A1 Lane pidiera acceso a comentarios, el comentario se omite con una nota para reconectar y la publicación nunca se marca como fallida. Los primeros comentarios en Facebook Pages necesitan un permiso que todavía no se ha concedido a A1 Lane; TikTok y Pinterest no admiten primer comentario.
+En YouTube, A1 Lane publica el comentario y tú lo fijas en YouTube (la API de YouTube no puede fijar comentarios). En YouTube, si una cuenta se conectó antes de que A1 Lane pidiera acceso a comentarios, el comentario se omite con una nota para reconectar y la publicación nunca se marca como fallida. Las conexiones de Instagram no pueden publicar primeros comentarios: la publicación sale y tú añades el comentario en Instagram. Los primeros comentarios en Facebook Pages necesitan un permiso que todavía no se ha concedido a A1 Lane; TikTok y Pinterest no admiten primer comentario.
 
-Funciona en: LinkedIn, Threads, Bluesky, Mastodon, Telegram, YouTube e Instagram.
+Funciona en: LinkedIn, Threads, Bluesky, Mastodon, Telegram y YouTube.
 
 ## Hilos
 
@@ -53,11 +53,15 @@ Utiliza tu propia clave de Bitly o Dub, almacenada cifrada. Sin una clave, los e
 
 ## Repetir una publicación
 
-Activa **Repeat** en **When**. Una publicación puede repetirse con una cadencia: cada N días, terminando tras un número de publicaciones, en una fecha o nunca. Cada repetición es una publicación nueva con su propio recibo, colocada en la siguiente hora libre de la cuenta o a la misma hora del día. Cada repetición pasa por la comprobación de duplicados como cualquier publicación. Para detener una, abre **Repeats** en la página **Schedule**. Para las reglas de repetición por plataforma y los argumentos MCP, consulta [`repeat_post`](/es/mcp/tools/repeat_post).
+Activa **Repeat** en **When**. Una publicación puede repetirse con una cadencia: cada N días, terminando tras un número de publicaciones, en una fecha o nunca. Cada repetición es una publicación nueva con su propio recibo, colocada en la siguiente hora libre de la cuenta o a la misma hora del día. Cada repetición pasa por la comprobación de duplicados como cualquier publicación. Las repeticiones no están disponibles en X, LinkedIn, TikTok ni Pinterest. Las vistas programadas muestran las próximas fechas de repetición; para detener una serie, abre **Repeats** en la página **Schedule**. Para omitir próximas fechas de repetición desde un asistente o la API, pasa `start_at` con `action: resume` en [`repeat_post`](/es/mcp/tools/repeat_post).
+
+## Publicar sin conexión
+
+Si pulsas **Post now** mientras no tienes conexión, Compose muestra un aviso sin conexión que indica que la publicación saldrá cuando vuelva tu conexión, en lugar de quedarse en **Sending**.
 
 ## Miniaturas personalizadas de YouTube
 
-En **Compose**, abre la cuenta de YouTube y elige una miniatura en **Thumbnail**: escoge una imagen de tu biblioteca o sube una (JPG o PNG, 16:9) y A1 Lane la establece como miniatura personalizada del video cuando se publica. YouTube permite miniaturas personalizadas únicamente en canales verificados. Si YouTube rechaza la miniatura, el video permanece publicado y el recibo de entrega indica el rechazo.
+En **Compose**, abre la cuenta de YouTube y elige una miniatura en **Thumbnail**: escoge una imagen de tu biblioteca o sube una (JPG o PNG, 16:9) y A1 Lane la establece como miniatura personalizada del video cuando se publica. YouTube permite miniaturas personalizadas únicamente en canales verificados. Si YouTube rechaza la miniatura, el video permanece publicado y el recibo de entrega indica el rechazo. El editor de portada de video muestra solo las cuentas que aceptan un fotograma de portada elegido (`YouTube picks its own cover` salvo que subas una miniatura personalizada en un canal verificado).
 
 ## Audio para Reels de Instagram
 

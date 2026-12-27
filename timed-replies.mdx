@@ -1,11 +1,11 @@
 ---
 title: "Timed replies"
 sidebarTitle: "Timed replies"
-description: "Schedule up to three delayed follow-up replies under your own published post via the A1 Lane REST API or MCP tools. Timed replies are not available on X."
+description: "Schedule up to three delayed follow-up replies under your own published post via the A1 Lane REST API or MCP tools. Not available on X or on ordinary Instagram connections."
 keywords: "timed replies, follow-up replies, delayed comments, mcp replies, rest api replies, a1 lane"
 ---
 
-Timed replies let you queue up to **three** follow-up replies under your own post, each sent at a delay you choose after the parent post goes live. Timed replies are available through the **REST API** and **MCP** on every plan (Free included), and are **not available on X**.
+Timed replies let you queue up to **three** follow-up replies under your own post, each sent at a delay you choose after the parent post goes live. Timed replies are available through the **REST API** and **MCP** on every plan (Free included). They are **not available on X**, and A1 Lane does **not** send timed replies on an ordinary Instagram connection (add the comment yourself in Instagram).
 
 ```mermaid
 sequenceDiagram
@@ -42,7 +42,7 @@ sequenceDiagram
 | --- | --- |
 | Limit per post | Up to 3 timed replies under your own post |
 | Interfaces | Available through the REST API and MCP (`save_draft`, `publish_post`, `submit_batch`, `reply_to_comment`) |
-| Platform restriction | **Not available on X** |
+| Platform restriction | **Not available on X** and **not sent on an ordinary Instagram connection** (add the comment yourself in Instagram) |
 | Plan availability | Included on every plan, Free included, alongside the API and MCP server |
 
 ## Timed replies vs first comment
@@ -52,9 +52,9 @@ sequenceDiagram
 
 ## Frequently asked questions
 
-### Do timed replies work on X?
+### Do timed replies work on X or Instagram?
 
-No. Timed replies are not available on X.
+No on X: timed replies are not available on X. On an ordinary Instagram connection, A1 Lane does not send timed replies either (it does not ask for comment access); add the comment yourself in Instagram.
 
 ### How many timed replies can I attach to one post?
 

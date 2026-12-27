@@ -33,7 +33,7 @@ A1 Lane comprueba el estado del video después de que YouTube termina de procesa
 
 ### Si falta la confirmación
 
-A1 Lane comprueba la subida existente y nunca inicia una segunda.
+A1 Lane comprueba la subida existente y nunca inicia una segunda. YouTube puede aceptar una subida y rechazarla más tarde durante el procesamiento. Mientras YouTube sigue procesando, la publicación permanece en **Unconfirmed**; si YouTube rechaza, falla o elimina el video, A1 Lane la marca como **Failed** ("YouTube rejected it. It is not live.") y nunca la envía otra vez por su cuenta. Solo un reintento manual (**Retry**) vuelve a enviarla.
 
 ### Ejemplo paso a paso
 
