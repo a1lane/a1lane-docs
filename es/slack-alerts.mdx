@@ -1,0 +1,84 @@
+---
+title: "Alertas de Slack para problemas y aprobaciones"
+sidebarTitle: "Alertas de Slack"
+description: "Envía los problemas y solicitudes de aprobación del espacio de trabajo a un canal de Slack en planes de pago. El mensaje se actualiza al resolverse, con un máximo de 10 mensajes nuevos por hora."
+keywords: "alertas de slack, notificaciones, alerta publicación fallida, alerta aprobación, settings alerts, planes de pago, a1 lane"
+---
+
+<Note>
+**Solo en planes de pago.**
+
+Las alertas de Slack están incluidas en **Solo**, **Team**, **Pro** y **Agency**. No están disponibles en el plan Free ni durante la prueba gratuita.
+</Note>
+
+Las alertas de Slack envían los problemas y las aprobaciones de un espacio de trabajo a un único canal de Slack que elijas. Cada mensaje se actualiza cuando el problema se resuelve y tu configuración de alertas por correo permanece tal como la dejaste.
+
+```mermaid
+flowchart LR
+    Event["Problema o aprobación en A1 Lane"] --> Group["Agrupa cambios en un mensaje"]
+    Group --> Cap["Máximo 10 mensajes nuevos por hora"]
+    Cap --> Slack["Un canal de Slack por espacio de trabajo"]
+    Slack --> Solved["Se actualiza en el mismo mensaje al resolverse"]
+```
+
+## Cómo configurar las alertas de Slack
+
+Un **Owner** o **Admin** del espacio de trabajo puede conectar las alertas de Slack.
+
+<Steps>
+  <Step title="Abre la configuración de Alerts">
+    En A1 Lane, abre **Settings → Alerts** y pulsa **Connect Slack**.
+  </Step>
+  <Step title="Elige un canal de Slack">
+    Escoge un solo canal de Slack para el espacio de trabajo y pulsa **Send alerts here**.
+  </Step>
+  <Step title="Elige qué recibir">
+    **Problems** y **Approvals** están activados por defecto. Activa **Team** o **Results** si también los necesitas.
+  </Step>
+</Steps>
+
+## Qué puedes enviar
+
+| Ajuste | Qué incluye | Valor inicial |
+| --- | --- | --- |
+| **Problems** | Una publicación falló o una cuenta necesita reconectarse. | Activado |
+| **Approvals** | Una publicación espera aprobación. | Activado |
+| **Team** | Alguien se unió al espacio de trabajo o un cliente respondió. | Desactivado |
+| **Results** | Publicaciones que salieron. | Desactivado |
+
+## Qué incluye cada mensaje
+
+- El nombre de la publicación
+- Los nombres de la plataforma y de la cuenta
+- Un enlace que requiere iniciar sesión en A1 Lane
+
+A1 Lane nunca envía un texto de publicación completo en una alerta de Slack. Los cambios se agrupan en un solo mensaje que se edita al resolverse, con un máximo de **10 mensajes nuevos por hora**.
+
+## Independientes de publicar en Slack
+
+Las alertas de Slack **no** consumen una de tus cuentas conectadas. Son independientes de conectar un canal de Slack para programar y publicar contenido. Para publicar en Slack, consulta [Cómo conectar Slack](/es/setup/slack).
+
+## Preguntas frecuentes
+
+### ¿Las alertas de Slack sustituyen al correo?
+
+No. A1 Lane sigue enviando correos tal como los configuraste en **Settings → Alerts**. Slack es un lugar adicional para enterarte.
+
+### ¿Las alertas de Slack inundarán el canal?
+
+No. A1 Lane agrupa lo que ocurre en un mensaje, lo actualiza cuando cambia el estado y envía como máximo 10 mensajes nuevos por hora.
+
+### ¿Quién puede configurar las alertas de Slack?
+
+Un Owner o Admin del espacio de trabajo en un plan de pago (Solo, Team, Pro o Agency).
+
+### ¿Las alertas de Slack cuentan como una cuenta conectada?
+
+No. Las alertas no ocupan ninguna plaza de cuenta conectada y son independientes de publicar en Slack.
+
+## Relacionado
+
+- [Attention y notificaciones](/es/attention)
+- [Cómo conectar Slack (para publicar)](/es/setup/slack)
+- [Planes y facturación](/es/billing)
+- [Espacios de trabajo y roles](/es/workspaces)

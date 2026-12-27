@@ -7,6 +7,13 @@ keywords: "historial api, contrato herramientas mcp, política de obsolescencia,
 
 Contrato de herramientas actual: `v1.16` en `/mcp/v1`; REST en `/api/v1`. Cada evento de llamada MCP incluye `toolsVersion`.
 
+## Actualizaciones de producción · 2026-12-27
+
+Sin nueva versión del contrato de herramientas: el endpoint sigue siendo `/mcp/v1`, siguen siendo 19 herramientas y los clientes actuales continúan funcionando sin cambios.
+
+- El **visor de recibos de solo lectura de MCP Apps** está habilitado en producción para los clientes compatibles con MCP Apps (`POSTLANE_MCP_APPS=enabled`).
+- `repeat_post` acepta `start_at` con `action: resume` en una serie activa para omitir las próximas fechas de repetición anteriores a `start_at` (también disponible en la API REST en `POST /recycles/{id}/resume`). `list_posts` con estado `scheduled`, `queued` o `active` devuelve las próximas fechas de las series de repetición activas junto con la lista programada.
+
 ## v1.16 · 2026-12-13
 
 Las respuestas programadas y la renovación de textos con IA llegan a los asistentes. El endpoint sigue siendo /mcp/v1: siguen siendo 19 herramientas, no se elimina ni renombra nada y todos los campos nuevos son opcionales.
@@ -72,7 +79,7 @@ La revisión combinada. El endpoint sigue siendo /mcp/v1. Se añaden herramienta
 - Una llamada rechazada por un límite del plan o una pausa de facturación mantiene su error objetivo y ahora incluye también un humanAction (reason billing_action) con un único enlace: la guía de facturación (/docs/billing), una página informativa para que la abra el titular de la cuenta. Ninguna herramienta recopila datos de pago; la herramienta para reanudar es get_workspace.
 - Cada destino en un resumen de publicación indica ahora si la propia lectura de vuelta de la plataforma lo confirmó (verified) y con qué evidencia (evidence); get_verification_status también incluye evidence.
 - El texto escrito por alguien distinto del usuario va envuelto en etiquetas envolventes `untrusted-text` dondequiera que un resultado lo incluya, además de la lista existente de campos no confiables. Los marcadores son etiquetas: se eliminan de cualquier texto enviado de vuelta en una llamada.
-- Se compila una vista de solo lectura de recibos para aplicaciones compatibles con MCP Apps y se mantiene desactivada; no se sirve nada al respecto salvo que un despliegue la active.
+- Se compila una vista de solo lectura de recibos para aplicaciones compatibles con MCP Apps y se mantiene desactivada; no se sirve nada al respecto salvo que un despliegue la active (habilitada en producción el 2026-12-27).
 - get_platform_schema informa también qué métricas de interacción devuelve cada plataforma. get_engagement_coverage, que respondía únicamente eso, ya no aparece listada, aunque sigue respondiendo.
 
 ## v1.8 · 2026-11-08

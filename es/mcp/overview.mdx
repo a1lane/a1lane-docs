@@ -53,6 +53,8 @@ flowchart LR
 
 `get_receipt` devuelve el ID de la publicación, su estado y sus destinos: cada uno con plataforma, estado (publicado solo después de la lectura de vuelta), URL, etapa y mensaje, además de los puntos de control del recibo.
 
+Para clientes compatibles con **MCP Apps**, el **visor de recibos de solo lectura de MCP Apps** está habilitado en producción en `https://a1lane.ai/mcp/v1` (desde el 2026-12-27).
+
 ## Reglas básicas
 
 - **Idempotencia.** Toda herramienta mutable acepta una `idempotency_key` opcional. Reenviar una clave devuelve el resultado original y no vuelve a ejecutar nada; una clave nunca fuerza el paso sobre un resultado incierto.

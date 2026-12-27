@@ -33,7 +33,7 @@ A1 Lane checks the video's status after YouTube finishes processing it, and reco
 
 ### If confirmation is missing
 
-A1 Lane checks the existing upload and never starts a second one.
+A1 Lane checks the existing upload and never starts a second one. YouTube can accept an upload and reject it later during processing. While YouTube is still processing, the post stays **Unconfirmed**; if YouTube rejects, fails or deletes the video, A1 Lane marks it **Failed** ("YouTube rejected it. It is not live.") and never sends it again by itself. Only a manual **Retry** sends again.
 
 ### Worked example
 

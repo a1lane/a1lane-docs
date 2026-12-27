@@ -7,6 +7,13 @@ keywords: "api changelog, mcp tool contract, deprecation policy, sunset header, 
 
 Current tool contract: `v1.16` on `/mcp/v1`; REST on `/api/v1`. Every MCP call event carries `toolsVersion`.
 
+## Production updates · 2026-12-27
+
+No new tool contract version: the endpoint stays `/mcp/v1`, still 19 tools, and existing clients keep working unchanged.
+
+- The read-only **MCP Apps receipts viewer** is enabled in production for clients that support MCP Apps (`POSTLANE_MCP_APPS=enabled`).
+- `repeat_post` accepts `start_at` with `action: resume` on a running series to leave out upcoming repeat dates before `start_at` (also available in the REST API on `POST /recycles/{id}/resume`). `list_posts` with `scheduled`, `queued` or `active` status returns upcoming dates for active repeat series beside the scheduled list.
+
 ## v1.16 · 2026-12-13
 
 Timed replies and AI caption refresh reach the assistant surface. The endpoint stays /mcp/v1: still 19 tools, nothing is removed or renamed, and every new field is optional.
@@ -72,7 +79,7 @@ The combined revision. The endpoint stays /mcp/v1. Tools are added and three are
 - A call refused by a plan limit or a billing pause keeps its factual error and now also carries a humanAction (reason billing_action) with one link: the billing guide (/docs/billing), an informational page for the account holder to open. No tool takes payment details; the resume tool is get_workspace.
 - Every destination in a post summary now says whether the platform's own read-back confirmed it (verified) and on what evidence (evidence); get_verification_status carries evidence too.
 - Text written by someone other than the user is wrapped in `untrusted-text` wrapper tags wherever a result carries it, in addition to the existing list of untrusted fields. The markers are labels: they are stripped from any text sent back in a call.
-- A read-only receipts view for apps that support MCP Apps is built and switched off; nothing about it is served unless a deployment turns it on.
+- A read-only receipts view for apps that support MCP Apps is built and switched off; nothing about it is served unless a deployment turns it on (enabled in production on 2026-12-27).
 - get_platform_schema also reports which engagement metrics each platform returns. get_engagement_coverage, which answered that alone, is no longer listed; it still answers.
 
 ## v1.8 · 2026-11-08
