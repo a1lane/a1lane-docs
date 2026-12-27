@@ -1,0 +1,61 @@
+---
+title: "Alertas de Slack: entérate de problemas y aprobaciones en Slack"
+sidebarTitle: "Alertas de Slack"
+description: "Envía los problemas y las aprobaciones de un espacio de trabajo a un canal de Slack. Conecta Slack, elige el canal y qué se envía, y arregla las alertas paradas."
+keywords: "alertas de slack, notificaciones de slack, alerta de publicación fallida, alerta de aprobación, reconectar, a1 lane"
+---
+
+A1 Lane puede publicar en un canal de Slack cuando algo necesita arreglo o una publicación espera aprobación. Cuando se resuelve, edita el mismo mensaje. Tus ajustes de correo no cambian.
+
+Las alertas de Slack vienen con todos los planes de pago, pero no con la prueba gratuita ni con el plan Free. Son independientes de [publicar en Slack](/es/setup/slack) y no cuentan como cuenta conectada.
+
+## Configúralas
+
+Un Owner o un Admin del espacio de trabajo lo hace una sola vez.
+
+<Steps>
+  <Step title="Conecta Slack">
+    Abre **Settings → Alerts** y pulsa **Connect Slack**. Aprueba A1 Lane en la página de Slack. Si ya publicas en Slack desde este espacio de trabajo, puedes usar el mismo espacio de Slack.
+  </Step>
+  <Step title="Elige el canal">
+    Elige un canal y pulsa **Send alerts here**. Aparece en él un primer mensaje.
+  </Step>
+</Steps>
+
+Todas las personas del canal ven las alertas. Para usar un canal privado, escribe antes en él `/invite @A1 Lane`.
+
+## Elige qué se envía
+
+Usa los interruptores de la columna **Slack** de la misma página. Se aplican a todo el espacio de trabajo.
+
+| Alerta | Qué te dice | Al principio |
+| --- | --- | --- |
+| **Problems** (problemas) | Una publicación falló o hay que reconectar una cuenta. | Activada |
+| **Approvals** (aprobaciones) | Una publicación espera un sí. | Activada |
+| **Team** (equipo) | Alguien se unió, un cliente conectó una cuenta o terminó una importación. | Desactivada |
+| **Results** (resultados) | Publicaciones que salieron. | Desactivada |
+
+## Qué dice un mensaje
+
+Un mensaje lleva el nombre de la publicación, la plataforma o la cuenta, y un enlace que abre A1 Lane después de iniciar sesión. Nunca lleva el texto completo.
+
+A1 Lane espera alrededor de un minuto para que los problemas con la misma causa compartan un mensaje. Envía como máximo diez mensajes nuevos por hora y cuenta el resto en uno de ellos. Para verlo todo, abre [Attention](/es/attention).
+
+## Si las alertas se paran
+
+Las alertas se paran cuando el canal se elimina o se archiva, o cuando se quita A1 Lane del canal o de Slack. A1 Lane te avisa en Attention y envía un correo a los owners y admins. En **Settings → Alerts**, haz lo que corresponda:
+
+- **Connect again**, si se quitó A1 Lane de Slack.
+- **Change channel**, si el canal ya no existe.
+- **Send a test**, cuando lo hayas arreglado en Slack. Si la prueba llega, las alertas vuelven a funcionar.
+
+Si tu espacio de Slack necesita que un administrador apruebe A1 Lane, pídeselo y vuelve a conectar.
+
+## Desactívalas
+
+Pulsa **Disconnect** en el mismo sitio. Las cuentas de Slack en las que publicas siguen conectadas, y las alertas por correo continúan.
+
+## Relacionado
+
+- Lo que espera a una persona: [Attention y notificaciones](/es/attention)
+- Publica en un canal de Slack: [Cómo conectar Slack](/es/setup/slack)

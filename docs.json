@@ -62,6 +62,7 @@
                 "pages": [
                   "delivery",
                   "attention",
+                  "slack-alerts",
                   "prove-it-published",
                   "receipts-by-platform",
                   "how-publishing-works",
@@ -317,6 +318,7 @@
                 "pages": [
                   "es/delivery",
                   "es/attention",
+                  "es/slack-alerts",
                   "es/prove-it-published",
                   "es/receipts-by-platform",
                   "es/how-publishing-works",
