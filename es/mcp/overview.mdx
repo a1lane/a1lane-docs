@@ -25,7 +25,7 @@ El servidor expone **19 herramientas**. Cubren todo el trabajo, agrupadas de la 
 - **Responder**: [`list_post_comments`](/es/mcp/tools/list_post_comments), [`reply_to_comment`](/es/mcp/tools/reply_to_comment).
 - **Informar de un problema**: [`report_problem`](/es/mcp/tools/report_problem).
 
-Cada herramienta anterior tiene su propia página de referencia con entradas y argumentos de ejemplo, que coinciden con lo que devuelve `tools/list` (contrato `v1.16`) y con la [referencia MCP en vivo en a1lane.ai](https://a1lane.ai/docs/mcp). Consulta [Errores de MCP y sugerencias de corrección](/es/mcp/errors) para ver los 10 códigos de error y las pautas de recuperación.
+Cada herramienta anterior tiene su propia página de referencia con entradas y argumentos de ejemplo, que coinciden con lo que devuelve `tools/list` (contrato `v1.16`) y con la [página de MCP en a1lane.ai](https://a1lane.ai/mcp). Consulta [Errores de MCP y sugerencias de corrección](/es/mcp/errors) para ver los 10 códigos de error y las pautas de recuperación.
 
 ## La cadena: borrador, programación y recibo
 
@@ -52,6 +52,8 @@ flowchart LR
 ```
 
 `get_receipt` devuelve el ID de la publicación, su estado y sus destinos: cada uno con plataforma, estado (publicado solo después de la lectura de vuelta), URL, etapa y mensaje, además de los puntos de control del recibo.
+
+Para clientes compatibles con **MCP Apps**, el **visor de recibos de solo lectura de MCP Apps** está habilitado en producción en `https://a1lane.ai/mcp/v1` (desde el 2026-12-27).
 
 ## Reglas básicas
 

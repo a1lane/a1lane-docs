@@ -1,0 +1,203 @@
+/* A1 Lane Design B ("The wall") + Studio theme layer for Mintlify docs.a1lane.ai */
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap");
+
+:root,
+html.light {
+  --a1-font: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --a1-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Wall light palette (matches A1Lane web/wall.css & web/studio-tokens.css) */
+  --a1-bg: #ffffff;
+  --a1-stage: #fbfcfb;
+  --a1-ink: #0a1711;
+  --a1-ink-2: #44574d;
+  --a1-ink-3: #586b61;
+  --a1-g: #0b7f45;
+  --a1-g-text: #0a7642;
+  --a1-g-ink: #04160c;
+  --a1-g-soft: rgba(11, 127, 69, 0.08);
+  --a1-line: rgba(10, 40, 25, 0.1);
+  --a1-line-2: rgba(10, 40, 25, 0.17);
+  --a1-ring: 0 0 0 1px rgba(12, 60, 36, 0.08);
+  --a1-card-shadow: 0 0 0 1px rgba(12, 60, 36, 0.08), 0 2px 6px -2px rgba(12, 60, 36, 0.06);
+  --a1-code-bg: #f6f8f6;
+}
+
+html.dark {
+  /* Studio dark palette (matches A1Lane web/studio-tokens.css & --night) */
+  --a1-bg: #060b09;
+  --a1-stage: #0b130f;
+  --a1-ink: #f1f6f3;
+  --a1-ink-2: #a9bbb1;
+  --a1-ink-3: #8a9e93;
+  --a1-g: #3fe08c;
+  --a1-g-text: #56e69b;
+  --a1-g-ink: #04160c;
+  --a1-g-soft: rgba(63, 224, 140, 0.12);
+  --a1-line: rgba(226, 255, 240, 0.1);
+  --a1-line-2: rgba(226, 255, 240, 0.18);
+  --a1-ring: 0 0 0 1px rgba(226, 255, 240, 0.1);
+  --a1-card-shadow: 0 0 0 1px rgba(226, 255, 240, 0.1), 0 10px 28px -18px rgba(0, 0, 0, 0.65);
+  --a1-code-bg: #0b130f;
+}
+
+/* Global typography and canvas */
+html,
+body {
+  font-family: var(--a1-font);
+  background-color: var(--a1-bg);
+  color: var(--a1-ink);
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+#page-title {
+  font-family: var(--a1-font);
+  color: var(--a1-ink);
+  letter-spacing: -0.03em;
+}
+
+h1,
+#page-title {
+  font-weight: 650;
+  line-height: 1.08;
+}
+
+h2 {
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--a1-mono) !important;
+}
+
+/* Navbar / header shell */
+#navbar {
+  background-color: color-mix(in srgb, var(--a1-bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--a1-line);
+}
+
+#navbar a.nav-tabs-item[data-active="true"],
+#navbar a[aria-current="page"],
+.nav-tabs-item.text-primary {
+  color: var(--a1-g-text);
+  border-color: var(--a1-g);
+}
+
+/* Primary CTA button contrast guarantee in both light & dark modes */
+#topbar-cta-button a,
+#topbar-cta-button button,
+a#topbar-cta-button {
+  background-color: var(--a1-g) !important;
+  color: #ffffff !important;
+  border-radius: 11px !important;
+  font-weight: 560;
+  border: 0;
+}
+
+html.dark #topbar-cta-button a,
+html.dark #topbar-cta-button button,
+html.dark a#topbar-cta-button {
+  background-color: #3fe08c !important;
+  color: #04160c !important;
+}
+
+/* Sidebar */
+#sidebar,
+#sidebar-content {
+  background-color: var(--a1-stage);
+  border-color: var(--a1-line);
+}
+
+#sidebar a[aria-current="page"],
+#sidebar .sidebar-item-active {
+  background-color: var(--a1-g-soft);
+  color: var(--a1-g-text);
+  border-radius: 10px;
+  font-weight: 560;
+}
+
+/* Prose links */
+.mdx-content a:not(.card):not([class*="btn"]):not([data-testid]) {
+  color: var(--a1-g-text);
+  text-underline-offset: 3px;
+}
+
+.mdx-content a:not(.card):not([class*="btn"]):not([data-testid]):hover {
+  text-decoration: underline;
+}
+
+/* Cards, callouts, and code blocks */
+.card,
+[data-component-part="card-content-container"],
+a.card {
+  background-color: var(--a1-stage);
+  border-color: var(--a1-line);
+  border-radius: 16px;
+  box-shadow: var(--a1-card-shadow);
+}
+
+a.card:hover {
+  border-color: var(--a1-line-2);
+}
+
+.callout,
+[data-callout-type] {
+  border-radius: 14px;
+  border-color: var(--a1-line);
+}
+
+pre,
+.code-block {
+  background-color: var(--a1-code-bg);
+  border: 1px solid var(--a1-line);
+  border-radius: 14px;
+}
+
+/* Tables */
+.mdx-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--a1-line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.mdx-content table th {
+  background-color: var(--a1-stage);
+  color: var(--a1-ink);
+  font-weight: 600;
+  border-bottom: 1px solid var(--a1-line-2);
+}
+
+.mdx-content table td {
+  color: var(--a1-ink-2);
+  border-bottom: 1px solid var(--a1-line);
+}
+
+.mdx-content table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Footer */
+#footer {
+  border-top: 1px solid var(--a1-line);
+  background-color: var(--a1-stage);
+}

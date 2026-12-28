@@ -5,9 +5,18 @@
   "name": "A1 Lane",
   "description": "Official documentation for A1 Lane: schedule and publish posts and videos to 12 platforms, plus 5 community connectors with read-back delivery receipts, OAuth 2.1 MCP server, REST API and CLI.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#0B7F45",
+    "light": "#3FE08C",
+    "dark": "#0A7642"
+  },
+  "fonts": {
+    "family": "Geist"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#060B09"
+    }
   },
   "favicon": "/favicon.svg",
   "seo": {
@@ -555,8 +564,12 @@
   "navbar": {
     "links": [
       {
+        "label": "Pricing",
+        "href": "https://a1lane.ai/pricing"
+      },
+      {
         "label": "Support",
-        "href": "mailto:support@a1lane.ai"
+        "href": "https://a1lane.ai/support"
       }
     ],
     "primary": {
@@ -582,6 +595,32 @@
       "x": "https://x.com/a1laneai",
       "github": "https://github.com/a1lane",
       "linkedin": "https://www.linkedin.com/company/a1lane"
-    }
+    },
+    "links": [
+      {
+        "header": "Product",
+        "items": [
+          { "label": "Features", "href": "https://a1lane.ai/features" },
+          { "label": "Platforms", "href": "https://a1lane.ai/channels" },
+          { "label": "Pricing", "href": "https://a1lane.ai/pricing" },
+          { "label": "Post Check", "href": "https://a1lane.ai/tools/post-check" }
+        ]
+      },
+      {
+        "header": "Resources",
+        "items": [
+          { "label": "Blog", "href": "https://a1lane.ai/blog" },
+          { "label": "System status", "href": "https://a1lane.ai/status" },
+          { "label": "Support", "href": "https://a1lane.ai/support" }
+        ]
+      },
+      {
+        "header": "Legal",
+        "items": [
+          { "label": "Privacy Policy", "href": "https://a1lane.ai/legal/privacy" },
+          { "label": "Terms of Service", "href": "https://a1lane.ai/legal/terms" }
+        ]
+      }
+    ]
   }
 }

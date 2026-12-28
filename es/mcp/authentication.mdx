@@ -7,7 +7,7 @@ keywords: "oauth 2.1 pkce, token de api de espacio de trabajo, permisos read wri
 
 ## Inicia sesión con OAuth (la ruta habitual)
 
-Cada asistente inicia sesión a través de la página de inicio de sesión de A1 Lane: inicias sesión (o te registras), eliges un espacio de trabajo y decides qué puede hacer el asistente. Los borradores siguen siendo el comportamiento predeterminado; nada se publica sin el permiso `publish` y una programación.
+Cada asistente inicia sesión a través de la página de inicio de sesión de A1 Lane: inicias sesión (o te registras), eliges un espacio de trabajo y decides qué puede hacer el asistente. La página de consentimiento marca previamente solo los permisos que solicitó el cliente, y **Can manage accounts** se ofrece desmarcada por defecto. Los borradores siguen siendo el comportamiento predeterminado; nada se publica sin el permiso `publish` y una programación.
 
 - **Flujo**: OAuth 2.1, código de autorización con PKCE (S256).
 - **Descubrimiento**: una solicitud no autenticada recibe un 401 que apunta a `/.well-known/oauth-protected-resource`; los metadatos del servidor de autorización están en `/.well-known/oauth-authorization-server`.

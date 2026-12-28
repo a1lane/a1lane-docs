@@ -7,7 +7,7 @@ keywords: "oauth 2.1 pkce, workspace api token, scopes read write publish accoun
 
 ## Sign in with OAuth (the normal route)
 
-Every assistant signs in through the A1 Lane sign-in page: you sign in (or sign up), pick one workspace, and choose what the assistant may do. Drafts stay the default; nothing publishes without the `publish` scope and a schedule.
+Every assistant signs in through the A1 Lane sign-in page: you sign in (or sign up), pick one workspace, and choose what the assistant may do. The consent page pre-ticks only the scopes the client requested, and **Can manage accounts** is offered unticked by default. Drafts stay the default; nothing publishes without the `publish` scope and a schedule.
 
 - **Flow**: OAuth 2.1, authorization code with PKCE (S256).
 - **Discovery**: an unauthenticated request gets a 401 that points to `/.well-known/oauth-protected-resource`; the authorization server's metadata is at `/.well-known/oauth-authorization-server`.
