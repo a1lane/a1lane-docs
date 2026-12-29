@@ -55,12 +55,14 @@
                   "brand-kit",
                   "image-autofit",
                   "queues",
+                  "campaigns",
                   "posts",
                   "timed-replies",
                   "ai-refresh",
                   "migrate",
                   "link-in-bio",
                   "insights",
+                  "inbox",
                   "engagement"
                 ]
               },
@@ -309,12 +311,14 @@
                   "es/brand-kit",
                   "es/image-autofit",
                   "es/queues",
+                  "es/campaigns",
                   "es/posts",
                   "es/timed-replies",
                   "es/ai-refresh",
                   "es/migrate",
                   "es/link-in-bio",
                   "es/insights",
+                  "es/inbox",
                   "es/engagement"
                 ]
               },
