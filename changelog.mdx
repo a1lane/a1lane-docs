@@ -1,11 +1,18 @@
 ---
 title: "API changelog and deprecation policy"
 sidebarTitle: "API changelog"
-description: "Version history for the A1 Lane REST API and MCP tool contract (v1 to v1.16), plus the 12-month deprecation and 90-day sunset notice policy."
-keywords: "api changelog, mcp tool contract, deprecation policy, sunset header, v1.16, a1 lane api"
+description: "Version history for the A1 Lane REST API and MCP tool contract (v1 to v1.17), plus the 12-month deprecation and 90-day sunset notice policy."
+keywords: "api changelog, mcp tool contract, deprecation policy, sunset header, v1.17, a1 lane api"
 ---
 
-Current tool contract: `v1.16` on `/mcp/v1`; REST on `/api/v1`. Every MCP call event carries `toolsVersion`.
+Current tool contract: `v1.17` on `/mcp/v1`; REST on `/api/v1`. Every MCP call event carries `toolsVersion`.
+
+## v1.17 · 2026-12-28
+
+Assistants can read your results. The endpoint stays /mcp/v1: still 19 tools, nothing is removed or renamed, and every new field is optional.
+
+- get_analytics gains two reports. insights compares each post with that account's usual at the same age, and says which numbers are missing and why; its view also answers by account or by posting time. account_totals gives each account's own totals for the last 7, 30 and 90 days and its followers, including posts A1 Lane did not publish.
+- list_accounts gains view posting_choices: the values one account offers for a post option, such as which Pinterest board to pin to.
 
 ## Production updates · 2026-12-27
 
@@ -165,10 +172,9 @@ First directory-grade surface (leg 3).
 - Within a version, changes are additive only: new routes, new tools, new optional fields. Nothing is renamed, removed or made stricter in place.
 - A breaking change ships as a new version (`/api/v2`, `/mcp/v2`) running alongside the old one.
 - An old version keeps working for at least **12 months** after its successor ships, and removal is announced at least **90 days** ahead: on this page, with `Deprecation` and `Sunset` headers on the affected responses, and by email to the owners of workspaces whose tokens used the affected routes in the previous 30 days.
-- The MCP tool list, annotations and schemas are frozen at `v1.16`: no change ships while a directory listing is under review.
 
 ## Related
 
 - REST API overview and scoped OpenAPI spec: [API introduction](/api-reference/introduction)
 - Signed webhook events and rotation windows: [Webhooks and account health](/webhooks)
-- Current MCP tool surface (contract `v1.16`): [MCP server overview](/mcp/overview)
+- Current MCP tool surface (contract `v1.17`): [MCP server overview](/mcp/overview)

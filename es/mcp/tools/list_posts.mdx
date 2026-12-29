@@ -7,7 +7,7 @@ Grupo: **Orientarse**. Consulta qué hay conectado, qué acepta cada plataforma 
 
 ## Qué hace
 
-Úsala cuando el usuario pida ver las publicaciones que redactó, programó o publicó mediante A1 Lane, qué necesita corrección, qué publicaciones se repiten o cómo va un lote. `view` `posts` (predeterminado): publicaciones con el estado de cada destino, de la más reciente a la más antigua; filtra con `status` (como `active`, `draft`, `scheduled`, `published` o `failed`); pagina con `limit` y `offset` (`nextOffset`). `view` `attention`: la lista de elementos que requieren atención (entregas fallidas o inciertas, publicaciones que el usuario debe terminar en la app de una plataforma, publicaciones retenidas, bloqueadas o marcadas, aprobaciones pendientes, cuentas por reconectar), cada una con su acción; corrige una con `resolve_attention`. `view` `repeats`: cada serie recurrente (o una sola, con `repeat_id`; estado `active`, `paused`, `stopped` o `done`) con su intervalo, próximas horas y las publicaciones creadas en cada ocurrencia. `view` `batch` (`batch_id` devuelto por `submit_batch`): cada publicación con el estado de cada destino y los recuentos del lote: en vivo, pendientes, confirmadas por una persona, detenidas. No modifica nada. No sirve para comentarios de una publicación (usa `list_post_comments`) ni seguidores: A1 Lane no lee ninguno.
+Úsala cuando el usuario pida ver las publicaciones que redactó, programó o publicó mediante A1 Lane, qué necesita corrección, qué publicaciones se repiten o cómo va un lote. `view` `posts` (predeterminado): publicaciones con el estado de cada destino, de la más reciente a la más antigua; filtra con `status` (como `active`, `draft`, `scheduled`, `published` o `failed`); pagina con `limit` y `offset` (`nextOffset`). `view` `attention`: la lista **Attention** (entregas fallidas o inciertas, publicaciones que el usuario debe terminar en la app de una plataforma, publicaciones retenidas, bloqueadas o marcadas, aprobaciones pendientes, cuentas por reconectar), cada una con su acción; corrige una con `resolve_attention`. `view` `repeats`: cada serie recurrente (o una sola, con `repeat_id`; estado `active`, `paused`, `stopped` o `done`) con su intervalo, próximas horas y las publicaciones creadas en cada ocurrencia. `view` `batch` (`batch_id` devuelto por `submit_batch`): cada publicación con el estado de cada destino y los recuentos del lote: en vivo, pendientes, confirmadas por una persona, detenidas. No modifica nada. No sirve para comentarios de una publicación (usa `list_post_comments`) ni para seguidores (usa `get_analytics`).
 
 Annotations: readOnly, idempotent.
 
@@ -26,7 +26,7 @@ Annotations: readOnly, idempotent.
 ## Qué devuelve
 
 - `view` `posts` (predeterminado): publicaciones con el estado de cada destino, de la más reciente a la más antigua; filtra con `status` (como `active`, `draft`, `scheduled`, `published` o `failed`); pagina con `limit` y `offset` (`nextOffset`).
-- `view` `attention`: la lista de elementos que requieren atención (entregas fallidas o inciertas, publicaciones que el usuario debe terminar en la app de una plataforma, publicaciones retenidas, bloqueadas o marcadas, aprobaciones pendientes, cuentas por reconectar), cada una con su acción; corrige una con `resolve_attention`.
+- `view` `attention`: la lista **Attention** (entregas fallidas o inciertas, publicaciones que el usuario debe terminar en la app de una plataforma, publicaciones retenidas, bloqueadas o marcadas, aprobaciones pendientes, cuentas por reconectar), cada una con su acción; corrige una con `resolve_attention`.
 - `view` `repeats`: cada serie recurrente (o una sola, con `repeat_id`; estado `active`, `paused`, `stopped` o `done`) con su intervalo, próximas horas y las publicaciones creadas en cada ocurrencia.
 - `view` `batch` (`batch_id` devuelto por `submit_batch`): cada publicación con el estado de cada destino y los recuentos del lote: en vivo, pendientes, confirmadas por una persona, detenidas.
 
@@ -36,4 +36,4 @@ Annotations: readOnly, idempotent.
 {"view": "posts"}
 ```
 
-Fuente: la [página de MCP en a1lane.ai](https://a1lane.ai/mcp), contrato de herramientas v1.16. Consulta la [descripción general del servidor MCP](/es/mcp/overview) para el endpoint y las reglas que comparten todas las herramientas.
+Fuente: la [página de MCP en a1lane.ai](https://a1lane.ai/mcp), contrato de herramientas v1.17. Consulta la [descripción general del servidor MCP](/es/mcp/overview) para el endpoint y las reglas que comparten todas las herramientas.

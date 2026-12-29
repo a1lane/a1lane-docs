@@ -7,7 +7,7 @@ Grupo: **Medir**. Consulta lo que informa cada plataforma, con la hora de lectur
 
 ## Qué hace
 
-Úsala cuando el usuario pregunte qué rendimiento tuvo una publicación o sus cuentas, cuándo publicar (la mejor hora o el mejor día para publicar) o qué salió publicado recientemente. report post_engagement (post_id): por destino, las últimas visualizaciones, me gusta, comentarios y veces compartido informados por la plataforma junto con la hora de cada lectura, además de su historial. report engagement_rollup (days, por defecto 30, limitado por el historial del plan): totales por métrica, plataforma y cuenta. report best_times (account_id): los mejores días de la semana y franjas horarias a partir del propio historial de interacción de esa cuenta; con demasiado poco historial dice "Not enough data yet." en lugar de adivinar. report delivery_digest (since, until; por defecto las últimas 24 horas): lo que se entregó con enlaces de plataforma, contando como en vivo solo las publicaciones verificadas por lectura de vuelta y listando por separado las entregas limitadas, además de lo que requiere la intervención del usuario. Una métrica que una plataforma no informa se marca como no disponible con el motivo; nunca se muestra ni se cuenta como cero. No modifica nada.
+Úsala cuando el usuario pregunte qué rendimiento tuvo una publicación o sus cuentas, qué publicaciones funcionaron mejor, cuántos seguidores tiene, cuándo publicar (la mejor hora o el mejor día) o qué salió publicado. report post_engagement (post_id): por destino, las últimas visualizaciones, me gusta, comentarios y veces compartido informados por la plataforma, cuándo se leyó cada dato y su historial. report engagement_rollup (days): totales por métrica, plataforma y cuenta. report insights (view, days): las publicaciones comparadas con lo habitual de esa cuenta a la misma antigüedad, y qué números faltan y por qué. report account_totals: los totales propios de cada cuenta en 7, 30 y 90 días y sus seguidores, incluidas las publicaciones que A1 Lane no publicó. report best_times (account_id): los mejores días de la semana y franjas horarias; con demasiado poco historial dice "Not enough data yet." report delivery_digest (since, until): lo que se entregó, con enlaces, las entregas limitadas por separado y lo que requiere la intervención del usuario. Un número que falta se marca como no disponible con el motivo, nunca como cero. Los informes en PDF se crean en la app.
 
 Annotations: readOnly, idempotent.
 
@@ -15,20 +15,27 @@ Annotations: readOnly, idempotent.
 
 | Nombre | Tipo | Obligatorio | Descripción |
 | --- | --- | --- | --- |
-| `report` | string | obligatorio | Qué informe obtener: post_engagement, engagement_rollup, best_times o delivery_digest. |
+| `report` | string | obligatorio | Qué informe obtener: post_engagement, engagement_rollup, best_times, delivery_digest, insights o account_totals. |
 | `post_id` | string | opcional | Solo para report post_engagement: ID de publicación (post_…) de save_draft, list_posts o un recibo. |
-| `days` | integer | opcional | Solo para report engagement_rollup: cuántos últimos días totalizar, de 1 a 366; por defecto 30. |
-| `account_id` | string | opcional | Solo para report best_times: el ID de cuenta (acc_…) de list_accounts. |
+| `days` | integer | opcional | Para report engagement_rollup (de 1 a 366, limitado por el historial del plan) e insights (de 1 a 365): cuántos últimos días cubrir; por defecto 30. |
+| `account_id` | string | opcional | El ID de cuenta (acc_…) de list_accounts. Obligatorio para best_times; opcional para insights y account_totals. |
 | `since` | string | opcional | Solo para report delivery_digest: inicio, formato ISO-8601 con desplazamiento UTC explícito; por defecto hace 24 horas. |
 | `until` | string | opcional | Solo para report delivery_digest: fin, formato ISO-8601 con desplazamiento UTC explícito; por defecto ahora. |
+| `view` | string | opcional | Solo para report insights: posts (por defecto, cada publicación frente a lo habitual), accounts (entrega, resultados y seguidores por cuenta) o timing (franjas de publicación, con cuántos datos respaldan cada una). |
+| `checkpoint_days` | integer | opcional | Solo para report insights: la antigüedad, en días, a la que se comparan las publicaciones: 1, 3, 7 (por defecto), 14, 30, 60 o 90. |
+| `metric` | string | opcional | Solo para report insights: la métrica que se compara; por defecto views. |
+| `format` | string | opcional | Solo para report insights: solo publicaciones de este formato. |
+| `include_series` | boolean | opcional | Solo para report account_totals: devuelve también los números diarios (hasta 400 días). Por defecto false. |
 
 ## Qué devuelve
 
-- report post_engagement (post_id): por destino, las últimas visualizaciones, me gusta, comentarios y veces compartido informados por la plataforma junto con la hora de cada lectura, además de su historial.
-- report engagement_rollup (days, por defecto 30, limitado por el historial del plan): totales por métrica, plataforma y cuenta.
-- report best_times (account_id): los mejores días de la semana y franjas horarias a partir del propio historial de interacción de esa cuenta; con demasiado poco historial dice "Not enough data yet." en lugar de adivinar.
-- report delivery_digest (since, until; por defecto las últimas 24 horas): lo que se entregó con enlaces de plataforma, contando como en vivo solo las publicaciones verificadas por lectura de vuelta y listando por separado las entregas limitadas, además de lo que requiere la intervención del usuario.
-- Una métrica que una plataforma no informa se marca como no disponible con el motivo; nunca se muestra ni se cuenta como cero.
+- report post_engagement (post_id): por destino, las últimas visualizaciones, me gusta, comentarios y veces compartido informados por la plataforma, cuándo se leyó cada dato y su historial.
+- report engagement_rollup (days): totales por métrica, plataforma y cuenta.
+- report insights (view, days): las publicaciones comparadas con lo habitual de esa cuenta a la misma antigüedad, y qué números faltan y por qué.
+- report account_totals: los totales propios de cada cuenta en 7, 30 y 90 días y sus seguidores, incluidas las publicaciones que A1 Lane no publicó.
+- report best_times (account_id): los mejores días de la semana y franjas horarias; con demasiado poco historial dice "Not enough data yet."
+- report delivery_digest (since, until): lo que se entregó, con enlaces, las entregas limitadas por separado y lo que requiere la intervención del usuario.
+- Un número que falta se marca como no disponible con el motivo, nunca como cero.
 
 ## Argumentos de ejemplo
 
@@ -36,4 +43,4 @@ Annotations: readOnly, idempotent.
 {"report": "post_engagement"}
 ```
 
-Fuente: la [página de MCP en a1lane.ai](https://a1lane.ai/mcp), contrato de herramientas v1.16. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.
+Fuente: la [página de MCP en a1lane.ai](https://a1lane.ai/mcp), contrato de herramientas v1.17. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.
