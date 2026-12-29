@@ -6,7 +6,7 @@ Deliverable: ONE open PR to `main`. Never merge. Note in the PR body if PR #5 (b
 
 ## Rules carried over from batch 2
 - Content comes ONLY from the live `/docs` pages crawled into `~/box-browser/docs-full-lane/sources/` and existing repo pages. Never invent claims. Never fetch or read `dheerajitbhu/A1Lane`.
-- Canonical sentence verbatim where an intro needs it: "A1 Lane is a social publishing service: draft, schedule and publish posts and videos to 12 platforms, plus 5 community connectors, and every post gets a delivery receipt read back from the platform and verified live."
+- Canonical sentence verbatim where an intro needs it: "A1 Lane is a social publishing service: draft, schedule and publish posts and videos to 12 platforms, plus 7 community connectors, and every post gets a delivery receipt read back from the platform and verified live."
 - OpenAPI: keep batch 2's scoped `api-reference/openapi.json` byte-for-byte unchanged (269 paths, 311 operations). Do not widen it.
 - No screenshots or image embeds, no em-dashes in public copy, no angle-bracket placeholders in MDX prose.
 
