@@ -7,7 +7,7 @@ Group: **Prepare**. Bring in media and build drafts. Nothing is queued yet.
 
 ## What it does
 
-Use when the user asks what videos or images are already in their A1 Lane media library, wants to reuse an earlier file, or after add_media with source upload_link to see whether their file has arrived. view library (default): the library's files, newest first, each with its media id (med_…) for save_draft, kind, type, size, file name, title, tags, when it was added and whether the file is still held; filter by kind, tag or a search word; page with limit and offset. view upload_status (link_id): the upload link's state: waiting, receiving (with percent), validating, ready (with the media id and which platforms the file fits), rejected (with the reason), expired or revoked. It only reads; to add a file use add_media. Do not use it to create, generate or edit an image or video: A1 Lane makes and edits no media.
+Use when the user asks what videos or images are already in their A1 Lane media library, wants to reuse an earlier file, or after add_media with source upload_link to see whether their file has arrived. view library (default): the library's files, newest first, each with its media id (med_…) for save_draft, kind, type, size, file name, title, tags, when it was added and whether the file is still held; filter by kind, tag or a search word; page with limit and offset. view upload_status (link_id): the upload link's state: waiting, receiving (with percent), validating, ready (with the media id and which platforms the file fits), rejected (with the reason), expired or revoked. It only reads; to add a file use add_media. Do not use it to create, generate or edit an image or video: no A1 Lane tool here does that; the user can edit a video in the A1 Lane app.
 
 Annotations: readOnly, idempotent.
 
@@ -34,4 +34,4 @@ Annotations: readOnly, idempotent.
 {"view": "library"}
 ```
 
-Source: the generated [MCP page on a1lane.ai](https://a1lane.ai/mcp), tool contract v1.16. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.
+Source: the generated [MCP page on a1lane.ai](https://a1lane.ai/mcp), tool contract v1.17. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

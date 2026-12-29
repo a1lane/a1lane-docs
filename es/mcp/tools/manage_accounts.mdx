@@ -7,7 +7,7 @@ Grupo: **Programar y gestionar**. Publica, programa, envía para aprobación, re
 
 ## Qué hace
 
-Úsala cuando el usuario pida detener todas las publicaciones por ahora, poner en pausa la publicación, volver a activarla o desconectar una cuenta social. action pause detiene las nuevas entregas para todo el espacio de trabajo o para una sola cuenta con account_id; las publicaciones en cola quedan retenidas, no fallidas, y las ya enviadas no se ven afectadas; action resume levanta la pausa. Ambas requieren el permiso publish y devuelven el estado de la pausa. action disconnect (account_id, acknowledge=true; solo cuando el usuario lo pida explícitamente) elimina la conexión de la cuenta y sus credenciales almacenadas en A1 Lane; las entregas no enviadas hacia ella terminan, las publicaciones ya publicadas siguen en vivo, una cuenta con publicaciones en cola o en proceso de entrega se rechaza y volver a conectarla lleva de nuevo al usuario a la página **Connect**. Confirma primero la cuenta exacta. Requiere el permiso accounts.
+Úsala cuando el usuario pida detener todas las publicaciones por ahora, poner en pausa la publicación, volver a activarla o desconectar una cuenta social. action pause detiene las nuevas entregas para todo el espacio de trabajo o para una sola cuenta con account_id; las publicaciones en cola quedan retenidas, no fallidas, y las ya enviadas no se ven afectadas; action resume levanta la pausa. Ambas requieren el permiso publish y devuelven el estado de la pausa. action disconnect (account_id, acknowledge=true; solo cuando el usuario lo pida explícitamente) elimina la conexión de la cuenta y sus credenciales almacenadas en A1 Lane; las entregas no enviadas hacia ella terminan, las publicaciones ya publicadas siguen en vivo, una cuenta con publicaciones en cola o en proceso de entrega se rechaza y volver a conectarla lleva de nuevo al usuario a la página **Connections**. Confirma primero la cuenta exacta. Requiere el permiso accounts.
 
 Annotations: destructive, idempotent.
 
@@ -31,4 +31,4 @@ Annotations: destructive, idempotent.
 {"action": "pause"}
 ```
 
-Fuente: la [página de MCP en a1lane.ai](https://a1lane.ai/mcp), contrato de herramientas v1.16. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.
+Fuente: la [página de MCP en a1lane.ai](https://a1lane.ai/mcp), contrato de herramientas v1.17. Consulta el [resumen del servidor MCP](/es/mcp/overview) para ver el endpoint y las reglas que comparten todas las herramientas.

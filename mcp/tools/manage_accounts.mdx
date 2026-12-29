@@ -7,7 +7,7 @@ Group: **Schedule and manage**. Publish, schedule, send for approval, repeat, pa
 
 ## What it does
 
-Use when the user asks to stop all posting for now, put publishing on hold, start again, or disconnect a social account. action pause holds new deliveries for the whole workspace, or for one account with account_id; queued posts are held, not failed, and posts already sent are unaffected; action resume lifts the pause. Both need the publish scope and return the pause state. action disconnect (account_id, acknowledge=true; only when the user explicitly asks) removes the account's connection and stored credential from A1 Lane; unsent deliveries to it end, published posts stay live, an account with posts queued or in delivery is refused, and reconnecting takes the user back through the Connect page. Confirm the exact account first. Needs the accounts scope.
+Use when the user asks to stop all posting for now, put publishing on hold, start again, or disconnect a social account. action pause holds new deliveries for the whole workspace, or for one account with account_id; queued posts are held, not failed, and posts already sent are unaffected; action resume lifts the pause. Both need the publish scope and return the pause state. action disconnect (account_id, acknowledge=true; only when the user explicitly asks) removes the account's connection and stored credential from A1 Lane; unsent deliveries to it end, published posts stay live, an account with posts queued or in delivery is refused, and reconnecting takes the user back through the Connections page. Confirm the exact account first. Needs the accounts scope.
 
 Annotations: destructive, idempotent.
 
@@ -31,4 +31,4 @@ Annotations: destructive, idempotent.
 {"action": "pause"}
 ```
 
-Source: the generated [MCP page on a1lane.ai](https://a1lane.ai/mcp), tool contract v1.16. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.
+Source: the generated [MCP page on a1lane.ai](https://a1lane.ai/mcp), tool contract v1.17. See the [MCP server overview](/mcp/overview) for the endpoint and the rules every tool shares.

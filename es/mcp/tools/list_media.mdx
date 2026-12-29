@@ -7,7 +7,7 @@ Grupo: **Preparar**. Incorpora archivos multimedia y crea borradores. Todavía n
 
 ## Qué hace
 
-Úsala cuando el usuario pregunte qué videos o imágenes hay ya en su biblioteca multimedia de A1 Lane, quiera reutilizar un archivo anterior o, tras usar `add_media` con `source` `upload_link`, quiera ver si ya llegó su archivo. `view` `library` (predeterminado): los archivos de la biblioteca, del más reciente al más antiguo, cada uno con su ID multimedia (`med_…`) para `save_draft`, clase, tipo, tamaño, nombre de archivo, título, etiquetas, cuándo se añadió y si el archivo sigue almacenado; filtra por `kind`, `tag` o una palabra de búsqueda; pagina con `limit` y `offset`. `view` `upload_status` (`link_id`): el estado del enlace de subida: `waiting`, `receiving` (con porcentaje), `validating`, `ready` (con el ID multimedia y en qué plataformas encaja el archivo), `rejected` (con el motivo), `expired` o `revoked`. Solo lee; para añadir un archivo usa `add_media`. No la uses para crear, generar ni editar una imagen o un video: A1 Lane no crea ni edita archivos multimedia.
+Úsala cuando el usuario pregunte qué videos o imágenes hay ya en su biblioteca multimedia de A1 Lane, quiera reutilizar un archivo anterior o, tras usar `add_media` con `source` `upload_link`, quiera ver si ya llegó su archivo. `view` `library` (predeterminado): los archivos de la biblioteca, del más reciente al más antiguo, cada uno con su ID multimedia (`med_…`) para `save_draft`, clase, tipo, tamaño, nombre de archivo, título, etiquetas, cuándo se añadió y si el archivo sigue almacenado; filtra por `kind`, `tag` o una palabra de búsqueda; pagina con `limit` y `offset`. `view` `upload_status` (`link_id`): el estado del enlace de subida: `waiting`, `receiving` (con porcentaje), `validating`, `ready` (con el ID multimedia y en qué plataformas encaja el archivo), `rejected` (con el motivo), `expired` o `revoked`. Solo lee; para añadir un archivo usa `add_media`. No la uses para crear, generar ni editar una imagen o un video: ninguna herramienta de A1 Lane aquí hace eso; el usuario puede editar un video en la app de A1 Lane.
 
 Annotations: readOnly, idempotent.
 
@@ -34,4 +34,4 @@ Annotations: readOnly, idempotent.
 {"view": "library"}
 ```
 
-Fuente: la [página de MCP en a1lane.ai](https://a1lane.ai/mcp), contrato de herramientas v1.16. Consulta la [descripción general del servidor MCP](/es/mcp/overview) para el endpoint y las reglas que comparten todas las herramientas.
+Fuente: la [página de MCP en a1lane.ai](https://a1lane.ai/mcp), contrato de herramientas v1.17. Consulta la [descripción general del servidor MCP](/es/mcp/overview) para el endpoint y las reglas que comparten todas las herramientas.

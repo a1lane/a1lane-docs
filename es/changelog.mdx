@@ -1,11 +1,18 @@
 ---
 title: "Historial de cambios de la API y política de obsolescencia"
 sidebarTitle: "Historial de la API"
-description: "Historial de versiones de la REST API de A1 Lane y del contrato de herramientas MCP (v1 a v1.16), además de la política de obsolescencia de 12 meses y aviso de retiro de 90 días."
-keywords: "historial api, contrato herramientas mcp, política de obsolescencia, cabecera sunset, v1.16, api a1 lane"
+description: "Historial de versiones de la REST API de A1 Lane y del contrato de herramientas MCP (v1 a v1.17), además de la política de obsolescencia de 12 meses y aviso de retiro de 90 días."
+keywords: "historial api, contrato herramientas mcp, política de obsolescencia, cabecera sunset, v1.17, api a1 lane"
 ---
 
-Contrato de herramientas actual: `v1.16` en `/mcp/v1`; REST en `/api/v1`. Cada evento de llamada MCP incluye `toolsVersion`.
+Contrato de herramientas actual: `v1.17` en `/mcp/v1`; REST en `/api/v1`. Cada evento de llamada MCP incluye `toolsVersion`.
+
+## v1.17 · 2026-12-28
+
+Los asistentes pueden leer tus resultados. El endpoint sigue siendo /mcp/v1: siguen siendo 19 herramientas, no se elimina ni se renombra nada y todos los campos nuevos son opcionales.
+
+- get_analytics suma dos informes. insights compara cada publicación con lo habitual de esa cuenta a la misma antigüedad e indica qué números faltan y por qué; su view también responde por cuenta o por hora de publicación. account_totals da los totales propios de cada cuenta en los últimos 7, 30 y 90 días y sus seguidores, incluidas las publicaciones que A1 Lane no publicó.
+- list_accounts suma la view posting_choices: los valores que una cuenta ofrece para una opción de publicación, como en qué tablero de Pinterest poner un pin.
 
 ## Actualizaciones de producción · 2026-12-27
 
@@ -165,10 +172,9 @@ Primera superficie apta para directorios (tramo 3).
 - Dentro de una versión, los cambios son solo aditivos: nuevas rutas, nuevas herramientas y nuevos campos opcionales. Nada se renombra, elimina ni vuelve más estricto en el mismo lugar.
 - Un cambio incompatible se publica como una nueva versión (`/api/v2`, `/mcp/v2`) ejecutándose junto a la anterior.
 - Una versión anterior sigue funcionando durante al menos **12 meses** después de que salga su sucesora, y su retirada se anuncia con al menos **90 días** de antelación: en esta página, con cabeceras `Deprecation` y `Sunset` en las respuestas afectadas y por correo electrónico a los propietarios de espacios de trabajo cuyos tokens usaron las rutas afectadas en los 30 días anteriores.
-- La lista de herramientas MCP, sus anotaciones y sus esquemas están congelados en `v1.16`: no se publica ningún cambio mientras una ficha de directorio esté en revisión.
 
 ## Relacionado
 
 - Resumen de la REST API y especificación OpenAPI acotada: [Introducción a la API](/es/api-reference/introduction)
 - Eventos webhook firmados y ventanas de rotación: [Webhooks y estado de las cuentas](/es/webhooks)
-- Superficie actual de herramientas MCP (contrato `v1.16`): [Resumen del servidor MCP](/es/mcp/overview)
+- Superficie actual de herramientas MCP (contrato `v1.17`): [Resumen del servidor MCP](/es/mcp/overview)
